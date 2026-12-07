@@ -52,6 +52,7 @@ E2E_USER_PREFIX=qa-029-e2e E2E_BASE_URL=http://localhost:5207 BETTER_AUTH_URL=ht
 |------|------------------|
 | `clients.e2e.test.ts` | GET /api/clients, PATCH /api/clients/:id (colour index validation) |
 | `contracts.e2e.test.ts` | GET/POST /api/contracts, GET /api/contracts-by-client |
+| `contract-icons.e2e.test.ts` | Contract icons: a created contract stores `patternIndex`; `PATCH /api/contracts/:id` by `pattern` (motif id) and `patternIndex`, 400 `invalid_input` outside the library; every contract payload carries it. `admin-objects-cli.e2e.test.ts` also runs `chronolog contract edit --icon`. |
 | `notes.e2e.test.ts` | POST/GET/PUT/DELETE /api/notes, backlinks, attachments, time-entries sub-resources |
 | `time-entries.e2e.test.ts` | POST/PUT/DELETE /api/time-entries, weekly, weekly-statuses, weeks |
 | `timer.e2e.test.ts` | GET/POST timer status, start, stop, save, discard |

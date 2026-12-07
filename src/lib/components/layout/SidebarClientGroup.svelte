@@ -140,6 +140,7 @@
 				<ContractMark
 					contractName={contract.name}
 					contractId={contract.id}
+					patternIndex={contract.patternIndex}
 					colorIndex={group.clientColorIndex}
 					size="sm"
 					muted={markMuted(contract.isActive)}
@@ -150,7 +151,7 @@
 					data-testid="sidebar-row-client-name">{group.clientName}</span
 				></span>
 			{#if isSelected}
-				<ContractTileRepeat contractId={contract.id} colorIndex={group.clientColorIndex} absorbGap class="mt-0.5" />
+				<ContractTileRepeat contractId={contract.id} patternIndex={contract.patternIndex} colorIndex={group.clientColorIndex} absorbGap class="mt-0.5" />
 			{/if}
 			<span class="mt-0.5">{@render noteCount(contract.noteCount)}</span>
 		</button>
@@ -216,13 +217,14 @@
 					<ContractMark
 						contractName={contract.name}
 						contractId={contract.id}
+						patternIndex={contract.patternIndex}
 						colorIndex={group.clientColorIndex}
 						size="sm"
 						muted={markMuted(contract.isActive)}
 					/>
 					<span class="min-w-0 truncate {isSelected ? '' : 'flex-1'}">{contract.name}{@render inactiveMark(contract.isActive)}</span>
 					{#if isSelected}
-						<ContractTileRepeat contractId={contract.id} colorIndex={group.clientColorIndex} absorbGap />
+						<ContractTileRepeat contractId={contract.id} patternIndex={contract.patternIndex} colorIndex={group.clientColorIndex} absorbGap />
 					{/if}
 					{@render noteCount(contract.noteCount)}
 				</button>

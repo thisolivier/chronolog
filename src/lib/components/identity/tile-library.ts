@@ -10,7 +10,9 @@
  * into a neighbour there were dropped (fine diagonal stripes, a dotted frame, scallops, paired
  * half-discs; after review `target`, too close to `ring`, and `bars-3`, too close to `bars-2`). The order of `TILE_MOTIFS` is the allocation order: never
  * reorder or remove an entry without accepting that every contract may change pattern. The order is
- * frozen from the first deploy of this library (sprint 063-DR): only append.
+ * frozen from the first deploy of this library (sprint 063-DR): only append. Since the contract-icons
+ * change a contract's motif is stored (`contracts.pattern_index`, see `tile-allocation.ts`), so
+ * appending no longer moves anyone; the hash is only the fallback for a contract with no stored index.
  */
 
 export const TILE_VIEWBOX = 24;
@@ -85,6 +87,16 @@ function chevrons(): string {
 	return chevron(0) + chevron(12);
 }
 
+/** A solid five-point star centred on (cx, cy), first point up */
+function star(centerX: number, centerY: number, outerRadius: number, innerRadius: number): string {
+	const points = Array.from({ length: 10 }, (_, index) => {
+		const radius = index % 2 === 0 ? outerRadius : innerRadius;
+		const angle = -Math.PI / 2 + (index * Math.PI) / 5;
+		return [Math.round((centerX + radius * Math.cos(angle)) * 100) / 100, Math.round((centerY + radius * Math.sin(angle)) * 100) / 100];
+	});
+	return polygon(points);
+}
+
 /**
  * The library, in allocation order. Ids name the shape (`-v`, `-down`, `-r`: turned versions).
  */
@@ -120,8 +132,22 @@ export const TILE_MOTIFS: readonly TileMotif[] = [
 	{ id: 'triangle-up', shapes: polygon([[12, 2], [23, 21], [1, 21]]) },
 	{ id: 'triangle-down', shapes: rotated(180, polygon([[12, 2], [23, 21], [1, 21]])) },
 	{ id: 'half-disc-r', shapes: rotated(90, path('M2 20a10 10 0 0 1 20 0Z')) },
-	{ id: 'bricks', shapes: rect(0, 1, 10, 4) + rect(12, 1, 10, 4) + rect(6, 9, 10, 4) + rect(18, 9, 6, 4) + rect(0, 9, 4, 4) + rect(0, 17, 10, 4) + rect(12, 17, 10, 4) }
+	{ id: 'bricks', shapes: rect(0, 1, 10, 4) + rect(12, 1, 10, 4) + rect(6, 9, 10, 4) + rect(18, 9, 6, 4) + rect(0, 9, 4, 4) + rect(0, 17, 10, 4) + rect(12, 17, 10, 4) },
+	// Appended for the contract-icons change (owner's descriptions, 2026-12): indexes 32–36
+	{ id: 'square-punched-triangle', shapes: path('M1 1h22v22h-22ZM12 5.5l7 12.5h-14Z') },
+	// The square stays whole at the edges (unlike the inset `bowtie`): only its top and bottom wedges are cut out
+	{ id: 'slice-sides', shapes: path('M0 0h24v24h-24ZM4.5 2h15l-7.5 8ZM4.5 22h15l-7.5-8Z') },
+	{ id: 'frame-x', shapes: path('M1 1h22v22h-22ZM4.5 4.5v15h15v-15Z') + rotated(45, rect(10.25, 5.5, 3.5, 13) + rect(5.5, 10.25, 13, 3.5)) },
+	{ id: 'star', shapes: star(12, 12.9, 11.8, 5.2) },
+	{ id: 'crosshatch', shapes: rotated(45, rect(5.75, -6, 4.5, 36) + rect(13.75, -6, 4.5, 36) + rect(-6, 5.75, 36, 4.5) + rect(-6, 13.75, 36, 4.5)) }
 ];
+
+/**
+ * The library size before the contract-icons change. Contracts that existed then were backfilled
+ * into `contracts.pattern_index` with `fnv1a32(id) % LEGACY_TILE_COUNT` (migration 0012), so none
+ * changed tile. Never change this value.
+ */
+export const LEGACY_TILE_COUNT = 32;
 
 /** The motif count; allocation is modulo this */
 export const TILE_COUNT = TILE_MOTIFS.length;
@@ -163,16 +189,27 @@ export function tileMaskStyle(index: number, tileSize: string, repeat: 'no-repea
 	return declarations.flatMap(([property, value]) => [`-webkit-${property}: ${value}`, `${property}: ${value}`]).join('; ');
 }
 
-/**
- * The contract's motif index: FNV-1a (32-bit) of its id, modulo the library size. Deterministic,
- * so every surface draws the same tile for a contract with no stored assignment (DS-02 / DS-07).
- * Two contracts may share a motif; a persisted, collision-avoiding assignment is a backlog item.
- */
-export function tileIndexForContract(contractId: string): number {
+/** FNV-1a (32-bit, unsigned) of a string's UTF-16 code units; a UUID is ASCII, so of its bytes */
+export function fnv1a32(text: string): number {
 	let hash = 0x811c9dc5;
-	for (let position = 0; position < contractId.length; position += 1) {
-		hash ^= contractId.charCodeAt(position);
+	for (let position = 0; position < text.length; position += 1) {
+		hash ^= text.charCodeAt(position);
 		hash = Math.imul(hash, 0x01000193);
 	}
-	return (hash >>> 0) % TILE_COUNT;
+	return hash >>> 0;
+}
+
+/**
+ * The contract's hash motif: FNV-1a (32-bit) of its id, modulo the library size. The fallback for
+ * a contract with no stored `pattern_index`, and the starting point when one is allocated on create
+ * (`tile-allocation.ts`). Deterministic, so every surface draws the same tile (DS-02 / DS-07).
+ */
+export function tileIndexForContract(contractId: string): number {
+	return fnv1a32(contractId) % TILE_COUNT;
+}
+
+/** The library index of a motif id (`crosshatch` → 36), or null for an unknown id */
+export function tileIndexForMotifId(motifId: string): number | null {
+	const index = TILE_MOTIFS.findIndex((motif) => motif.id === motifId.trim().toLowerCase());
+	return index === -1 ? null : index;
 }

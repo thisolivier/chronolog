@@ -29,4 +29,10 @@ describe('ContractMark', () => {
 		expect(html).toContain('mask-image');
 		expect(html).not.toContain('RG');
 	});
+
+	it('draws the stored tile when one is given, the hash otherwise (contract-icons)', () => {
+		const contractId = '3f2b8c1e-5d4a-4e6f-9a7b-0c1d2e3f4a5b';
+		expect(markup({ contractId, patternIndex: 36 })).toContain('data-tile="crosshatch"');
+		expect(markup({ contractId, patternIndex: null })).toContain(`data-tile="${TILE_MOTIFS[tileIndexForContract(contractId)].id}"`);
+	});
 });

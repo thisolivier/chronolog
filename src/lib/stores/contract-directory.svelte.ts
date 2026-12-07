@@ -3,6 +3,9 @@
  * archived ones included. Other parts of the shell (page `<title>`, panel headers, phone labels) name
  * the selected contract from `labels` without another request, archived contracts too.
  *
+ * Contract marks read each contract's stored pattern tile from here (`patternIndexOf`), so a
+ * surface whose payload carries only a contract id still draws the tile chosen in Settings.
+ *
  * The store decides what is active (sprint 033-CL): `sections` splits the list into the active
  * clients and the Archived section (`$lib/utils/sidebar-sections.ts`).
  */
@@ -51,6 +54,11 @@ class ContractDirectory {
 		)
 	);
 
+	/** Stored pattern tiles by contract id (contract-icons) */
+	patternIndexes = $derived<Record<string, number | null>>(
+		Object.fromEntries(this.contracts.map((contract) => [contract.id, contract.patternIndex ?? null]))
+	);
+
 	/** Active clients and the Archived section, as the sidebar draws them */
 	sections = $derived(buildSidebarSections(this.contracts));
 
@@ -64,6 +72,16 @@ class ContractDirectory {
 		this.contracts = this.contracts.map((contract) =>
 			positionOf.has(contract.clientId) ? { ...contract, clientSortOrder: positionOf.get(contract.clientId) } : contract
 		);
+	}
+
+	/** A contract's stored tile; null when it has none or the sidebar has not loaded it */
+	patternIndexOf(contractId: string): number | null {
+		return this.patternIndexes[contractId] ?? null;
+	}
+
+	/** Apply a tile chosen in Settings at once, before the next sidebar load */
+	setPatternIndex(contractId: string, patternIndex: number): void {
+		this.contracts = this.contracts.map((contract) => (contract.id === contractId ? { ...contract, patternIndex } : contract));
 	}
 
 	isArchived(contractId: string | null): boolean {

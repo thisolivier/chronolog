@@ -21,7 +21,7 @@ db/
   schema/
     users.ts          # Users table
     clients.ts        # Clients table (belongs to user; archived_at, is_system, sort_order)
-    contracts.ts      # Contracts table (belongs to client; archived_at, is_system)
+    contracts.ts      # Contracts table (belongs to client; archived_at, is_system, pattern_index)
     deliverables.ts   # Deliverables table (belongs to contract)
     work-types.ts     # Work types table (belongs to deliverable)
     time-entries.ts   # Time entries table (links user, contract, deliverable, work type)
@@ -63,6 +63,10 @@ Deleting a note sets `notes.deleted_at` (partial index `notes_trash_user_id_idx`
 Migration `0010`: `notes.pinned_at timestamptz` and `clients.sort_order integer not null default 0`. A pinned note has `pinned_at` set (and `is_pinned` true; the old boolean is kept in step for older readers and can be dropped later); lists order by `pinned_at desc nulls last`, then `updated_at desc` (`noteListOrder` in `queries/notes.ts`). The migration gives notes already marked `is_pinned` a `pinned_at` equal to their `updated_at`. `queries/note-pins.ts` pins and unpins without touching `updated_at`. `listNotesForUser({ clientId })` lists every contract of a client (the client view).
 
 Client names are encrypted, so the migration cannot number clients by name: every client starts at 0, and `sort_order`, then name, reads exactly as the old name order. `queries/client-order.ts` holds `compareClientOrder`, `reorderClientsForUser` (listed clients first, the rest after in their current order, all renumbered 0..n-1 in one locked transaction), `moveClientToPosition` (the CLI's `--order`) and `nextClientSortOrder` (a new client lands by name until the user has reordered, then last).
+
+## Contract icons (migration 0012)
+
+`contracts.pattern_index integer` (nullable) stores each contract's pattern tile, an index into `TILE_MOTIFS` (`src/lib/components/identity/tile-library.ts`). The migration adds the column and backfills every existing contract in SQL with FNV-1a 32-bit of its id text modulo 32, the library size before the column (a recursive CTE per row, bigint arithmetic masked to 32 bits), so no contract's tile changed; `queries/contract-pattern-backfill.test.ts` runs that statement and checks it against the TypeScript hash. `createContract` stores a tile (the hash motif, or the next one no sibling of the client draws; `tile-allocation.ts`), as does the default "General" contract in `app-user.ts`; `updateContract` takes `patternIndex`. Null (the system Deleted Contract, seed rows) draws the hash motif.
 
 ## Archiving and Safe Deletion
 

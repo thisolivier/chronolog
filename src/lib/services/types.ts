@@ -15,6 +15,8 @@ export type ContractsByClientResult = {
 	clientColorIndex: number;
 	/** The client's manual sidebar position (sprint 039-CL); clients sort by it, then by name */
 	clientSortOrder?: number;
+	/** The contract's stored pattern tile (contract-icons); null or absent draws the id's hash motif */
+	patternIndex?: number | null;
 	noteCount: number;
 	/** Only with `includeArchived` (sprint 031-CL): the contract, or its client, is archived */
 	archived?: boolean;
@@ -34,6 +36,8 @@ export type ContractOption = {
 	clientName: string;
 	clientShortCode: string;
 	clientColorIndex: number;
+	/** The contract's stored pattern tile (contract-icons); null draws the id's hash motif */
+	patternIndex?: number | null;
 };
 
 export type CreateContractInput = {

@@ -4,10 +4,20 @@
 	import DeliverableCard from '$lib/components/admin/DeliverableCard.svelte';
 	import FormFeedback from '$lib/components/admin/FormFeedback.svelte';
 	import { escapeCancels, closeOnSuccess } from '$lib/components/admin/form-enhancers';
+	import ContractMark from '$lib/components/identity/ContractMark.svelte';
+	import TilePicker from '$lib/components/identity/TilePicker.svelte';
+	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
 
 	let { data, form } = $props();
 
 	let isEditingContract = $state(false);
+	/** The icon chosen in the open form; reset from the saved one each time the form opens */
+	let chosenTileIndex = $state(0);
+
+	function startEditing() {
+		chosenTileIndex = data.tileIndex;
+		isEditingContract = true;
+	}
 	let showCreateDeliverableForm = $state(false);
 
 	let actionBase = $derived(`/admin/clients/${data.client.id}/contracts/${data.contract.id}`);
@@ -32,11 +42,18 @@
 			<form
 				method="POST"
 				action="{actionBase}?/updateContract"
-				use:enhance={closeOnSuccess(() => (isEditingContract = false))}
+				use:enhance={closeOnSuccess(() => {
+					isEditingContract = false;
+					// Marks elsewhere read the tile from the contract directory: no stale tile before the sidebar reloads
+					contractDirectory.setPatternIndex(data.contract.id, chosenTileIndex);
+				})}
 				use:escapeCancels={() => (isEditingContract = false)}
 				class="space-y-4"
 			>
-				<h2 class="text-lg font-medium text-ink">Edit Contract</h2>
+				<div class="flex items-center gap-3">
+					<ContractMark contractName={data.contract.name} contractId={data.contract.id} patternIndex={chosenTileIndex} colorIndex={data.client.colorIndex} size="lg" />
+					<h2 class="text-lg font-medium text-ink">Edit Contract</h2>
+				</div>
 				<div class="grid gap-4 sm:grid-cols-2">
 					<div>
 						<label for="edit-contract-name" class="block text-sm font-medium text-ink-soft">Name</label>
@@ -70,6 +87,7 @@
 					/>
 					<label for="edit-contract-active" class="text-sm text-ink-soft">Active</label>
 				</div>
+				<TilePicker bind:value={chosenTileIndex} colorIndex={data.client.colorIndex} />
 				<div class="flex justify-end gap-2">
 					<button type="button" onclick={() => (isEditingContract = false)} class="rounded-md btn-secondary px-4 py-2 text-sm">Cancel</button>
 					<button type="submit" class="rounded-md btn-primary px-4 py-2 text-sm font-medium">Save</button>
@@ -79,6 +97,7 @@
 			<div class="flex items-center justify-between">
 				<div>
 					<div class="flex items-center gap-3">
+						<ContractMark contractName={data.contract.name} contractId={data.contract.id} patternIndex={data.tileIndex} colorIndex={data.client.colorIndex} size="lg" />
 						<h2 class="text-xl font-semibold text-ink">{data.contract.name}</h2>
 						<span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium {data.contract.isActive ? 'bg-leaf-100 text-leaf-800' : 'bg-chalk-100 text-ink'}">
 							{data.contract.isActive ? 'Active' : 'Inactive'}
@@ -89,7 +108,8 @@
 					{/if}
 				</div>
 				<button
-					onclick={() => (isEditingContract = true)}
+					onclick={startEditing}
+					data-testid="edit-contract-button"
 					class="rounded-md btn-secondary px-3 py-1.5 text-sm"
 				>
 					Edit Contract

@@ -15,7 +15,9 @@ Database queries are centralized in `src/lib/server/db/queries/` to keep route f
 /admin/clients                  — Client list with create/edit/archive/delete
 /admin/clients/[clientId=uuid]  — Client detail with contracts list
 /admin/clients/[clientId=uuid]/contracts/[contractId=uuid]
-                                — Contract detail with deliverables and work types
+                                — Contract detail with deliverables and work types; Edit Contract
+                                  includes the icon picker (`TilePicker`, posts `pattern_index`,
+                                  validated against the tile library by `updateContract`)
 /settings                       — Settings hub: links to Clients and contracts and Two-factor
 /settings/two-factor            — Two-factor authentication
 ```
