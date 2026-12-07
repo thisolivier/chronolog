@@ -19,6 +19,7 @@
 	import OutboxMarker from '$lib/offline/OutboxMarker.svelte';
 	import WikiLinkInput from './WikiLinkInput.svelte';
 	import AttachNoteButton from './AttachNoteButton.svelte';
+	import SplitEntryButton from './SplitEntryButton.svelte';
 	import EntryClassificationEditor from './EntryClassificationEditor.svelte';
 	import { attachNewNoteToEntry, attachNoteBlockedReason } from './attach-note';
 	import { splitFormerlyLines } from './formerly-lines';
@@ -548,12 +549,20 @@
 				/>
 			</div>
 		{:else}
-			<button
-				bind:this={timeButton}
-				onclick={startEditingTime}
-				class="entry-field text-right text-sm leading-5 font-semibold tabular-nums text-ink"
-				title="Click to edit time"
-			>{durationDisplay}</button>
+			<!-- Split time sits left of the duration, so the durations still end under the day total -->
+			<div class="flex items-center gap-1">
+				<SplitEntryButton
+					{entry}
+					otherOutboxKey={entry.clientRequestId ? `entry:${entry.clientRequestId}` : null}
+					onSplit={() => onUpdated?.()}
+				/>
+				<button
+					bind:this={timeButton}
+					onclick={startEditingTime}
+					class="entry-field text-right text-sm leading-5 font-semibold tabular-nums text-ink"
+					title="Click to edit time"
+				>{durationDisplay}</button>
+			</div>
 			{#if timeRangeDisplay}
 				<div class="text-xs leading-4 tabular-nums text-ink-faint" data-testid="entry-time-range">{timeRangeDisplay}</div>
 			{/if}

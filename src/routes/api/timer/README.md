@@ -33,7 +33,9 @@ the user's local wall clock, sent by the browser or the CLI.
   The same `clientRequestId` again answers the first outcome with `replayed: true`. Errors write
   nothing: 400 `invalid_split` / `invalid_boundary` / `contract_required` / `boundary_outside` /
   `interval_too_long`, the entry reference errors, 404, 409 `not_a_draft` / `timer_changed`.
-  Only the live draft can be split, never a saved entry.
+  Only the live draft can be split here; a saved entry has its own split,
+  `POST /api/time-entries/[id]/split` (`../time-entries/entry-split-request.ts`, which reuses this
+  folder's moment parsing and limits).
 
 Times are local wall clock; `expectedStartedAt` and `boundary` are `YYYY-MM-DDTHH:MM[:SS]`.
 

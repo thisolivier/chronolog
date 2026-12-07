@@ -6,6 +6,9 @@
 import { connectivity } from '$lib/stores/connectivity.svelte';
 import { isOfflineError } from './replay-transport';
 
+/** A saved entry whose changes still wait in the outbox cannot be split until they are sent */
+export const QUEUED_ENTRY_SPLIT_MESSAGE = 'This entry has changes waiting to be sent. Split it once they reach the server.';
+
 export class NotAvailableOfflineError extends Error {
 	constructor(action: string) {
 		super(`${action} is not available offline. Reconnect and try again.`);

@@ -28,6 +28,8 @@ import type { TimerLocalStart,
 	TimerEntry,
 	SaveTimerInput,
 	SplitTimerInput,
+	SplitTimeEntryInput,
+	SplitTimeEntryResult,
 	SplitTimerResult,
 	ResumeTimerOptions,
 	DeliverableOption,
@@ -216,6 +218,10 @@ export class FetchDataService implements DataService {
 
 	async deleteTimeEntry(entryId: string): Promise<void> {
 		await deleteRequest(`/api/time-entries/${entryId}`);
+	}
+
+	async splitTimeEntry(entryId: string, input: SplitTimeEntryInput): Promise<SplitTimeEntryResult> {
+		return postJson<SplitTimeEntryResult>(`/api/time-entries/${entryId}/split`, input);
 	}
 
 	/** Posts the Monday, never a week number, so the client cannot disagree with the server's rule (061-DR) */

@@ -17,6 +17,7 @@ import * as noteTimeEntriesRoute from './notes/[noteId]/time-entries/+server';
 import * as weeklyStatusesRoute from './time-entries/weekly-statuses/+server';
 import * as timeEntriesRoute from './time-entries/+server';
 import * as timeEntryRoute from './time-entries/[id]/+server';
+import * as timeEntrySplitRoute from './time-entries/[id]/split/+server';
 
 type AnyHandler = (event: never) => Response | Promise<Response>;
 
@@ -91,7 +92,8 @@ describe('malformed JSON bodies are 400 invalid_json', () => {
 		['DELETE /api/notes/[noteId]/time-entries', noteTimeEntriesRoute.DELETE, 'DELETE', () => ({ noteId: ownerNoteId })],
 		['POST /api/time-entries/weekly-statuses', weeklyStatusesRoute.POST, 'POST', () => ({})],
 		['POST /api/time-entries', timeEntriesRoute.POST, 'POST', () => ({})],
-		['PATCH /api/time-entries/[id]', timeEntryRoute.PATCH, 'PATCH', () => ({ id: strangerEntryId })]
+		['PATCH /api/time-entries/[id]', timeEntryRoute.PATCH, 'PATCH', () => ({ id: strangerEntryId })],
+		['POST /api/time-entries/[id]/split', timeEntrySplitRoute.POST, 'POST', () => ({ id: strangerEntryId })]
 	];
 
 	it.each(cases)('%s', async (_label, handler, method, params) => {
@@ -173,6 +175,24 @@ describe('writes to a contract the caller does not own are 403', () => {
 			body: JSON.stringify({ description: 'mine now' })
 		});
 		expect(response.status).toBe(404);
+	});
+
+	it('POST /api/time-entries/[id]/split on someone else’s entry is a 404, and a split into their contract a 403', async () => {
+		const split = (contractId: string) =>
+			call(timeEntrySplitRoute.POST, {
+				userId: ownerId,
+				params: { id: strangerEntryId },
+				body: JSON.stringify({
+					clientRequestId: `hardening-split-${suffix}-${contractId.slice(0, 8)}`,
+					expectedStartedAt: '2026-11-03T09:00',
+					expectedEndedAt: '2026-11-03T10:00',
+					boundary: '2026-11-03T09:30',
+					first: { contractId },
+					second: { contractId }
+				})
+			});
+		expect((await split(ownerContractId)).status).toBe(404);
+		expect((await split(strangerContractId)).status).toBe(403);
 	});
 
 	it('linking someone else’s entry to a note is a 404', async () => {

@@ -18,6 +18,8 @@ import type {
 	NoteDetail,
 	ResumeTimerOptions,
 	SplitTimerInput,
+	SplitTimeEntryInput,
+	SplitTimeEntryResult,
 	SplitTimerResult,
 	TimerEntry,
 	NoteSearchOptions,
@@ -49,7 +51,7 @@ import { cachedEntry, entryDisplayNames, knownNotes, searchCachedNotes, titlesFr
 import { isOfflineError } from './replay-transport';
 import { compareRanked, matchNote, parseSearchQuery } from '$lib/search/record-matcher';
 import { scheduleReplay, substituteExpectedUpdatedAt } from './offline-session.svelte';
-import { runOnlineOnly } from './online-only';
+import { QUEUED_ENTRY_SPLIT_MESSAGE, runOnlineOnly } from './online-only';
 
 const NOTE_FIELDS = ['title', 'content', 'contentJson'] as const;
 const ENTRY_FIELDS = ['contractId', 'deliverableId', 'workTypeId', 'date', 'startTime', 'endTime', 'durationMinutes', 'description'] as const;
@@ -421,6 +423,19 @@ export class OfflineDataService extends FetchDataService {
 			if (this.canQueueAfter(error)) return this.queueEntryRemoval(resolvedId);
 			throw error;
 		}
+	}
+
+	/**
+	 * Splitting a saved entry is online only, like the timer split: two rows change at once, which
+	 * the per-resource outbox cannot replay as one. An entry with changes still waiting in the
+	 * queue (or made offline and not sent yet) is refused, so the split never races its own edits.
+	 */
+	async splitTimeEntry(entryId: string, input: SplitTimeEntryInput): Promise<SplitTimeEntryResult> {
+		const resolvedId = this.queuedCreateAlias('entry', this.idMap()[entryId] ?? entryId);
+		if (isTempId(resolvedId) || (outbox.isOpen && outbox.hasItemFor(`entry:${resolvedId}`))) {
+			throw new Error(QUEUED_ENTRY_SPLIT_MESSAGE);
+		}
+		return runOnlineOnly('Splitting an entry', () => super.splitTimeEntry(resolvedId, input));
 	}
 
 	// -- Timer: online only, never queued --

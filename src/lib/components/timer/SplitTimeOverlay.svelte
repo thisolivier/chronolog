@@ -21,6 +21,7 @@
 	import SplitContentFields from './SplitContentFields.svelte';
 	import SplitTimesFields from './SplitTimesFields.svelte';
 	import { splitSession } from './split-session.svelte';
+	import { overlayPortal } from './overlay-portal';
 	import {
 		applyDurationText,
 		atClockNear,
@@ -138,24 +139,6 @@
 
 	function handleBackdropClick(event: MouseEvent) {
 		if (event.target === event.currentTarget) splitSession.dismiss();
-	}
-
-	/** Move the overlay to <body> and make the rest of the page inert while it is open */
-	function overlayPortal(node: HTMLElement) {
-		document.body.appendChild(node);
-		const madeInert: Element[] = [];
-		for (const sibling of Array.from(document.body.children)) {
-			if (sibling === node || sibling.hasAttribute('inert') || sibling.tagName === 'SCRIPT') continue;
-			sibling.setAttribute('inert', '');
-			madeInert.push(sibling);
-		}
-		node.focus();
-		return {
-			destroy() {
-				for (const element of madeInert) element.removeAttribute('inert');
-				node.remove();
-			}
-		};
 	}
 
 	const cardClass = 'flex w-[min(23rem,calc(50vw-3.5rem))] flex-col rounded-panel bg-surface p-5 shadow-menu';

@@ -365,6 +365,38 @@ export type SplitTimerResult = {
 		| { kind: 'gone' };
 };
 
+/** One part of a saved entry's split: each part is a saved entry, so the contract is required */
+export type EntrySplitPart = {
+	contractId: string;
+	deliverableId?: string | null;
+	workTypeId?: string | null;
+	description?: string | null;
+};
+
+/**
+ * `POST /api/time-entries/[id]/split`: the entry becomes the first part, a new entry the second.
+ * Moments are local `YYYY-MM-DDTHH:MM[:SS]`; `start` / `end` move the outer From / To.
+ */
+export type SplitTimeEntryInput = {
+	/** Reuse the same ID when retrying: the split then happens once */
+	clientRequestId: string;
+	/** The From / To the client shows; different times on the server are a 409 `entry_changed` */
+	expectedStartedAt: string;
+	expectedEndedAt: string;
+	start?: string;
+	boundary: string;
+	end?: string;
+	first: EntrySplitPart;
+	second: EntrySplitPart;
+};
+
+export type SplitTimeEntryResult = {
+	/** True when this clientRequestId had already split: the first outcome, nothing written again */
+	replayed: boolean;
+	first: { id: string; date: string };
+	second: { id: string; date: string };
+};
+
 /** `PATCH /api/timer` with `resume: true`: a stopped timer runs again, from its start unless `start` moves it */
 export type ResumeTimerOptions = {
 	start?: TimerLocalStart;

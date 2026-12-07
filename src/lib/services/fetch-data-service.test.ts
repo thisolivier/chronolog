@@ -761,6 +761,25 @@ describe('FetchDataService', () => {
 			expect(result).toEqual(answer);
 		});
 
+		it('splitTimeEntry posts the split of a saved entry to its own split endpoint', async () => {
+			const answer = { replayed: false, first: { id: 'entry-1', date: '2026-11-07' }, second: { id: 'entry-2', date: '2026-11-07' } };
+			mockFetch.mockResolvedValueOnce(mockJsonResponse(answer));
+			const input = {
+				clientRequestId: 'split-entry-1',
+				expectedStartedAt: '2026-11-07T09:00:00',
+				expectedEndedAt: '2026-11-07T11:00:00',
+				boundary: '2026-11-07T10:00:00',
+				first: { contractId: 'contract-1', description: 'Workshop' },
+				second: { contractId: 'contract-1', description: 'Write-up' }
+			};
+			const result = await service.splitTimeEntry('entry-1', input);
+			const [url, options] = getLastFetchCall(mockFetch);
+			expect(url).toBe('/api/time-entries/entry-1/split');
+			expect(options?.method).toBe('POST');
+			expect(getLastFetchBody(mockFetch)).toEqual(input);
+			expect(result).toEqual(answer);
+		});
+
 		it('resumeTimer sends PATCH /api/timer with resume, and a new start only when given', async () => {
 			mockFetch.mockResolvedValue(mockJsonResponse({ id: 't1', startTime: '09:50:00', endTime: null, durationMinutes: 0 }));
 			await service.resumeTimer();
@@ -887,6 +906,7 @@ describe('DelegatingDataService', () => {
 			saveTimer: vi.fn().mockResolvedValue(undefined),
 			discardTimer: vi.fn().mockResolvedValue(undefined),
 			splitTimer: vi.fn().mockResolvedValue(undefined),
+			splitTimeEntry: vi.fn().mockResolvedValue(undefined),
 			resumeTimer: vi.fn().mockResolvedValue(undefined),
 			getDeliverables: vi.fn().mockResolvedValue([]),
 			getWorkTypes: vi.fn().mockResolvedValue([])
@@ -1087,6 +1107,7 @@ describe('DataService interface completeness', () => {
 		'saveTimer',
 		'discardTimer',
 		'splitTimer',
+		'splitTimeEntry',
 		'resumeTimer',
 		'getDeliverables',
 		'getWorkTypes'
