@@ -15,7 +15,7 @@
 	import { OntologyCascade, type CascadeSelection } from './ontology-cascade.svelte';
 	import { cascadeIdForSave } from './ontology-cascade';
 	import { describeSaveError } from './save-error';
-	import { localDateString } from './local-date';
+	import { localDateString, localTimeString } from './local-date';
 	import { VisualViewportBox, revealFocusedField } from './visual-viewport.svelte';
 	import { lockBodyScroll } from '$lib/utils/scroll-lock';
 	import { parseDuration } from '$lib/utils/duration';
@@ -108,6 +108,9 @@
 			if (parsed.kind === 'range') {
 				entryData.startTime = parsed.startTime;
 				entryData.endTime = parsed.endTime;
+			} else {
+				// A total alone: the time it was made places it in the day (owner request 2026-12-07)
+				entryData.startTime = localTimeString();
 			}
 			const created = await dataService.createTimeEntry(entryData);
 			onCreated({ entryId: created.id, date: entryDate });

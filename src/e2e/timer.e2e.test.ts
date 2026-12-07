@@ -154,7 +154,6 @@ describe('Timer API', () => {
 			contractId,
 			description: 'Adjusted timer entry',
 			durationMinutes: 45,
-			startTime: null,
 			endTime: null
 		};
 		// Sprint 056-DR: time overrides need the start the client saw
@@ -165,7 +164,10 @@ describe('Timer API', () => {
 		expect(saved.ok).toBe(true);
 		const savedEntry = await saved.json();
 		expect(savedEntry.durationMinutes).toBe(45);
-		expect(savedEntry.startTime).toBeNull();
+		// A total keeps the timer's start (its place in the day) and has no end (2026-12-07)
+		expect(savedEntry.startTime).toBe(startData.startTime);
+		expect(savedEntry.endTime).toBeNull();
 		expect(savedEntry.isDraft).toBe(false);
+		expect((await (await authGet('/api/timer/status')).json()).timer).toBeNull();
 	});
 });

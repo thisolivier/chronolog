@@ -80,6 +80,8 @@ Client names are encrypted, so the migration cannot number clients by name: ever
 - **Deliverable or work type**: entries keep a `Formerly: ...` line, then their reference is cleared and the row deleted.
 - **Usage counts**: `getContractUsage` and `getEntryCountsBy` feed the confirm dialogs.
 
+Time entry times (2026-12-07): `start_time` is a range's or timer's start, or the time a total-only entry was made; a total typed over a range keeps it and clears `end_time`. `listTimeEntriesForWeek` / `listTimeEntriesInRange` (and so `getWeeklySummary`) return each day in day order (`$lib/utils/entry-order.ts`; legacy rows without a start by their `created_at` clock time in the caller's timezone). A running timer is only ever `is_draft = true` with no `end_time` (`getRunningTimer` reads `is_draft`); a saved total with a start and no end is not one.
+
 `queries/entry-references.ts` (`assertEntryReferences`) is the one rule for what an entry may point at: the contract is the user's, the deliverable is on that contract, the work type is under that deliverable (so never without one). Every entry write route calls it (through `entryReferenceProblem` in `src/routes/api/time-entries/entry-input.ts`); `scripts/check-entry-references.mjs` reports existing rows that break it.
 
 ## Timer draft: save, discard, split, resume (sprint 056-DR)

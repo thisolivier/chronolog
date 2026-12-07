@@ -291,6 +291,8 @@ export type TimeEntryDisplay = {
 	date: string;
 	/** The offline outbox's temp ID this entry was created with, if any (sprint 045-CL) */
 	clientRequestId?: string | null;
+	/** ISO creation time: places and labels a legacy entry with no start (absent on queued creates) */
+	createdAt?: string;
 };
 
 // -- Timer --

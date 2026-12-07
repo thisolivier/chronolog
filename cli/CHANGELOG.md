@@ -14,6 +14,17 @@ The CLI ships in the repo and takes its version from the root `package.json` (`c
   `contracts.pattern_index`, backfilled so no contract's tile changes. Five motifs are added to the
   library (`square-punched-triangle`, `slice-sides`, `frame-x`, `star`, `crosshatch`).
 
+## Unreleased (entry start order, 2026-12-07)
+
+- `edit <id> --duration 2h` keeps the entry's start time and clears only its end (it used to clear
+  both); a range still sets both. The summary shows the one time: `2h (09:00)`.
+- `log` and `import` with a plain duration store the time the entry was made as its start (the
+  server's clock in the CLI's `X-Timezone`); `log` prints it as `45m (14:05)`. Entries list in
+  start-time order within each day (`GET /api/time-entries?from=&to=`); older entries with no start
+  sort by when they were made, in the CLI's timezone.
+- `PATCH /api/time-entries/<timer id>` with a duration or times is refused (409 `entry_is_timer`).
+- No database change.
+
 ## 1.7.3 (sprint 066-TR follow-up, 2026-11-11): pull the contract sheet down to close it
 
 - In the app on a phone, the Total time contract sheet closes when pulled down from the top of its

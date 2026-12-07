@@ -505,7 +505,8 @@
 				durationMinutes: timeWasAdjusted
 					? (data.durationMinutes as number)
 					: Math.max(1, Math.ceil(elapsedSeconds / 60)),
-				startTime: (timeWasAdjusted ? data.startTime : startTime) || undefined,
+				// A total alone keeps the timer's start (only a range sends its own)
+				startTime: (timeWasAdjusted ? data.startTime || startTime : startTime) || undefined,
 				endTime: (timeWasAdjusted ? data.endTime : endTime) || undefined
 			});
 			savedEntryId = created.id;

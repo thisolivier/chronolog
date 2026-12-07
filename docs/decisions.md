@@ -3,6 +3,19 @@
 Short, dated records of decisions the owner has taken. Newest first. Sprint specs and reviews hold
 the detail; this file is the index a new session reads first.
 
+## 2026-12-07 — Entry times: a total keeps its start; days order by start
+
+- **A total typed over a range keeps the start** and clears only the end (the range would no
+  longer add up). Totals and every sum still use the stored `duration_minutes`.
+- **A new total-only entry stores when it was made** as its start: the browser's local clock, or
+  for the CLI and import the server's clock read in the caller's `X-Timezone`. Owner: "time when the
+  entry was made" is what a total's single time means, backdated entries included.
+- **Day order** is start time, falling back to the local clock time of `created_at` for older rows
+  with no start; one rule in `src/lib/utils/entry-order.ts`. A card shows the range, or one time.
+- **Running is `is_draft`, never "no end time".** A saved entry with a start and no end is not a
+  timer anywhere; editing a timer draft's times through the entry routes is refused
+  (`entry_is_timer`). No schema migration.
+
 ## 2026-11-03 — Production and security posture
 
 - **Hosting:** app + Postgres containerised on the Mac mini (OrbStack). Hetzner/Coolify is dropped.

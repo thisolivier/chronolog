@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { parseDuration } from '$lib/utils/duration';
+	import { localTimeString } from '$lib/components/timer/local-date';
 	import { getDataService } from '$lib/services/context';
 	import { getClientBorderClass } from '$lib/utils/client-colors';
 	import CascadeSelect from '$lib/components/timer/CascadeSelect.svelte';
@@ -105,6 +106,9 @@
 			if (parsed.kind === 'range') {
 				entryData.startTime = parsed.startTime;
 				entryData.endTime = parsed.endTime;
+			} else {
+				// A total alone: the time it was made places it in the day (owner request 2026-12-07)
+				entryData.startTime = localTimeString();
 			}
 
 			const created = await dataService.createTimeEntry(entryData);

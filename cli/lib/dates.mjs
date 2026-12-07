@@ -82,3 +82,13 @@ export function formatMinutes(totalMinutes) {
 	if (hours === 0) return `${minutes}m`;
 	return minutes === 0 ? `${hours}h` : `${hours}h${String(minutes).padStart(2, '0')}m`;
 }
+
+/**
+ * An entry's time for a one-line summary: ` (09:00-10:30)` for a range, ` (14:05)` for a total
+ * with its start (when it was started or made), '' when it has neither.
+ */
+export function formatEntryClock(entry) {
+	if (!entry?.startTime) return '';
+	const start = String(entry.startTime).slice(0, 5);
+	return entry.endTime ? ` (${start}-${String(entry.endTime).slice(0, 5)})` : ` (${start})`;
+}

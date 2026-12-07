@@ -3,9 +3,9 @@
 	import {
 		parseDuration,
 		formatMinutes,
-		formatTimeRange,
 		formatDurationInput
 	} from '$lib/utils/duration';
+	import { formatEntryTime } from '$lib/utils/entry-order';
 	import { getDataService } from '$lib/services/context';
 	import ContractSelect from '$lib/components/timer/ContractSelect.svelte';
 	import DurationField from '$lib/components/timer/DurationField.svelte';
@@ -45,6 +45,8 @@
 		clientRequestId?: string | null;
 		description: string | null;
 		date: string;
+		/** When the row was made; a legacy entry with no start shows this time (2026-12-07) */
+		createdAt?: string;
 	};
 
 	let {
@@ -110,7 +112,8 @@
 	let deliverableEditorElement: HTMLElement | undefined = $state();
 
 	let durationDisplay = $derived(formatMinutes(entry.durationMinutes));
-	let timeRangeDisplay = $derived(formatTimeRange(entry.startTime, entry.endTime));
+	// The range, or one time for a total (when it was started or made); see $lib/utils/entry-order
+	let timeRangeDisplay = $derived(formatEntryTime(entry));
 	let contractLabel = $derived(formatContractLabel(entry.clientName, entry.contractName));
 	let hasDeliverableOrWorkType = $derived(Boolean(entry.deliverableName || entry.workTypeName));
 	let missingDetail = $derived(
@@ -206,7 +209,7 @@
 		const saved = await saveFields(
 			parsed.kind === 'range'
 				? { startTime: parsed.startTime, endTime: parsed.endTime, durationMinutes: parsed.durationMinutes }
-				: { startTime: null, endTime: null, durationMinutes: parsed.durationMinutes }
+				: { endTime: null, durationMinutes: parsed.durationMinutes } // a total keeps the start
 		);
 		// A failed save keeps what was typed: the editor opens again with it and the error below
 		if (!saved) {
