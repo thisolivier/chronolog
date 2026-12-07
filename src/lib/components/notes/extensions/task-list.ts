@@ -4,6 +4,7 @@ import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { Plugin, PluginKey, TextSelection, type Transaction } from '@tiptap/pm/state';
 import { canJoin } from '@tiptap/pm/transform';
 import { splitMixedTaskLists } from './task-list-dom';
+import { ChronologListKeymap } from './list-keymap';
 
 /**
  * Checkbox task lists (sprint 040-CL): `- [ ] open` / `- [x] done`, nestable.
@@ -165,5 +166,8 @@ export const TaskListMarkdownNormaliser = Extension.create({
 	}
 });
 
-/** Everything the editor registers for task lists. */
-export const TaskListExtensions = [ChronologTaskList, ChronologTaskItem, TaskListMarkdownNormaliser];
+/**
+ * Everything the editor registers for task lists. `ChronologListKeymap` replaces StarterKit's
+ * ListKeymap, so StarterKit is configured with `listKeymap: false` (see `list-keymap.ts`).
+ */
+export const TaskListExtensions = [ChronologTaskList, ChronologTaskItem, TaskListMarkdownNormaliser, ChronologListKeymap];

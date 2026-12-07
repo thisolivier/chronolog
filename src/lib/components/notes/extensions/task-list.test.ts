@@ -15,7 +15,7 @@ import { TaskListExtensions } from './task-list';
 function createTestEditor(content: string | JSONContent = '') {
 	return new Editor({
 		extensions: [
-			StarterKit.configure({ heading: false, codeBlock: false, text: false, link: false }),
+			StarterKit.configure({ heading: false, codeBlock: false, text: false, link: false, listKeymap: false }),
 			MarkdownText,
 			CodeBlockLowlight.configure({ lowlight: createLowlight(common) }),
 			AnchoredHeading,

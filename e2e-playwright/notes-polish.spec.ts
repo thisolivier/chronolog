@@ -8,6 +8,9 @@
  *   Owner review: the icon is the primary green again, and in the title rows the repeat and New
  *   note are centred on the title line (the contract mark), not on eyebrow and title together.
  * - N3: linked time has no heading; each row starts with a clock glyph; × asks "Unlink?" inline.
+ * - Follow-up (notes-polish branch, owner bug): with the sidebar hidden (desktop ≡, tablet overlay
+ *   closed, phone) the contract's header keeps the same sort row (sort, repeat, New note) under its
+ *   title; on the title line a long contract name had pushed the repeat and New note out of view.
  * Each test signs up its own user. Screenshots: notes-polish-screenshots.spec.ts.
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
@@ -36,6 +39,24 @@ async function expectBorderless(button: Locator) {
 }
 
 const verticalCentre = (rectangle: { y: number; height: number }) => rectangle.y + rectangle.height / 2;
+
+/** The sort row: sort toggle, the repeat, New note on one line, all of them inside the list header */
+async function expectSortRow(page: Page) {
+	const sortRow = header(page).getByTestId('note-list-sort-row');
+	// Hiding the sidebar slides the list for 300 ms: measure once it has settled at the left edge
+	await expect.poll(async () => (await box(header(page))).x).toBe(0);
+	const headerBox = await box(header(page));
+	const sortBox = await box(sortRow.getByTestId('note-sort-toggle'));
+	const repeatBox = await box(sortRow.getByTestId('contract-tile-repeat'));
+	const buttonBox = await box(sortRow.getByRole('button', { name: 'New note', exact: true }));
+	expect(Math.abs(verticalCentre(sortBox) - verticalCentre(buttonBox))).toBeLessThanOrEqual(2);
+	expect(Math.abs(verticalCentre(repeatBox) - verticalCentre(buttonBox))).toBeLessThanOrEqual(2);
+	expect(repeatBox.x).toBeGreaterThanOrEqual(sortBox.x + sortBox.width);
+	expect(repeatBox.width).toBeGreaterThan(40);
+	expect(buttonBox.x).toBeGreaterThanOrEqual(repeatBox.x + repeatBox.width);
+	expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(headerBox.x + headerBox.width);
+	await expect(sortRow.getByRole('button', { name: 'New note', exact: true })).toBeInViewport({ ratio: 1 });
+}
 
 /** Title rows: the repeat (when drawn) and New note are centred on the title line, within 1 px */
 async function expectOnTitleLine(page: Page, reference: Locator, withRepeat: boolean) {
@@ -89,7 +110,7 @@ test.describe('desktop 1280', () => {
 		await expect(page.getByTestId('note-sort-toggle')).toHaveText('Created ↓');
 		await page.getByTestId('note-sort-toggle').click();
 
-		// Sidebar hidden: the contract owns the header again, with the sort toggle on its own row
+		// Sidebar hidden: the contract owns the header again, the same sort row below its title
 		await page.getByRole('button', { name: 'Toggle sidebar' }).click();
 		await expect(context).toHaveAttribute('data-owner', 'contract');
 		await expect(header(page)).toHaveAttribute('data-layout', 'title-rows');
@@ -98,7 +119,7 @@ test.describe('desktop 1280', () => {
 		await expect(page.getByTestId('note-list-count')).toBeVisible();
 		const titleBox = await box(page.getByTestId('note-list-title'));
 		expect((await box(page.getByTestId('note-sort-toggle'))).y).toBeGreaterThan(titleBox.y + titleBox.height - 1);
-		await expectOnTitleLine(page, header(page).getByTestId('contract-mark'), true);
+		await expectSortRow(page);
 
 		// New note still starts a draft for the contract
 		await newNoteButton(page).click();
@@ -219,6 +240,21 @@ test.describe('desktop 1280', () => {
 	});
 });
 
+test.describe('tablet 900', () => {
+	test.use({ viewport: { width: 900, height: 800 } });
+
+	test('sidebar overlay closed: the sort row keeps the repeat and New note', async ({ page, baseURL }) => {
+		await signInAsFreshUser(page, baseURL, 'qa-064-tablet');
+		const seed = await seedNotesPolish(page);
+		await openSeededNote(page, seed);
+		await expect(page.getByTestId('note-list-context')).toHaveAttribute('data-owner', 'contract');
+		await expect(page.getByTestId('note-list-title')).toHaveText(seed.contractName);
+		await expectSortRow(page);
+		await newNoteButton(page).click();
+		await expect(page.getByTestId('draft-note-row')).toBeVisible();
+	});
+});
+
 test.describe('phone', () => {
 	test('N2 / N3 on the phone: title rows, a 44 px icon-only New note, tap to confirm unlinking @iphone', async ({ page, baseURL }, testInfo) => {
 		test.skip(!testInfo.project.name.startsWith('iphone'), 'iPhone projects only');
@@ -234,8 +270,8 @@ test.describe('phone', () => {
 		const buttonBox = await box(newNoteButton(page));
 		expect(buttonBox.width).toBeGreaterThanOrEqual(44);
 		expect(buttonBox.height).toBeGreaterThanOrEqual(44);
-		// The repeat and New note on the title line, level with the contract mark
-		await expectOnTitleLine(page, header(page).getByTestId('contract-mark'), true);
+		// The sort row keeps the repeat and New note under the title
+		await expectSortRow(page);
 
 		// Single-column editor: still no repeat in its header
 		await openSeededNote(page, seed);
