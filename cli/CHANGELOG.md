@@ -4,7 +4,7 @@ The CLI ships in the repo and takes its version from the root `package.json` (`c
 `chronolog me` also shows the server's version). A laptop is up to date after `git pull`. Sprints
 030, 033 and 035 changed nothing in the CLI and are not listed.
 
-## Unreleased (contract-icons): stored contract icons
+## 1.8.0 (2026-12-07, contract-icons): stored contract icons
 
 - New `chronolog contract edit <contract> --icon <motif id>` (e.g. `--icon crosshatch`): sets the
   contract's pattern tile. An unknown id is refused (400) with nothing changed.
@@ -14,7 +14,7 @@ The CLI ships in the repo and takes its version from the root `package.json` (`c
   `contracts.pattern_index`, backfilled so no contract's tile changes. Five motifs are added to the
   library (`square-punched-triangle`, `slice-sides`, `frame-x`, `star`, `crosshatch`).
 
-## Unreleased (entry start order, 2026-12-07)
+## 1.8.0 (2026-12-07, entry start order)
 
 - `edit <id> --duration 2h` keeps the entry's start time and clears only its end (it used to clear
   both); a range still sets both. The summary shows the one time: `2h (09:00)`.
