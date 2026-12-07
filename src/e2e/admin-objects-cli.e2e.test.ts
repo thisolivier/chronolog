@@ -70,6 +70,17 @@ describe('setting up a client through the CLI', () => {
 		expect(await runJson(['deliverables', `${SHORT_CODE}/Launch site`])).toEqual([expect.objectContaining({ id: deliverableId })]);
 	});
 
+	it('sets the contract icon by motif id and refuses an unknown one (contract-icons)', async () => {
+		const edited = await runJson(['contract', 'edit', `${SHORT_CODE}/Launch site`, '--icon', 'crosshatch']);
+		expect(edited).toMatchObject({ id: contractId, patternIndex: 36, pattern: 'crosshatch' });
+		const listed = await runJson(['contracts', SHORT_CODE]);
+		expect(listed).toEqual([expect.objectContaining({ id: contractId, patternIndex: 36 })]);
+
+		const unknown = await runCli(['contract', 'edit', `${SHORT_CODE}/Launch site`, '--icon', 'nonsense', '--json']);
+		expect(unknown.exitCode).not.toBe(0);
+		expect(unknown.stdout + unknown.stderr).toContain('Unknown pattern');
+	});
+
 	it('refuses a duplicate short code (exit 5) and an unknown path (exit 3)', async () => {
 		const duplicate = await runCli(['client', 'add', 'Copycat', '--code', SHORT_CODE, '--json']);
 		expect(duplicate.exitCode).toBe(5);

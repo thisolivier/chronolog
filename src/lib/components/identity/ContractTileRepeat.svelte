@@ -11,10 +11,14 @@
 -->
 <script lang="ts">
 	import { getClientDotClass } from '$lib/utils/client-colors';
-	import { TILE_MOTIFS, tileIndexForContract, tileMaskStyle } from './tile-library';
+	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { TILE_MOTIFS, tileMaskStyle } from './tile-library';
+	import { effectiveTileIndex } from './tile-allocation';
 
 	interface Props {
 		contractId: string;
+		/** The contract's stored tile; omitted: the contract directory's, then the hash (as on ContractMark) */
+		patternIndex?: number | null;
 		/** The client's palette slot (`clients.color_index`) */
 		colorIndex: number;
 		/** Extra classes, e.g. a breakpoint that hides it */
@@ -24,9 +28,9 @@
 		testId?: string;
 	}
 
-	let { contractId, colorIndex, class: extraClass = '', absorbGap = false, testId = 'contract-tile-repeat' }: Props = $props();
+	let { contractId, patternIndex, colorIndex, class: extraClass = '', absorbGap = false, testId = 'contract-tile-repeat' }: Props = $props();
 
-	const tileIndex = $derived(tileIndexForContract(contractId));
+	const tileIndex = $derived(effectiveTileIndex(contractId, patternIndex ?? contractDirectory.patternIndexOf(contractId)));
 </script>
 
 <span

@@ -92,6 +92,16 @@ describe('client and contract commands', () => {
 		expect(api.calls.at(-1).body).toEqual({ isActive: false, description: null });
 	});
 
+	it('contract edit --icon sends the motif id and prints the tile the server stored', async () => {
+		const api = fakeApi({ ...referenceData, [`PATCH /api/contracts/${CONTRACT.id}`]: (body) => ({ contract: { ...CONTRACT, patternIndex: 36, pattern: body.pattern } }) });
+		const printed = [];
+		await contractEdit({ api, print: (text, row) => printed.push({ text, row }), positionals: ['ACME/Website'], flags: { icon: 'crosshatch' } });
+		expect(api.calls.at(-1).body).toEqual({ pattern: 'crosshatch' });
+		expect(printed[0].text).toContain('(icon crosshatch)');
+		expect(printed[0].row.patternIndex).toBe(36);
+		await expect(contractEdit({ api, print: () => {}, positionals: ['ACME/Website'], flags: { icon: true } })).rejects.toThrow(UsageError);
+	});
+
 	it('client remove refuses without --yes when there is no terminal, and deletes with it', async () => {
 		const responses = {
 			...referenceData,

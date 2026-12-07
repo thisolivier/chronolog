@@ -51,7 +51,7 @@
 					]}
 					data-testid="total-time-contract-row"
 				>
-					<ContractMark contractName={contract.name} contractId={contract.id} colorIndex={contract.clientColorIndex} size="md" muted={statusLabel !== null} />
+					<ContractMark contractName={contract.name} contractId={contract.id} patternIndex={contract.patternIndex} colorIndex={contract.clientColorIndex} size="md" muted={statusLabel !== null} />
 					<span class="min-w-0 flex-1">
 						<span class="block font-medium break-words text-ink">{contract.name}</span>
 						{#if statusLabel}<span class="block text-xs text-ink-muted" data-testid="total-time-contract-status">{statusLabel}</span>{/if}

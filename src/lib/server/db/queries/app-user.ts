@@ -4,6 +4,7 @@ import { users } from '$lib/server/db/schema/users';
 import { clients } from '$lib/server/db/schema/clients';
 import { contracts } from '$lib/server/db/schema/contracts';
 import { encryptText } from '$lib/server/crypto/server-cipher';
+import { tileIndexForContract } from '$lib/components/identity/tile-library';
 
 /**
  * In-memory cache of user IDs that have been confirmed to exist in the app
@@ -50,9 +51,13 @@ export async function ensureAppUser(authUser: { id: string; email: string; name:
 				})
 				.returning({ id: clients.id });
 
+			// The first contract of its client: its hash motif is free, so it is stored as is
+			const generalContractId = crypto.randomUUID();
 			await database.insert(contracts).values({
+				id: generalContractId,
 				clientId: internalClient.id,
-				name: encryptText('General')
+				name: encryptText('General'),
+				patternIndex: tileIndexForContract(generalContractId)
 			});
 		}
 

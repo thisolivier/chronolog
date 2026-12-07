@@ -120,7 +120,7 @@ These call the same `/api/*` routes, and so the same rules, as Settings → Clie
 - `client add "<name>" --code SHORT [--emoji X] [--color 0-7]`: the colour defaults to the first one no client uses
 - `client edit <client> [--name] [--code] [--emoji X|none] [--color] [--order N]`, `client archive|unarchive <client>`. `--order N` (sprint 039-CL) moves the client to place N in the app's sidebar among the active clients (1 = top; a number past the end means last) and prints where it landed
 - `client remove <client>`: entries and notes of all its contracts move to Deleted Client / Deleted Contract (each entry keeps a "Formerly:" line), then it is deleted
-- `contract add <client> "<name>" [--description D] [--inactive]`, `contract edit <contract> [--name] [--description D|none] [--active|--inactive]`, `contract archive|unarchive|remove <contract>`
+- `contract add <client> "<name>" [--description D] [--inactive]`, `contract edit <contract> [--name] [--description D|none] [--active|--inactive] [--icon ID]` (`--icon` sets the contract's pattern tile by motif id, e.g. `crosshatch`; the ids are `TILE_MOTIFS` in `src/lib/components/identity/tile-library.ts`), `contract archive|unarchive|remove <contract>`
 - `deliverables <contract> [--all]`, `deliverable add <contract> "<name>" [--order N]`, `deliverable edit <ref> [--name] [--order N]`, `deliverable remove <ref>`
 - `work-types <deliverable> [--all]`, `work-type add <deliverable> "<name>" [--order N]`, `work-type edit <ref> [--name] [--order N]`, `work-type remove <ref>`. The app calls them work types; `tag` / `tags` work as aliases.
 

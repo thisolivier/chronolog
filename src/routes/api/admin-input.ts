@@ -11,6 +11,8 @@
 import { apiError } from '$lib/server/api-errors';
 import { duplicateShortCodeMessage } from '$lib/server/admin-actions';
 import { isUuid } from '$lib/utils/uuid';
+import { effectiveMotifId, isValidTileIndex, parseTileChoice } from '$lib/components/identity/tile-allocation';
+import { TILE_COUNT } from '$lib/components/identity/tile-library';
 
 export type AdminObjectKind = 'client' | 'contract' | 'deliverable' | 'work type';
 
@@ -74,6 +76,27 @@ export function readOptionalSortOrder(body: Record<string, unknown>): number | u
 	return value;
 }
 
+/**
+ * A contract's pattern tile (contract-icons): `patternIndex` (0 … TILE_COUNT − 1) or `pattern`
+ * (a motif id such as `crosshatch`, the CLI's `--icon`); absent → `undefined`.
+ */
+export function readOptionalPatternIndex(body: Record<string, unknown>): number | undefined | Response {
+	const field = body.patternIndex !== undefined ? 'patternIndex' : body.pattern !== undefined ? 'pattern' : null;
+	if (field === null) return undefined;
+	// `patternIndex` is strictly a number; `pattern` is a motif id (or an index written as text)
+	const index = field === 'patternIndex' ? (isValidTileIndex(body.patternIndex) ? body.patternIndex : null) : parseTileChoice(body.pattern);
+	if (index === null) {
+		return apiError(
+			400,
+			field === 'patternIndex'
+				? `patternIndex must be a whole number from 0 to ${TILE_COUNT - 1}`
+				: `Unknown pattern “${String(body[field])}”`,
+			'invalid_input'
+		);
+	}
+	return index;
+}
+
 export function wantsArchived(url: URL): boolean {
 	return url.searchParams.get('includeArchived') === 'true';
 }
@@ -116,8 +139,10 @@ type ContractRow = {
 	isActive: boolean;
 	sortOrder: number;
 	archivedAt: Date | null;
+	patternIndex: number | null;
 };
 
+/** `patternIndex` is the stored tile (null: hash fallback); `pattern` the motif id drawn either way */
 export function contractJson(contract: ContractRow) {
 	return {
 		id: contract.id,
@@ -126,6 +151,8 @@ export function contractJson(contract: ContractRow) {
 		description: contract.description,
 		isActive: contract.isActive,
 		sortOrder: contract.sortOrder,
+		patternIndex: contract.patternIndex,
+		pattern: effectiveMotifId(contract.id, contract.patternIndex),
 		archived: contract.archivedAt !== null,
 		archivedAt: contract.archivedAt
 	};

@@ -7,6 +7,7 @@ import {
 	encryptText
 } from '$lib/server/crypto/server-cipher';
 import { compareNames } from './clients';
+import { allocateTileIndex, effectiveTileIndex } from '$lib/components/identity/tile-allocation';
 
 type ContractRow = typeof contracts.$inferSelect;
 
@@ -74,25 +75,35 @@ export async function getContractForUser(contractId: string, userId: string) {
 	return { ...decryptContract(row.contract), clientArchivedAt: row.clientArchivedAt };
 }
 
-/** New contracts go to the end of their client's manual order. */
+/**
+ * New contracts go to the end of their client's manual order, with a pattern tile no sibling
+ * contract of the client draws where the library allows (`allocateTileIndex`).
+ */
 export async function createContract(
 	clientId: string,
 	name: string,
 	description: string | null,
 	isActive: boolean
 ) {
-	const [{ highestSortOrder }] = await database
-		.select({ highestSortOrder: sql<number | null>`max(${contracts.sortOrder})` })
+	const siblingContracts = await database
+		.select({ id: contracts.id, sortOrder: contracts.sortOrder, patternIndex: contracts.patternIndex })
 		.from(contracts)
 		.where(and(eq(contracts.clientId, clientId), eq(contracts.isSystem, false)));
+	const highestSortOrder = siblingContracts.length === 0 ? null : Math.max(...siblingContracts.map((sibling) => sibling.sortOrder));
+	const contractId = crypto.randomUUID();
 	const results = await database
 		.insert(contracts)
 		.values({
+			id: contractId,
 			clientId,
 			name: encryptText(name),
 			description: encryptNullable(description),
 			isActive,
-			sortOrder: highestSortOrder === null ? 0 : Number(highestSortOrder) + 1
+			sortOrder: highestSortOrder === null ? 0 : highestSortOrder + 1,
+			patternIndex: allocateTileIndex(
+				contractId,
+				siblingContracts.map((sibling) => effectiveTileIndex(sibling.id, sibling.patternIndex))
+			)
 		})
 		.returning();
 	return decryptContract(results[0]);
@@ -101,7 +112,7 @@ export async function createContract(
 export async function updateContract(
 	contractId: string,
 	clientId: string,
-	data: { name?: string; description?: string | null; isActive?: boolean }
+	data: { name?: string; description?: string | null; isActive?: boolean; patternIndex?: number }
 ) {
 	const results = await database
 		.update(contracts)
@@ -229,6 +240,7 @@ export async function listContractsWithClientForUser(userId: string) {
 			id: contracts.id,
 			name: contracts.name,
 			isActive: contracts.isActive,
+			patternIndex: contracts.patternIndex,
 			clientId: contracts.clientId,
 			clientName: clients.name,
 			clientShortCode: clients.shortCode,
@@ -273,6 +285,7 @@ export async function listContractsByClientWithNoteCount(
 			sortOrder: contracts.sortOrder,
 			archivedAt: contracts.archivedAt,
 			isSystem: contracts.isSystem,
+			patternIndex: contracts.patternIndex,
 			clientId: clients.id,
 			clientName: clients.name,
 			clientShortCode: clients.shortCode,

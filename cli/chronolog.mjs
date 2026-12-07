@@ -67,7 +67,7 @@ Setting up clients (remove asks first; -y/--yes skips the question, required wit
   client add "<name>" --code SHORT [--emoji X] [--color 0-7]
   client edit|archive|unarchive|remove <client>      edit: [--name] [--code] [--emoji X|none] [--color] [--order N]
   contract add <client> "<name>" [--description D] [--inactive]
-  contract edit|archive|unarchive|remove <contract>  edit: [--name] [--description D|none] [--active|--inactive]
+  contract edit|archive|unarchive|remove <contract>  edit: [--name] [--description D|none] [--active|--inactive] [--icon ID]
   deliverables <contract> [--all]
   deliverable add <contract> "<name>" [--order N]
   deliverable edit|remove <SHORT/Contract/Deliverable>       edit: [--name] [--order N]

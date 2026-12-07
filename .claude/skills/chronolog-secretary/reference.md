@@ -55,7 +55,8 @@ chronolog log ACME/Website 1h "Wireframes" --deliverable "Phase 1" --work-type D
   the never-guess rule: exit 3 lists candidates, ask. Lists: `chronolog deliverables ACME/Website`,
   `chronolog work-types "ACME/Website/Phase 1"`, `clients --all` / `contracts --all` for archived.
 - Edit: `client edit ACME --name "Acme Limited"` (`--code`, `--emoji X|none`), `contract edit
-  ACME/Website --inactive` (`--name`, `--description`, `--active`), `deliverable|work-type edit
+  ACME/Website --inactive` (`--name`, `--description`, `--active`, `--icon <motif id>` for its pattern
+  tile, e.g. `--icon crosshatch`), `deliverable|work-type edit
   <path> --name "…"`.
 - **Prefer archive over remove.** "We're done with Acme" means `chronolog client archive ACME`
   (or `contract archive ACME/Website`): hidden from the sidebar and selects, everything kept,

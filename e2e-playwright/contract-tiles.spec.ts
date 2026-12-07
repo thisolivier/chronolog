@@ -15,7 +15,8 @@ import path from 'node:path';
 import { signInAsFreshUser } from './fresh-user';
 import { seedCheckpointBc, startTimerEarlier } from './checkpoint-bc-seed';
 import { sprintScreenshotDirectory } from './sprint-screenshots';
-import { TILE_MOTIFS, tileIndexForContract, tileMaskStyle } from '../src/lib/components/identity/tile-library';
+import { TILE_MOTIFS, tileMaskStyle } from '../src/lib/components/identity/tile-library';
+import { effectiveMotifId } from '../src/lib/components/identity/tile-allocation';
 
 const SCREENSHOTS = sprintScreenshotDirectory('sprint-063-DR');
 const sidebar = (page: Page) => page.getByTestId('sidebar-scroll');
@@ -28,8 +29,16 @@ const maskImageOf = (locator: Locator) =>
 		return style.maskImage && style.maskImage !== 'none' ? style.maskImage : (style.webkitMaskImage ?? 'none');
 	});
 
-/** The motif every surface must draw for a contract (the shared hash) */
-const tileFor = (contractId: string) => TILE_MOTIFS[tileIndexForContract(contractId)].id;
+/**
+ * The motif every surface must draw for each contract: its stored `patternIndex` (contract-icons),
+ * read from the API once the seed has run, the hash only for a contract with none
+ */
+async function storedTileLookup(page: Page): Promise<(contractId: string) => string> {
+	const response = await page.request.get('/api/contracts-by-client?includeArchived=true');
+	const { contracts } = (await response.json()) as { contracts: { id: string; patternIndex: number | null }[] };
+	const stored = new Map(contracts.map((contract) => [contract.id, contract.patternIndex]));
+	return (contractId) => effectiveMotifId(contractId, stored.get(contractId));
+}
 /** The tile a contract's sidebar row draws */
 const sidebarTile = (page: Page, contractId: string) => sidebarRow(page, contractId).getByTestId('contract-mark').getAttribute('data-tile');
 
@@ -43,6 +52,7 @@ test('a contract draws one tile on every surface; the quiet repeats sit where DS
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await signInAsFreshUser(page, baseURL, 'contract-tiles');
 	const data = await seedCheckpointBc(page);
+	const tileFor = await storedTileLookup(page);
 	await page.goto(`/notes/${data.hungryrootId}/${data.longNoteId}`);
 	await page.waitForLoadState('networkidle');
 
@@ -133,7 +143,8 @@ test('a contract draws one tile on every surface; the quiet repeats sit where DS
 	const sidebarTiles: Record<string, string | null> = {};
 	for (const [name, contractId] of Object.entries(contractIdByName)) sidebarTiles[name] = await sidebarTile(page, contractId);
 	const rowCount = await entryRows.count();
-	expect(rowCount).toBeGreaterThan(5);
+	// The seed fills the week up to today: on a Monday only today's five entries exist
+	expect(rowCount).toBeGreaterThanOrEqual(5);
 	for (let index = 0; index < rowCount; index += 1) {
 		const row = entryRows.nth(index);
 		const contractName = (await row.getByTestId('entry-contract-name').textContent())!.trim();
@@ -145,6 +156,7 @@ test('a contract draws one tile on every surface; the quiet repeats sit where DS
 test("the header pill shows the running capture's tile, not the open note's", async ({ page, baseURL }) => {
 	await signInAsFreshUser(page, baseURL, 'contract-tiles-pill');
 	const data = await seedCheckpointBc(page);
+	const tileFor = await storedTileLookup(page);
 	await startTimerEarlier(page, data.rankGroupId, 12, 'Pricing call');
 	// Single-column layout above the 420 px cut-off, so the pill shows and keeps its mark; the page
 	// opens straight on a note, so the pill is fed by the timer reflection (no widget mounted yet)
@@ -240,6 +252,7 @@ test('phone: sidebar and timer with tiles @iphone', async ({ page, baseURL }, te
 	test.setTimeout(90_000);
 	await signInAsFreshUser(page, baseURL, 'contract-tiles-phone');
 	const data = await seedCheckpointBc(page);
+	const tileFor = await storedTileLookup(page);
 	await startTimerEarlier(page, data.hungryrootId, 24, 'Follow-up notes');
 
 	// The phone's first screen is the sidebar, with the timer widget on it

@@ -12,6 +12,7 @@ import {
 	readClearableText,
 	readId,
 	readOptionalBoolean,
+	readOptionalPatternIndex,
 	readOptionalText,
 	unauthorized
 } from '../../admin-input';
@@ -29,8 +30,9 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 };
 
 /**
- * PATCH /api/contracts/:id — body `{ name?, description?, isActive?, archived? }`.
- * `description: null` (or blank) clears it; `archived: true|false` archives or restores.
+ * PATCH /api/contracts/:id — body `{ name?, description?, isActive?, archived?, patternIndex? | pattern? }`.
+ * `description: null` (or blank) clears it; `archived: true|false` archives or restores;
+ * `patternIndex` (0 … TILE_COUNT − 1) or `pattern` (a motif id, e.g. `crosshatch`) sets its tile.
  */
 export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 	const currentUser = locals.user;
@@ -46,13 +48,15 @@ export const PATCH: RequestHandler = async ({ params, request, locals }) => {
 	const description = readClearableText(body, 'description');
 	const isActive = readOptionalBoolean(body, 'isActive');
 	const archived = readOptionalBoolean(body, 'archived');
-	const problem = firstProblem(name, description, isActive, archived);
+	const patternIndex = readOptionalPatternIndex(body);
+	const problem = firstProblem(name, description, isActive, archived, patternIndex);
 	if (problem) return problem;
 
-	const updateData: { name?: string; description?: string | null; isActive?: boolean } = {};
+	const updateData: { name?: string; description?: string | null; isActive?: boolean; patternIndex?: number } = {};
 	if (name !== undefined) updateData.name = name as string;
 	if (description !== undefined) updateData.description = description as string | null;
 	if (isActive !== undefined) updateData.isActive = isActive as boolean;
+	if (patternIndex !== undefined) updateData.patternIndex = patternIndex as number;
 	if (Object.keys(updateData).length === 0 && archived === undefined) {
 		return apiError(400, 'No fields to update', 'invalid_input');
 	}

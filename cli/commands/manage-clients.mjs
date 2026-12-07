@@ -111,19 +111,25 @@ export async function contractAdd({ api, print, positionals, flags }) {
 
 export async function contractEdit({ api, print, positionals, flags }) {
 	const reference = positionals.join(' ');
-	const usage = 'Usage: chronolog contract edit <contract> [--name "..."] [--description "..."|none] [--active | --inactive]';
+	const usage = 'Usage: chronolog contract edit <contract> [--name "..."] [--description "..."|none] [--active | --inactive] [--icon <motif id>]';
 	if (!reference) throw new UsageError(usage);
 	const body = {};
 	if (flags.name !== undefined) body.name = String(flags.name);
 	if (flags.description !== undefined) body.description = clearable(flags.description);
 	if (flags.active !== undefined) body.isActive = Boolean(flags.active);
 	if (flags.inactive !== undefined) body.isActive = !flags.inactive;
+	// --icon crosshatch: the contract's pattern tile, by motif id (or library index); the server validates it
+	if (flags.icon !== undefined) {
+		if (flags.icon === true || String(flags.icon).trim() === '') throw new UsageError('--icon needs a motif id, e.g. --icon crosshatch.');
+		body.pattern = String(flags.icon).trim();
+	}
 	if (Object.keys(body).length === 0) throw new UsageError(`Nothing to change. ${usage}`);
 
 	const found = await findContract(api, reference);
 	const { contract } = await api.patch(`/api/contracts/${found.id}`, body);
 	const row = { ...found, ...contract };
-	print(`Saved contract ${describeContract(row)}`, row);
+	const icon = body.pattern !== undefined && contract.pattern ? ` (icon ${contract.pattern})` : '';
+	print(`Saved contract ${describeContract(row)}${icon}`, row);
 }
 
 function contractArchiver(archived) {

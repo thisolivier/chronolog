@@ -70,7 +70,7 @@ export function colorIndexByContract(contracts: Pick<PickerContract, 'id' | 'cli
 /** The contracts the modal lists (`GET /api/contracts-by-client?includeArchived=true`) */
 export type PickerContract = Pick<
 	ContractsByClientResult,
-	'id' | 'name' | 'isActive' | 'clientId' | 'clientName' | 'clientShortCode' | 'clientColorIndex' | 'clientSortOrder' | 'archived' | 'clientArchived' | 'system'
+	'id' | 'name' | 'isActive' | 'clientId' | 'clientName' | 'clientShortCode' | 'clientColorIndex' | 'clientSortOrder' | 'archived' | 'clientArchived' | 'system' | 'patternIndex'
 >;
 
 export type ContractStatus = 'inactive' | 'archived' | 'deleted';

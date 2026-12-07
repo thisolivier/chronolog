@@ -184,3 +184,25 @@ sense". Recorded here because three of them retire earlier design decisions:
   phone the row's icons moved before the time rather than insetting the total (see the sprint doc).
 
 Details, measurements and screenshots: `docs/sprints/sprint-064-DR.md`.
+
+## 2026-12-07 — Contract icons stored per contract (contract-icons)
+
+The owner approved the migration for a stored tile and asked for five more motifs and a way to set
+a contract's icon (first use: Hungryroot → cross-hatch).
+
+- **`contracts.pattern_index`, backfilled with the old hash.** Migration 0012 adds the nullable
+  column and fills it in SQL with FNV-1a 32-bit of the id modulo 32 (the library size until now),
+  so no contract changed tile when the library grew to 37. Null draws the hash motif modulo the
+  current size (only the system Deleted Contract and seed rows).
+- **Allocation on create avoids siblings.** The hash motif, or the next one along the library that
+  no other contract of the same client draws (kept as is when all are taken).
+- **One source on the client.** Marks take `patternIndex` where the payload already carries the
+  contract row, otherwise the contract directory's copy (loaded with the sidebar), so notes, time
+  entries, search hits and the timer payloads gained no field.
+- **Setting it:** Settings → the contract → Edit Contract (icon picker in the client colour),
+  `PATCH /api/contracts/:id` (`patternIndex` 0–36 or `pattern` motif id, 400 otherwise),
+  `chronolog contract edit <contract> --icon <motif id>`.
+- **Library order frozen for good.** Stored indexes point into `TILE_MOTIFS`: append only, never
+  reorder or remove. New motifs: `square-punched-triangle`, `slice-sides` (full-bleed square with
+  the top and bottom wedges cut, so it does not read as the inset `bowtie`), `frame-x`, `star`,
+  `crosshatch` (four thick bars at 45°). Contact sheet: `docs/review/screenshots/contract-icons/`.

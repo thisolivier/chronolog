@@ -11,6 +11,7 @@ import { listContractsByClientWithNoteCount } from '$lib/server/db/queries/contr
  * the contracts of archived clients are included (`archived`, `clientArchived`; sprint 031-CL).
  * With `?includeSystem=true` the system "Deleted Contract" is listed too when the user has one,
  * and every row carries `system` (sprint 065-TT); without it the response is unchanged.
+ * `patternIndex` is the contract's stored tile (contract-icons; null draws the id's hash motif).
  */
 export const GET: RequestHandler = async ({ locals, url }) => {
 	const currentUser = locals.user;
@@ -28,6 +29,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			name: row.name,
 			isActive: row.isActive,
 			sortOrder: row.sortOrder,
+			patternIndex: row.patternIndex,
 			clientId: row.clientId,
 			clientName: row.clientName,
 			clientShortCode: row.clientShortCode,

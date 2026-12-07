@@ -1,8 +1,9 @@
 <!--
 	Contract mark (design r1, DS-02 / DS-05, pattern tiles since sprint 063-DR): the contract's
 	pattern tile cut out of the client's identity colour. Colour names the client, the pattern names
-	the contract. The tile is `tileIndexForContract(contractId)` from the shared library, so every
-	surface draws the same one (DS-07). Without a `contractId` it falls back to the solid square with
+	the contract. The tile is the contract's stored `pattern_index` (the `patternIndex` prop, or the
+	contract directory's copy when the caller has only the id), falling back to the id's hash
+	(`tile-allocation.ts`), so every surface draws the same one (DS-07). Without a `contractId` it falls back to the solid square with
 	the contract's initials (the 052-DR mark), so nothing breaks.
 	`shape="wide"` is the timer header's pattern region: the large tile repeated edge to edge and
 	cropped at 1.5 tile widths (DS-04 / DS-05).
@@ -15,12 +16,16 @@
 <script lang="ts">
 	import { getClientDotClass, getClientMarkTextClass } from '$lib/utils/client-colors';
 	import { contractInitials } from './contract-initials';
-	import { TILE_MOTIFS, tileIndexForContract, tileMaskStyle } from './tile-library';
+	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { TILE_MOTIFS, tileMaskStyle } from './tile-library';
+	import { effectiveTileIndex } from './tile-allocation';
 
 	interface Props {
 		contractName: string;
 		/** The contract's id: picks its pattern tile. Missing: the initials fallback */
 		contractId?: string | null;
+		/** The contract's stored tile (`contracts.pattern_index`); omitted: the contract directory's, then the hash */
+		patternIndex?: number | null;
 		/** The client's palette slot (`clients.color_index`) */
 		colorIndex: number;
 		size?: 'sm' | 'md' | 'lg';
@@ -37,6 +42,7 @@
 	let {
 		contractName,
 		contractId = null,
+		patternIndex,
 		colorIndex,
 		size = 'md',
 		shape = 'square',
@@ -45,7 +51,9 @@
 		muted = false
 	}: Props = $props();
 
-	const tileIndex = $derived(contractId ? tileIndexForContract(contractId) : null);
+	const tileIndex = $derived(
+		contractId ? effectiveTileIndex(contractId, patternIndex ?? contractDirectory.patternIndexOf(contractId)) : null
+	);
 	const initials = $derived(contractInitials(contractName));
 	const isWide = $derived(shape === 'wide' && tileIndex !== null);
 

@@ -4,6 +4,16 @@ The CLI ships in the repo and takes its version from the root `package.json` (`c
 `chronolog me` also shows the server's version). A laptop is up to date after `git pull`. Sprints
 030, 033 and 035 changed nothing in the CLI and are not listed.
 
+## Unreleased (contract-icons): stored contract icons
+
+- New `chronolog contract edit <contract> --icon <motif id>` (e.g. `--icon crosshatch`): sets the
+  contract's pattern tile. An unknown id is refused (400) with nothing changed.
+- `PATCH /api/contracts/:id` accepts `patternIndex` (0 … 36) or `pattern` (a motif id); contract
+  payloads (`contracts`, `contracts-by-client`, `GET /api/contracts/:id`) carry `patternIndex`, and
+  the single-contract ones `pattern` (the motif id drawn). Database migration 0012 adds
+  `contracts.pattern_index`, backfilled so no contract's tile changes. Five motifs are added to the
+  library (`square-punched-triangle`, `slice-sides`, `frame-x`, `star`, `crosshatch`).
+
 ## 1.7.3 (sprint 066-TR follow-up, 2026-11-11): pull the contract sheet down to close it
 
 - In the app on a phone, the Total time contract sheet closes when pulled down from the top of its

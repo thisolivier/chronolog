@@ -20,6 +20,7 @@ import {
 	getEntryCountsBy
 } from '$lib/server/db/queries/safe-deletion';
 import { entriesKeptMessage, readUuidField, requireUser } from '$lib/server/admin-actions';
+import { effectiveTileIndex, parseTileChoice } from '$lib/components/identity/tile-allocation';
 
 const NO_ENTRIES = { timeEntryCount: 0, totalMinutes: 0 };
 
@@ -62,6 +63,8 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	return {
 		client,
 		contract,
+		/** The tile the contract draws now (its stored index, or the hash for an unassigned one) */
+		tileIndex: effectiveTileIndex(contract.id, contract.patternIndex),
 		deliverables: deliverablesWithWorkTypes.map((deliverable) => ({
 			...deliverable,
 			usage: deliverableCounts.get(deliverable.id) ?? NO_ENTRIES,
@@ -81,10 +84,14 @@ export const actions: Actions = {
 		const name = formData.get('name')?.toString().trim();
 		const description = formData.get('description')?.toString().trim() || null;
 		const isActive = formData.get('is_active') === 'on';
+		// The icon picker (contract-icons): a library index, validated against the library
+		const patternField = formData.get('pattern_index');
+		const patternIndex = patternField === null ? undefined : parseTileChoice(patternField.toString());
 
 		if (!name) return fail(400, { error: 'A contract needs a name.' });
+		if (patternIndex === null) return fail(400, { error: 'Pick one of the icons.' });
 
-		const updatedContract = await updateContract(contract.id, client.id, { name, description, isActive });
+		const updatedContract = await updateContract(contract.id, client.id, { name, description, isActive, patternIndex });
 		if (!updatedContract) return fail(404, { error: 'That contract no longer exists.' });
 
 		return { success: true, message: `Contract “${name}” saved.` };
