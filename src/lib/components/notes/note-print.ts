@@ -61,17 +61,37 @@ const PRINT_STYLES = `
 	.hljs-title, .hljs-function { color: #6f42c1; }
 `;
 
+/**
+ * A page opened on its own in a browser (the desktop app's PDF export): readable on screen, a
+ * button to print, and the print dialog opened once it has loaded.
+ */
+const STANDALONE_STYLES = `
+	@media screen { body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; } }
+	@media print { .note-print-actions { display: none; } }
+	.note-print-actions { font-family: system-ui, sans-serif; margin-bottom: 1.5em; }
+	.note-print-actions button { font: inherit; padding: 0.4em 0.9em; border: 1px solid #999; border-radius: 6px; background: #f6f6f6; cursor: pointer; }
+`;
+const STANDALONE_ACTIONS = `<div class="note-print-actions"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
+<script>window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 300); });</script>`;
+
 /** Build the standalone HTML document that gets printed. Pure, for tests. */
-export function buildPrintDocument(options: { title: string; noteId: string; bodyHtml: string }): string {
+export function buildPrintDocument(options: {
+	title: string;
+	noteId: string;
+	bodyHtml: string;
+	/** Opened in a browser on its own (desktop app): adds a Print button and prints on load */
+	standalone?: boolean;
+}): string {
 	const documentTitle = escapeHtml(options.title || options.noteId);
 	return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>${documentTitle}</title>
-<style>${PRINT_STYLES}</style>
+<style>${PRINT_STYLES}${options.standalone ? STANDALONE_STYLES : ''}</style>
 </head>
 <body>
+${options.standalone ? STANDALONE_ACTIONS : ''}
 <header class="note-print-header">${escapeHtml(options.noteId)}</header>
 <main class="note-print-body">${options.bodyHtml}</main>
 </body>
@@ -106,15 +126,20 @@ export function printTaskItemsAsBoxes(root: ParentNode): void {
 	});
 }
 
-/** Strip editor-only attributes from a copy of the editor DOM. */
-export function cleanEditorHtml(editorRoot: HTMLElement): string {
+/** A copy of the editor DOM without editor-only attributes, ready to print. */
+export function cleanEditorCopy(editorRoot: HTMLElement): HTMLElement {
 	const copy = editorRoot.cloneNode(true) as HTMLElement;
 	printAttachmentLinksAsNames(copy);
 	printTaskItemsAsBoxes(copy);
 	copy.querySelectorAll('[contenteditable]').forEach((element) => element.removeAttribute('contenteditable'));
 	copy.querySelectorAll('.ProseMirror-trailingBreak, .ProseMirror-separator').forEach((element) => element.remove());
 	copy.querySelectorAll('p.is-editor-empty').forEach((element) => element.remove());
-	return copy.innerHTML;
+	return copy;
+}
+
+/** Strip editor-only attributes from a copy of the editor DOM. */
+export function cleanEditorHtml(editorRoot: HTMLElement): string {
+	return cleanEditorCopy(editorRoot).innerHTML;
 }
 
 function waitForImages(frameDocument: Document): Promise<void> {

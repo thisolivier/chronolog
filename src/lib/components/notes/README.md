@@ -97,9 +97,15 @@ Sort order for the note list (`modified` or `created`), persisted in localStorag
 
 PDF export. `printNote` copies the rendered note into a standalone document with its own print styles and prints only that, from a hidden iframe. `buildPrintDocument` builds that document and is pure, for tests. Task-list checkboxes print as ☐ / ☑ (`printTaskItemsAsBoxes`: an `<input>`'s checked state does not survive copying the HTML). The Markdown export writes the note's stored markdown, so `- [ ]` / `- [x]` are kept as they are.
 
+`buildPrintDocument({ standalone: true })` is the page the desktop app opens in a browser: a "Print or save as PDF" button (hidden in print) and a print on load. `cleanEditorCopy` is the cleaned DOM copy that `cleanEditorHtml` serializes.
+
+### note-print-desktop.ts (export fix, 2026-12)
+
+PDF export in the desktop app, where WKWebView ignores `window.print()`. `printNoteInSystemBrowser` inlines the note's `blob:` images as `data:` URLs (`inlineBlobImages`) and hands the standalone document to the shell (`openPrintPageInSystemBrowser` in `$lib/desktop/bridge`), which writes it to a temporary file and opens it in the default browser, where it prints itself. The browser needs no Chronolog session, since nothing is fetched. It resolves false outside the shell or when an older app build refuses the command, and `note-panel-actions` then prints in the page as before.
+
 ### note-export.ts
 
-Markdown export. `exportAsMarkdown` downloads a `.md` file; `buildMarkdownExportContent` prepends a title heading only when the content does not already start with it. Includes `sanitizeFilename`.
+Markdown export. `exportAsMarkdown` downloads a `.md` file; `buildMarkdownExportContent` prepends a title heading only when the content does not already start with it. Includes `sanitizeFilename`. The download's blob URL is revoked a minute after the click, not at once (Safari and WKWebView read it after the click returns). In the desktop app the download is saved by the shell's download hook (`src-tauri/src/export.rs`).
 
 ### note-scroll-memory.ts (054-DR)
 

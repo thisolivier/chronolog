@@ -1,6 +1,7 @@
 //! The one app window: the production site loaded as an external URL.
 //!
-//! Desktop: a sized, titled window with a `Chronolog-Desktop/<version>` user-agent suffix.
+//! Desktop: a sized, titled window with a `Chronolog-Desktop/<version>` user-agent suffix, whose
+//! downloads land in ~/Downloads (`export::handle_download`).
 //! iOS: a full-screen webview with WKWebView's own user agent; navigations that leave the
 //! production origin open in Safari instead (there is no back button to come home with).
 
@@ -61,6 +62,8 @@ fn log_page_loads(
 #[cfg(desktop)]
 pub fn create_main_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     let app_version = app.package_info().version.to_string();
+    // Without a download hook WKWebView drops `<a download>` (the Markdown export)
+    let download_destinations = crate::export::DownloadDestinations::default();
     let builder = WebviewWindowBuilder::new(app, MAIN_WINDOW_LABEL, WebviewUrl::External(app_url()))
         .title("Chronolog")
         .inner_size(1200.0, 800.0)
@@ -69,7 +72,8 @@ pub fn create_main_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .on_document_title_changed(|window, title| {
             eprintln!("[chronolog-desktop] title {title:?}");
             let _ = window.set_title(&title);
-        });
+        })
+        .on_download(move |_webview, event| crate::export::handle_download(&download_destinations, event));
     log_page_loads(builder).build()
 }
 

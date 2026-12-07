@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { clearDesktopTimer, createDesktopTimerPusher, isDesktopShell, toDesktopTimerState } from './bridge';
+import {
+	clearDesktopTimer,
+	createDesktopTimerPusher,
+	isDesktopShell,
+	openPrintPageInSystemBrowser,
+	toDesktopTimerState
+} from './bridge';
 
 type FakeWindow = { __TAURI__?: { core: { invoke: ReturnType<typeof vi.fn> } } };
 
@@ -117,5 +123,24 @@ describe('inside the desktop shell', () => {
 			throw new Error('boom');
 		});
 		expect(() => pusher.push({ running: true, startedAt: 1000, contractShortCode: '' })).not.toThrow();
+	});
+});
+
+describe('openPrintPageInSystemBrowser', () => {
+	it('resolves false outside the shell', async () => {
+		expect(await openPrintPageInSystemBrowser('Note', '<p>x</p>')).toBe(false);
+	});
+
+	it('sends the file name and page to open_print_page', async () => {
+		const invoke = installFakeTauri();
+		expect(await openPrintPageInSystemBrowser('Note', '<p>x</p>')).toBe(true);
+		expect(invoke).toHaveBeenCalledWith('open_print_page', { fileName: 'Note', html: '<p>x</p>' });
+	});
+
+	it('resolves false when the shell refuses (an app built before the command)', async () => {
+		const invoke = installFakeTauri();
+		invoke.mockRejectedValue('Command open_print_page not allowed');
+		vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		expect(await openPrintPageInSystemBrowser('Note', '<p>x</p>')).toBe(false);
 	});
 });

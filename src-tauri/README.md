@@ -15,10 +15,17 @@ code (tray, timer command, close-to-hide, Dock reopen) is behind `#[cfg(desktop)
 - `src/tray.rs`: the tray item (template clock icon, menu Show / Start timer / Stop timer / Quit) and
   the 1 s thread that sets the title from the stored start time. Start and Stop drive the page with
   `eval` (open `/time`; press the timer widget's Stop button), which needs no IPC permission.
+- `src/export.rs` (export fix, 2026-12): note exports. `handle_download` is the window's
+  `on_download` hook. Without one, wry drops every download, so the Markdown export did nothing. It
+  lets WebKit save the file in ~/Downloads, naming it `name (1).md` when the name is taken, and shows
+  it in Finder. `open_print_page` (the command) writes the PDF export's standalone print page to
+  `$TMPDIR/chronolog-print/<title>.html` (sanitized name, 64 MB cap) and opens it with `open`, so the
+  default browser prints it. Unit tested.
 - `src/timer.rs`: the `TimerSnapshot` behind a `Mutex`, and `tray_title()` (`HH:MM CODE`, or none when
   idle). Unit tested.
-- `build.rs`: `AppManifest::commands(["set_timer_state"])` generates `allow-set-timer-state`;
-  `capabilities/remote-timer.json` grants only that to the production origin.
+- `build.rs`: `AppManifest::commands(["set_timer_state", "open_print_page"])` generates
+  `allow-set-timer-state` and `allow-open-print-page`. `capabilities/remote-timer.json` and
+  `capabilities/remote-export.json` grant exactly these to the production origin.
 - `tauri.conf.json`: `withGlobalTauri` (the page uses `window.__TAURI__`, no npm package), version
   from `../package.json` (the bundle's `CFBundleShortVersionString`; builds before 044-CL say
   0.0.1 because `package.json` was 0.0.1 at sprint 035; a rebuild picks up the current version,

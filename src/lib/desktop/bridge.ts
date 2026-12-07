@@ -1,9 +1,11 @@
 /**
- * Desktop bridge: pushes the running timer to the macOS menu-bar app (src-tauri).
+ * Desktop bridge: pushes the running timer to the macOS menu-bar app (src-tauri), and hands the
+ * PDF export's print page to it.
  *
  * Inside the Tauri shell, `app.withGlobalTauri` exposes `window.__TAURI__`; in a browser it is
- * absent and every function here is a no-op. The shell grants the production origin exactly one
- * command, `set_timer_state`, which takes `{ running, startedAt, contractShortCode }`.
+ * absent and every function here is a no-op. The shell grants the production origin two commands:
+ * `set_timer_state`, which takes `{ running, startedAt, contractShortCode }`, and
+ * `open_print_page`, which takes `{ fileName, html }`.
  */
 
 export interface DesktopTimerState {
@@ -113,5 +115,23 @@ export function clearDesktopTimer(): void {
 		});
 	} catch {
 		// Best effort, as above
+	}
+}
+
+/**
+ * PDF export in the desktop app (WKWebView cannot print): the shell writes the standalone print
+ * document to a temporary file and opens it in the default browser, which prints it. Resolves
+ * false outside the shell, or when the shell refuses (an app built before the command existed,
+ * or the iOS shell), so the caller can fall back to printing in the page.
+ */
+export async function openPrintPageInSystemBrowser(fileName: string, html: string): Promise<boolean> {
+	const invoke = findInvoke();
+	if (!invoke) return false;
+	try {
+		await invoke('open_print_page', { fileName, html });
+		return true;
+	} catch (error) {
+		console.warn('The desktop app could not open the print page', error);
+		return false;
 	}
 }
