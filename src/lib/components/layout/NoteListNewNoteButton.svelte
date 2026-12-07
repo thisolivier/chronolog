@@ -57,7 +57,7 @@
 
 <svelte:window onclick={(event) => isMenuOpen && !menuElement?.parentElement?.contains(event.target as Node) && (isMenuOpen = false)} />
 
-<div class="relative">
+<div class="relative shrink-0">
 	<button
 		type="button"
 		onclick={handleClick}

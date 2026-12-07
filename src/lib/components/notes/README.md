@@ -4,7 +4,7 @@ WYSIWYG markdown editor components using TipTap v3.
 
 ## Architecture
 
-The notes module provides a rich text editing experience with markdown support. The editor uses TipTap core with StarterKit (`heading`, `codeBlock` and `text` disabled; it bundles Link in v3, so its options are passed through `StarterKit.configure({ link: … })`, never registered twice). Those are replaced by AnchoredHeading, CodeBlockLowlight (syntax highlighting via lowlight) and MarkdownText. The editor also uses AttachmentImage, FileHandler, Placeholder, Markdown, WikiLink and the task-list extensions (`TaskListExtensions`, sprint 040-CL).
+The notes module provides a rich text editing experience with markdown support. The editor uses TipTap core with StarterKit (`heading`, `codeBlock`, `text` and `listKeymap` disabled; it bundles Link in v3, so its options are passed through `StarterKit.configure({ link: … })`, never registered twice). Those are replaced by AnchoredHeading, CodeBlockLowlight (syntax highlighting via lowlight), MarkdownText and ChronologListKeymap (in `TaskListExtensions`; deleting a todo nested in a list no longer de-indents the list). The editor also uses AttachmentImage, FileHandler, Placeholder, Markdown, WikiLink and the task-list extensions (`TaskListExtensions`, sprint 040-CL).
 
 Saving is handled by `AutosaveController` (`note-autosave.ts`), not by the editor itself. Panels own the note lifecycle and the editor only reports content and save status.
 

@@ -5,10 +5,14 @@
 	  064-DR (N2) — the sort toggle at the left, the contract's quiet repeat filling the middle, the
 	  New note icon at the right. The "Notes" title, the contract and the count stay as screen-reader
 	  text (`note-list-context` is `sr-only`).
-	- `contract`, `client`, `all`: a title row (eyebrow, title and count, the repeat for a contract,
-	  New note) with the sort toggle on its own row below (054-DR, NT-01 / NT-02). The repeat and
-	  New note are centred on the title line (the h2, one 24 px line), not on eyebrow and title
-	  together (owner review of 064-DR).
+	- `contract` (one contract, the sidebar hidden or a phone): the title row (eyebrow, mark, title and
+	  count) above the same sort row as `notes`: sort toggle, the repeat, New note (notes-polish,
+	  owner: hiding the sidebar must not take the repeat and New note off the sort row; on the title
+	  line a long contract name squeezed them out of the panel).
+	- `client`, `all`: a title row (eyebrow, title and count, New note) with the sort toggle on its
+	  own row below (054-DR, NT-01 / NT-02). New note is centred on the title line (the h2, one
+	  24 px line), not on eyebrow and title together (owner review of 064-DR), and keeps its room
+	  however long the title.
 	The repeat (NT-03 / DS-04, 063-DR) is drawn only for one contract's list, never for a client's or
 	all notes, and shrinks to nothing before anything else in its row.
 -->
@@ -144,19 +148,27 @@
 >
 	{#if isOneRow}
 		<!-- 064-DR (N2): sort, the contract repeat, New note; the title only for screen readers -->
-		<div class="flex items-center gap-2">
+		<div class="flex items-center gap-2" data-testid="note-list-sort-row">
 			{@render context()}
 			{@render sortToggle()}
 			{@render repeat()}
 			{@render newNote()}
 		</div>
+	{:else if listHeader === 'contract'}
+		<!-- notes-polish: the title, then the same sort row as beside the sidebar -->
+		{@render context()}
+		<div class="mt-1 flex items-center gap-2" data-testid="note-list-sort-row">
+			{@render sortToggle()}
+			{@render repeat()}
+			{@render newNote()}
+		</div>
 	{:else}
-		<!-- The repeat and New note sit on the title line, not across eyebrow and title: the row
-			aligns bottoms and their group is one title line tall (the phone's 44 px button overflows it) -->
+		<!-- New note sits on the title line, not across eyebrow and title: the row aligns bottoms and
+			its group is one title line tall (the phone's 44 px button overflows it). Not `min-w-0`:
+			a long title truncates instead of pushing New note out of the panel -->
 		<div class="flex items-end gap-2">
 			{@render context()}
-			<div class="flex h-6 min-w-0 flex-1 items-center gap-2" data-testid="note-list-title-line-actions">
-				{@render repeat()}
+			<div class="flex h-6 flex-1 items-center justify-end gap-2" data-testid="note-list-title-line-actions">
 				{@render newNote()}
 			</div>
 		</div>

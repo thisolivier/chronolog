@@ -261,6 +261,9 @@
 					text: false,
 					// chronolog:// so attachment links (PDFs) survive parsing; they open on click below
 					link: { openOnClick: false, protocols: ATTACHMENT_LINK_PROTOCOLS },
+					// Replaced by ChronologListKeymap (in TaskListExtensions): Backspace in a todo nested
+					// under a bullet no longer lifts the bullet's list (extensions/list-keymap.ts)
+					listKeymap: false,
 				}),
 				MarkdownText,
 				CodeBlockLowlight.configure({ lowlight: createLowlight(common) }),
