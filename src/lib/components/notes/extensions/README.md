@@ -57,7 +57,15 @@ Parsing is tiptap-markdown's own task-list spec (markdown-it-task-lists). Tests:
 
 ### attachment-image.ts
 
-`AttachmentImage` extends the Image node. The document keeps the `chronolog://attachment/{id}` src (so saved markdown and JSON never contain blob URLs), while a node view shows a blob URL resolved by `attachment-resolver.ts`.
+`AttachmentImage` extends the Image node. The document keeps the `chronolog://attachment/{id}` src (so saved markdown and JSON never contain blob URLs), while a node view shows a blob URL resolved by `attachment-resolver.ts`. When parsing HTML, `data-chronolog-src` wins over `src` (copied images carry a `data:` PNG, see `attachment-clipboard.ts`).
+
+### attachment-clipboard.ts (copy fix, 2026-12)
+
+`AttachmentClipboard` handles copying and pasting attachment images. FileHandler now handles drops only; pasted files go through this extension (`onPasteFiles`).
+
+- **Copy.** A `clipboardSerializer` writes each attachment image as `<img src="data:image/png…" data-chronolog-src="chronolog://attachment/<id>">`. The PNG is drawn from the loaded `<img>` through a canvas, synchronously; an image that has not loaded, or one over 25 MP, keeps its `chronolog://` src. Mail, Pages or Docs get the picture, and a paste into a note gets the same attachment back, because `AttachmentImage` parses `data-chronolog-src` before `src`. Cmd/Ctrl+C on a single selected image (`copySelectedImageAsPng`) instead writes `image/png` plus that HTML through the async Clipboard API, for apps that only take image files (Slack, Messages, Preview). It runs from the keydown and skips the native copy: Safari and WKWebView refuse the Clipboard API inside a copy event, and they drop a write that a native copy overtakes.
+- **Paste.** `transformPastedHTML` (`rewritePastedBlobImages`) maps a `blob:` image that this page made back to its `chronolog://` source (`chronologUrlForBlobUrl` in the resolver) and removes any other `blob:` image. Before this, a native "Copy Image" pasted a second, dead `blob:` image and saved it into the markdown. When files come with HTML that already holds an attachment image (`sliceHasAttachmentImage`), the files are not uploaded again. Other files are uploaded; HTML that carries only pictures is then not pasted as well, while pasted text, such as spreadsheet cells that come with a picture, is still pasted.
+- Tests: `attachment-clipboard.test.ts` (jsdom) and `e2e-playwright/copy-images.spec.ts`.
 
 ### attachment-link.ts
 
@@ -77,4 +85,5 @@ Exports:
 - `resolveAttachmentUrl(chronologUrl)` -- fetch and create a blob URL (async, cached)
 - `revokeAttachmentUrl(blobUrl)` -- clean up a single blob URL
 - `revokeAllTrackedUrls()` -- clean up all tracked blob URLs (for component teardown)
+- `chronologUrlForBlobUrl(blobUrl)` -- the `chronolog://` URL a live blob URL stands for (pasted native "Copy Image")
 - `resolveAllChronologImages(container)` -- scan a DOM element for `<img>` tags with `chronolog://` src and replace with blob URLs

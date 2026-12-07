@@ -41,8 +41,13 @@ export function exportAsMarkdown(title: string | null, content: string | null): 
 
 // PDF export lives in note-print.ts (prints the note alone from a hidden iframe)
 
+/** How long the download's blob URL stays alive after the click */
+const DOWNLOAD_URL_LIFETIME_MS = 60_000;
+
 /**
- * Trigger a file download via a temporary anchor element.
+ * Trigger a file download via a temporary anchor element. The blob URL is revoked a minute later,
+ * not at once: Safari and the desktop app's WKWebView read it after the click returns, and a URL
+ * revoked by then fails the download.
  */
 function triggerDownload(blob: Blob, filename: string): void {
 	const url = URL.createObjectURL(blob);
@@ -52,5 +57,5 @@ function triggerDownload(blob: Blob, filename: string): void {
 	document.body.appendChild(anchor);
 	anchor.click();
 	document.body.removeChild(anchor);
-	URL.revokeObjectURL(url);
+	setTimeout(() => URL.revokeObjectURL(url), DOWNLOAD_URL_LIFETIME_MS);
 }

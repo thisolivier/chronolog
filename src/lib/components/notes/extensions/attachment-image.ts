@@ -1,6 +1,7 @@
 import Image from '@tiptap/extension-image';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { parseChronologUrl, resolveAttachmentUrl } from './attachment-resolver.js';
+import { chronologSourceOf } from './attachment-clipboard.js';
 
 /**
  * Image node whose `src` stays `chronolog://attachment/{id}` in the document (and so in
@@ -10,6 +11,22 @@ import { parseChronologUrl, resolveAttachmentUrl } from './attachment-resolver.j
  * browser never requests the unknown `chronolog:` scheme.
  */
 export const AttachmentImage = Image.extend({
+	// Copied note images arrive as `<img src="data:…" data-chronolog-src="chronolog://…">`
+	// (attachment-clipboard.ts): they parse back to the attachment, not to the data URL
+	addAttributes() {
+		return {
+			...this.parent?.(),
+			src: {
+				default: null,
+				parseHTML: (element: HTMLElement) => chronologSourceOf(element) ?? element.getAttribute('src')
+			}
+		};
+	},
+
+	parseHTML() {
+		return [{ tag: 'img[data-chronolog-src]', getAttrs: (element: HTMLElement) => (chronologSourceOf(element) ? null : false) }, ...(this.parent?.() ?? [])];
+	},
+
 	addNodeView() {
 		return ({ node }) => {
 			const imageElement = document.createElement('img');

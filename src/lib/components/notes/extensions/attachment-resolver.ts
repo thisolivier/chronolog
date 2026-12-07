@@ -12,6 +12,7 @@
  *   - revokeAttachmentUrl(blobUrl) -- clean up a previously created blob URL
  *   - resolveAllChronologImages(container) -- scan DOM and resolve all chronolog:// img srcs
  *   - revokeAllTrackedUrls() -- clean up all tracked blob URLs
+ *   - chronologUrlForBlobUrl(blobUrl) -- the chronolog:// URL a live blob URL was made for
  */
 
 const CHRONOLOG_PROTOCOL = 'chronolog://';
@@ -87,6 +88,17 @@ export async function resolveAttachmentUrl(chronologUrl: string): Promise<string
 		console.error(`Error resolving attachment ${attachmentId}:`, fetchError);
 		return null;
 	}
+}
+
+/**
+ * The `chronolog://` URL a blob URL from this module stands for, while it is still live (a pasted
+ * native "Copy Image" of a note image carries the blob URL).
+ */
+export function chronologUrlForBlobUrl(blobUrl: string): string | null {
+	for (const [chronologUrl, cachedBlobUrl] of resolvedUrlCache.entries()) {
+		if (cachedBlobUrl === blobUrl) return chronologUrl;
+	}
+	return null;
 }
 
 /**

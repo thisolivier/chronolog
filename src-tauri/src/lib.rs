@@ -4,7 +4,10 @@
 //! - `window`: the main window (external production URL; desktop user-agent suffix; iOS link guard)
 //! - `tray` (desktop): the menu-bar item, its menu, and the 1 s title ticker
 //! - `timer` (desktop): the timer snapshot the page pushes, and the title formatting
+//! - `export` (desktop): downloads (Markdown export) and the PDF export's print page
 
+#[cfg(desktop)]
+mod export;
 #[cfg(desktop)]
 mod timer;
 #[cfg(desktop)]
@@ -36,11 +39,20 @@ fn set_timer_state(
     }
 }
 
+/// PDF export: the page hands over a standalone print document, which opens in the default
+/// browser (WKWebView cannot print). Granted to the production origin by
+/// capabilities/remote-export.json.
+#[cfg(desktop)]
+#[tauri::command]
+fn open_print_page(file_name: String, html: String) -> Result<(), String> {
+    export::open_print_page(&file_name, &html)
+}
+
 #[cfg(desktop)]
 pub fn run() {
     let app = tauri::Builder::default()
         .manage(timer::TimerStore::default())
-        .invoke_handler(tauri::generate_handler![set_timer_state])
+        .invoke_handler(tauri::generate_handler![set_timer_state, open_print_page])
         .setup(|app| {
             window::create_main_window(app.handle())?;
             tray::create_tray(app.handle())?;

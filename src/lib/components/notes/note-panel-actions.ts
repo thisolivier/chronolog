@@ -8,6 +8,7 @@ import type { ContractOption } from '$lib/services/types';
 import { buildChronologUrl } from './extensions/attachment-resolver.js';
 import { exportAsMarkdown } from './note-export';
 import { printNote } from './note-print';
+import { printNoteInSystemBrowser } from './note-print-desktop';
 import { waitForNoteSaves } from './note-autosave';
 import { endNoteDraft } from './note-draft.svelte';
 import { dispatchNoteEvent } from './note-events';
@@ -144,6 +145,8 @@ export function createNotePanelActions({ panel, noteNavigation, getEditor, showM
 		const noteId = panel.editorSession.noteId ?? 'New note';
 		const title = noteDisplayTitle(panel.currentNote?.title, panel.currentNote?.contentJson) ?? noteId;
 		try {
+			// The desktop app cannot print: its print page opens in the default browser
+			if (await printNoteInSystemBrowser({ title, noteId, editorRoot })) return;
 			await printNote({ title, noteId, editorRoot });
 		} catch (printError) {
 			console.error('Error printing note:', printError);

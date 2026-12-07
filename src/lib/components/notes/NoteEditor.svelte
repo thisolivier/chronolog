@@ -17,6 +17,7 @@
 	import { WikiLink, type WikiLinkStorage } from './extensions/wiki-link.js';
 	import { AnchoredHeading } from './extensions/anchored-heading.js';
 	import { AttachmentImage } from './extensions/attachment-image.js';
+	import { AttachmentClipboard } from './extensions/attachment-clipboard.js';
 	import { MarkdownText } from './extensions/markdown-text.js';
 	import { TaskListExtensions } from './extensions/task-list.js';
 	import { revokeAllTrackedUrls } from './extensions/attachment-resolver.js';
@@ -271,8 +272,12 @@
 					onDrop: (currentEditor: Editor, files: File[], dropPosition: number) => {
 						processUploadedFiles(currentEditor, files, dropPosition);
 					},
-					onPaste: (currentEditor: Editor, files: File[]) => {
-						processUploadedFiles(currentEditor, files);
+				}),
+				// Pasted files upload here; copied note images keep their attachment (and carry a PNG)
+				AttachmentClipboard.configure({
+					allowedMimeTypes: ALL_ALLOWED_MIME_TYPES,
+					onPasteFiles: (files: File[]) => {
+						if (editor) void processUploadedFiles(editor, files);
 					},
 				}),
 				Placeholder.configure({ placeholder: 'Start writing...' }),

@@ -13,8 +13,14 @@ site. It has no login or key storage of its own and nothing to build on the web 
   the window is hidden. Its menu: **Show Chronolog**, **Start timer** (opens the window on the
   timesheet; press Start Timer there), **Stop timer** (opens the window and presses Stop, which shows
   the completion form), **Quit Chronolog**.
-- The page reports the timer through one command, `set_timer_state`; the production origin may call
-  that command and nothing else (`src-tauri/capabilities/remote-timer.json`).
+- The page reports the timer through one command, `set_timer_state` (`src-tauri/capabilities/remote-timer.json`).
+- Note exports (export fix, 2026-12; needs an app built from that change): **Export as Markdown**
+  saves the `.md` file in ~/Downloads and shows it in Finder. **Export as PDF** opens the note in your
+  default browser and starts printing there; choose **Save as PDF** in the print dialog, or use the
+  page's "Print or save as PDF" button. The page is a self-contained file in
+  `$TMPDIR/chronolog-print/`, so the browser needs no Chronolog sign-in. WKWebView cannot print
+  itself. The production origin may call `open_print_page` for this and nothing else
+  (`capabilities/remote-export.json`). An older app build still opens nothing for either export.
 - No updater, notifications, extra windows or offline mode. The build is signed ad hoc, not
   notarised, so macOS asks once before the first launch (see below).
 
