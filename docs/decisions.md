@@ -206,3 +206,25 @@ a contract's icon (first use: Hungryroot → cross-hatch).
   reorder or remove. New motifs: `square-punched-triangle`, `slice-sides` (full-bleed square with
   the top and bottom wedges cut, so it does not read as the inset `bowtie`), `frame-x`, `star`,
   `crosshatch` (four thick bars at 45°). Contact sheet: `docs/review/screenshots/contract-icons/`.
+
+## 2026-12-07 — A saved entry can be split (owner request)
+
+"Once a time entry is stopped it can't be split, why? Can we enable this please." This lifts the
+design r1 rule "never split a saved entry" (SP-01, O13), which the timer split still follows on its
+own endpoint. A saved entry now has Split time on its row in the time review (desktop, beside the
+duration), opening the same two cards as the timer split. Readings taken:
+
+- **One request, both parts.** The entry is already logged, so there is no "left first": one Save
+  writes both parts in a transaction (`POST /api/time-entries/[id]/split`). The entry keeps its id
+  as the first part; the second is a new entry. Note links follow each part's description.
+- **The second card starts with the entry's contract, deliverable and work type** (description
+  blank), not blank as in the timer split: both parts are saved at once and each needs a contract,
+  and "same work, two descriptions" is the common case. Flip still swaps whole packages.
+- **The total does not move.** With the outer From / To untouched, the second part gets the entry's
+  minutes less the first's (separate rounding could add a minute).
+- **Not offline, not with queued changes.** Like the timer split, it is online only; an entry whose
+  changes wait in the outbox is refused until they are sent.
+- **Only entries with a From and To**: a duration-only entry has no moment to cut at (its Split is
+  disabled with the reason). Not on the phone layout, as the timer split.
+
+Details: `docs/sprints/sprint-SS-split-saved-entry.md`.

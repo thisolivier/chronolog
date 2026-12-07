@@ -99,9 +99,20 @@ compares it at the precision sent. A split that discards the left and hands back
 remainder leaves no row to mark, so its retry is a 404 (would need a table and a migration). `queries/timer-start.ts` also moves a stopped draft's start and resumes
 it (clears `end_time`); each update re-checks the start and end it read in its `WHERE` clause.
 
+## Saved entry split
+
+`queries/time-entry-split.ts` splits a saved entry (`POST /api/time-entries/[id]/split`) in one
+transaction: lock the row, replay check (an entry with the request's `client_request_id` is the
+second part already made: answer it, write nothing), refuse a draft (`is_draft`), a duration-only
+entry (`no_time_range`) or an entry whose From / To are not the ones the client saw
+(`entry_changed`), then update the row as the first part (same id, links reconciled to its
+description) and insert the second (links from its description). With the outer interval
+unchanged the second part's minutes are the entry's less the first's, so the total never moves
+(the pure rules are `src/routes/api/time-entries/entry-split-request.ts`). No migration.
+
 `reconcileTimeEntryLinksInTransaction` (`queries/time-entries-batch.ts`) is the one sync from
 description `[[links]]` to `note_time_entries` for an existing entry (`PUT /api/time-entries/[id]`,
-timer save, both parts of a split); new entries in a batch use `linkTimeEntryToNotesInTransaction`.
+timer save, both parts of a split, the first part of a saved entry's split); new entries in a batch use `linkTimeEntryToNotesInTransaction`.
 
 `queries/formerly-line.ts` builds the appended `Formerly: ...` line on its own line so the original description is untouched.
 

@@ -16,7 +16,10 @@ reaches the server, waits in the queue, or is held until the user decides.
    Note moves, pins, trash, attachments and timer stop/adjust are not queued (they fail offline as
    before); an offline timer start runs as a browser timer and its saved entry is queued. Timer
    split and resume (sprint 056-DR) are deliberately not queued either: `online-only.ts` fails them
-   at once offline with "… is not available offline" (`NotAvailableOfflineError`).
+   at once offline with "… is not available offline" (`NotAvailableOfflineError`). So is splitting a
+   saved entry (`splitTimeEntry`, two rows in one transaction); an entry whose own changes still
+   wait in the queue (or made offline, not sent yet) is refused until they are sent, and its row's
+   Split button says so.
 3. **Queue.** One item per resource, in order of first edit (`outbox-queue.ts`), stored in
    localStorage per user, one key per item (`outbox-storage.ts`): on disk before the call returns,
    and two tabs queueing at once never overwrite each other. Items are tagged with their account.

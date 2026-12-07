@@ -27,6 +27,8 @@ import type {
 	TimerEntry,
 	SaveTimerInput,
 	SplitTimerInput,
+	SplitTimeEntryInput,
+	SplitTimeEntryResult,
 	SplitTimerResult,
 	ResumeTimerOptions,
 	DeliverableOption,
@@ -78,6 +80,8 @@ export interface DataService {
 	createTimeEntry(data: CreateTimeEntryInput): Promise<{ id: string }>;
 	updateTimeEntry(entryId: string, data: Partial<TimeEntryFields>): Promise<void>;
 	deleteTimeEntry(entryId: string): Promise<void>;
+	/** Split a saved entry in two in one transaction (POST /api/time-entries/[id]/split); online only, never queued */
+	splitTimeEntry(entryId: string, input: SplitTimeEntryInput): Promise<SplitTimeEntryResult>;
 	/** `weekStart` is the week's Monday (`YYYY-MM-DD`), its identity; no week number is sent */
 	updateWeeklyStatus(weekStart: string, status: string): Promise<void>;
 	/** Minutes per contract in a range (sprint 065-TT); always asks the server, never the read cache */

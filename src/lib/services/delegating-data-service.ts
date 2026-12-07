@@ -36,6 +36,8 @@ import type { TimerLocalStart,
 	TimerEntry,
 	SaveTimerInput,
 	SplitTimerInput,
+	SplitTimeEntryInput,
+	SplitTimeEntryResult,
 	SplitTimerResult,
 	ResumeTimerOptions,
 	DeliverableOption,
@@ -214,6 +216,10 @@ export class DelegatingDataService implements DataService {
 
 	discardTimer(entryId: string, options?: { expectedStartedAt?: string }): Promise<void> {
 		return this.delegate.discardTimer(entryId, options);
+	}
+
+	splitTimeEntry(entryId: string, input: SplitTimeEntryInput): Promise<SplitTimeEntryResult> {
+		return this.delegate.splitTimeEntry(entryId, input);
 	}
 
 	splitTimer(input: SplitTimerInput): Promise<SplitTimerResult> {
