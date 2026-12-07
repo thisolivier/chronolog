@@ -32,6 +32,17 @@ const storedEntry = {
 };
 
 describe('chronolog edit', () => {
+	it('describes a total that kept its start with one time', async () => {
+		const api = fakeApi({
+			[`PATCH /api/time-entries/${ENTRY_ID}`]: { success: true },
+			[`GET /api/time-entries/${ENTRY_ID}`]: { entry: { ...storedEntry, durationMinutes: 120, startTime: '09:00:00', endTime: null } }
+		});
+		const printed = [];
+		await edit({ api, print: (text) => printed.push(text), positionals: [ENTRY_ID], flags: { duration: '2h' } });
+		expect(api.calls[0].body).toEqual({ duration: '2h' });
+		expect(printed[0]).toContain('Updated 2h (09:00) on 2026-11-03');
+	});
+
 	it('sends only the given fields as a PATCH, resolving date words and the deliverable', async () => {
 		const api = fakeApi({
 			'GET /api/me': { today: '2026-11-03' },

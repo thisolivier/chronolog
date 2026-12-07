@@ -1,8 +1,9 @@
-import { eq, and, between, asc, sql } from 'drizzle-orm';
+import { eq, and, between, asc } from 'drizzle-orm';
 import { database, timeEntries, contracts, clients, deliverables, workTypes } from '$lib/server/db';
 import { calculateTimerDurationMinutes } from './timer-duration';
 import { isUniqueViolation } from '$lib/server/admin-actions';
 import { decryptNullable, decryptText, encryptNullable } from '$lib/server/crypto/server-cipher';
+import { compareEntriesInDay } from '$lib/utils/entry-order';
 
 type TimeEntryRow = typeof timeEntries.$inferSelect;
 
@@ -84,10 +85,21 @@ function timeEntrySelectWithContext() {
 		.leftJoin(workTypes, eq(timeEntries.workTypeId, workTypes.id));
 }
 
-/** List all time entries for a week (7-day range starting from weekStart) */
+/**
+ * Date, then the day order (`$lib/utils/entry-order`): start time, else the creation's local
+ * clock time in `timeZone` (the caller's; default the server's), then creation.
+ */
+function sortByDateAndDayOrder(rows: TimeEntryWithContext[], timeZone?: string): TimeEntryWithContext[] {
+	return rows.sort((first, second) =>
+		first.date === second.date ? compareEntriesInDay(first, second, timeZone) : first.date < second.date ? -1 : 1
+	);
+}
+
+/** List all time entries for a week (7-day range starting from weekStart), in day order */
 export async function listTimeEntriesForWeek(
 	userId: string,
-	weekStart: string
+	weekStart: string,
+	timeZone?: string
 ): Promise<TimeEntryWithContext[]> {
 	const weekEndDate = new Date(weekStart);
 	weekEndDate.setDate(weekEndDate.getDate() + 6);
@@ -101,19 +113,21 @@ export async function listTimeEntriesForWeek(
 				eq(timeEntries.isDraft, false)
 			)
 		)
-		.orderBy(asc(timeEntries.date), sql`${timeEntries.startTime} asc nulls last`, asc(timeEntries.createdAt));
-	return rows.map(decryptTimeEntryWithContext);
+		.orderBy(asc(timeEntries.date), asc(timeEntries.createdAt));
+	return sortByDateAndDayOrder(rows.map(decryptTimeEntryWithContext), timeZone);
 }
 
 /**
- * Non-draft entries between two dates inclusive (`YYYY-MM-DD`), optionally for one contract.
+ * Non-draft entries between two dates inclusive (`YYYY-MM-DD`), optionally for one contract, in
+ * day order (see `listTimeEntriesForWeek`).
  * Used by `GET /api/time-entries?from=&to=` (machine clients; sprint 028-CL).
  */
 export async function listTimeEntriesInRange(
 	userId: string,
 	fromDate: string,
 	toDate: string,
-	contractId?: string
+	contractId?: string,
+	timeZone?: string
 ): Promise<TimeEntryWithContext[]> {
 	const conditions = [
 		eq(timeEntries.userId, userId),
@@ -124,8 +138,8 @@ export async function listTimeEntriesInRange(
 
 	const rows = await timeEntrySelectWithContext()
 		.where(and(...conditions))
-		.orderBy(asc(timeEntries.date), sql`${timeEntries.startTime} asc nulls last`, asc(timeEntries.createdAt));
-	return rows.map(decryptTimeEntryWithContext);
+		.orderBy(asc(timeEntries.date), asc(timeEntries.createdAt));
+	return sortByDateAndDayOrder(rows.map(decryptTimeEntryWithContext), timeZone);
 }
 
 /** One of the user's entries with contract, client, deliverable and work type names, or null. */

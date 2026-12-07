@@ -96,7 +96,8 @@
 			};
 			if (parsedTime && parsedTime.ok) {
 				saveData.durationMinutes = parsedTime.durationMinutes;
-				saveData.startTime = parsedTime.kind === 'range' ? parsedTime.startTime : null;
+				// A total alone keeps the timer's start (no startTime sent) and clears the end
+				if (parsedTime.kind === 'range') saveData.startTime = parsedTime.startTime;
 				saveData.endTime = parsedTime.kind === 'range' ? parsedTime.endTime : null;
 			}
 			await onSave(saveData);

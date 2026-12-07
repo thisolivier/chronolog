@@ -35,12 +35,21 @@ Each deliverable defines its own set of allowed work types. A time entry selects
 | deliverable_id | FK | Nullable, links to Deliverable |
 | work_type_id | FK | Nullable, links to Work Type (scoped to deliverable) |
 | date | DATE | Entry date |
-| start_time | TIME | Nullable (manual entry may have duration only) |
-| end_time | TIME | Nullable (set later when stopping) |
-| duration_minutes | INT | Computed or manually entered |
+| start_time | TIME | Nullable. A range's start, a timer's start, or (a total-only entry) the local time it was made |
+| end_time | TIME | Nullable (set when a timer stops or a range is given; null for a total) |
+| duration_minutes | INT | Computed or manually entered; always what totals add up |
 | description | TEXT | Encrypted at rest |
+| is_draft | BOOLEAN | True only for the timer's capture: running = draft with no end_time; stopped = draft with one |
 | created_at | TIMESTAMP | |
 | updated_at | TIMESTAMP | Used for sync |
+
+Entry times (owner request 2026-12-07): overriding an entry's time with a total keeps `start_time`
+and clears `end_time` (the old range would no longer add up); a new entry given only a total stores
+the time it was made as `start_time` (the browser's or CLI's local clock; the server's clock in
+the caller's `X-Timezone` when none is sent). A day's entries are ordered by `start_time`, falling
+back to the local clock time of `created_at` for older rows without one (`src/lib/utils/entry-order.ts`).
+A card shows `09:00-10:30` for a range and a single `14:05` otherwise. A saved entry
+(`is_draft` false) is never a running timer, whatever its times.
 
 ### Notes
 

@@ -1,14 +1,14 @@
 /** Corrections: edit one entry, undo the last entry this CLI logged (sprint 029-CL). */
 
 import { isClearWord, resolveEntryDeliverable, resolveEntryWorkType } from '../lib/entry-references.mjs';
-import { formatMinutes, resolveDateWord } from '../lib/dates.mjs';
+import { formatEntryClock, formatMinutes, resolveDateWord } from '../lib/dates.mjs';
 import { UsageError } from '../lib/args.mjs';
 import { clearLastEntry, readLastEntry } from '../lib/history.mjs';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function describeEntry(entry) {
-	const range = entry.startTime && entry.endTime ? ` (${entry.startTime.slice(0, 5)}-${entry.endTime.slice(0, 5)})` : '';
+	const range = formatEntryClock(entry);
 	const where = entry.clientShortCode ? ` ${entry.clientShortCode}/${entry.contractName}` : '';
 	const deliverableParts = [entry.deliverableName, entry.workTypeName].filter(Boolean);
 	const deliverable = deliverableParts.length ? ` [${deliverableParts.join(' > ')}]` : '';

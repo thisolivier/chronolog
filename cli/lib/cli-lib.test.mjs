@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseArguments, UsageError } from './args.mjs';
 import { resolveContract, ReferenceError_ } from './resolve.mjs';
 import { readFileSync } from 'node:fs';
-import { weekRange, weeksInYear, parseWeekKey, resolveDateWord, formatMinutes } from './dates.mjs';
+import { weekRange, weeksInYear, parseWeekKey, resolveDateWord, formatMinutes, formatEntryClock } from './dates.mjs';
 
 // The app's worked examples of the week rule: the CLI's copy must agree (057-DR)
 const weekFixtures = JSON.parse(readFileSync(new URL('../../src/lib/utils/iso-week.fixtures.json', import.meta.url), 'utf8'));
@@ -85,6 +85,14 @@ describe('CLI dates', () => {
 		expect(formatMinutes(90)).toBe('1h30m');
 		expect(formatMinutes(45)).toBe('45m');
 		expect(formatMinutes(120)).toBe('2h');
+	});
+});
+
+describe('entry clock in one-line summaries', () => {
+	it('shows a range, a single start for a total (never a running-looking dash), or nothing', () => {
+		expect(formatEntryClock({ startTime: '09:00:00', endTime: '10:30:00' })).toBe(' (09:00-10:30)');
+		expect(formatEntryClock({ startTime: '14:05:00', endTime: null })).toBe(' (14:05)');
+		expect(formatEntryClock({ startTime: null, endTime: null })).toBe('');
 	});
 });
 

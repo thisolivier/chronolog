@@ -11,6 +11,7 @@ import { readExpectedStart } from '../expected-start';
 /**
  * POST /api/timer/save — `{ entryId, contractId, deliverableId?, workTypeId?, description?,
  * durationMinutes?, startTime?, endTime?, expectedStartedAt? }`: the draft becomes a saved entry.
+ * `durationMinutes` without a `startTime` keeps the timer's start and clears its end.
  * Since sprint 056-DR: 409 `not_a_draft` when it was already saved or discarded (a stale device
  * can no longer overwrite it), 409 `timer_changed` when `expectedStartedAt` (optional,
  * `YYYY-MM-DDTHH:MM[:SS]`) is not the draft's start, and the description's `[[links]]` are linked.
@@ -45,13 +46,16 @@ export const POST: RequestHandler = async ({ locals, request }) => {
 	});
 	if (referenceProblem) return referenceProblem;
 
-	// Optional adjustment from the completion form: a new duration, with or without a range
-	const adjustedTime: { durationMinutes?: number; startTime?: string | null; endTime?: string | null } = {};
+	// Optional adjustment from the completion form: a new duration, with or without a range. A
+	// total alone keeps the timer's start (its place in the day) and clears the end, which would
+	// no longer add up; the saved entry is no draft, so it never reads as running
+	const adjustedTime: { durationMinutes?: number; startTime?: string; endTime?: string | null } = {};
 	if (body.durationMinutes !== undefined) {
 		const durationError = validateDurationMinutes(body.durationMinutes);
 		if (durationError) throw error(400, durationError);
 		adjustedTime.durationMinutes = body.durationMinutes as number;
-		adjustedTime.startTime = readLocalTime(body.startTime) ?? null;
+		const adjustedStart = readLocalTime(body.startTime);
+		if (adjustedStart) adjustedTime.startTime = adjustedStart;
 		adjustedTime.endTime = readLocalTime(body.endTime) ?? null;
 	}
 

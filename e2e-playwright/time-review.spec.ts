@@ -79,7 +79,8 @@ async function seedWeek(page: Page): Promise<Seed> {
 			});
 			if (contractId === ccxInternal) ccxEntryId = id;
 		}
-		const durationOnlyEntryId = await entry({ date: day(0), contractId: dailyPay, durationMinutes: 25, description: 'Expenses (no clock times).' });
+		// A total with no range, made at 18:30 (its one clock time since 2026-12-07)
+		const durationOnlyEntryId = await entry({ date: day(0), contractId: dailyPay, durationMinutes: 25, startTime: '18:30', description: 'Expenses (no clock times).' });
 		await entry({ date: day(1), contractId: hungryroot, startTime: '09:00', endTime: '10:30', durationMinutes: 90, description: 'Roles workshop.', deliverableId: programme, workTypeId: programmeWorkType });
 		await entry({ date: day(1), contractId: easyjetSupport, startTime: '11:00', endTime: '12:00', durationMinutes: 60, description: 'Crash triage.' });
 		await entry({ date: day(1), contractId: rankGroup, startTime: '13:00', endTime: '13:30', durationMinutes: 30, description: 'Status call.', deliverableId: rankProgramme });
@@ -138,10 +139,10 @@ test.describe('Time review (057-DR)', () => {
 		await page.keyboard.press('Escape');
 		await expect(ccxRow.getByTestId('missing-detail-cue')).toBeFocused();
 
-		// A duration-only entry shows its duration and no time range
+		// A duration-only entry shows its duration and the one time it was made, never an invented range
 		const durationOnly = page.locator(`[data-entry-id="${seed.durationOnlyEntryId}"]`);
 		await expect(durationOnly.getByTitle('Click to edit time')).toHaveText('25m');
-		await expect(durationOnly.getByTestId('entry-time-range')).toHaveCount(0);
+		await expect(durationOnly.getByTestId('entry-time-range')).toHaveText('18:30');
 		await expect(mondayRows.first().getByTestId('entry-time-range')).toHaveText(/^09:25.10:14$/);
 
 		// The strip's bar shares come from the entries: Tuesday is 90 + 30 Amplitude, 60 EasyJet

@@ -23,7 +23,13 @@ the user's local wall clock, sent by the browser or the CLI.
   device cannot overwrite or delete an entry saved elsewhere) or a moved draft (409
   `timer_changed`). `expectedStartedAt` is required (409 `expected_start_required`) for a split
   remainder and for a save with time overrides; it compares at the precision sent. Save links the
-  notes named by `[[links]]` in the description.
+  notes named by `[[links]]` in the description. A save with `durationMinutes` and no `startTime`
+  (a total typed in the completion form) keeps the timer's start and clears the end (2026-12-07).
+
+"Running" is only ever a draft (`is_draft`) with no end: `getRunningTimer` reads `is_draft`, and a
+saved entry with a start and no end (a total) is never a timer. `PUT`/`PATCH
+/api/time-entries/[id]` refuses time fields on a draft (409 `entry_is_timer`), so a stopped timer
+cannot have its end cleared there and read as running.
 - `POST split` (sprint 056-DR) -- `{ entryId, expectedStartedAt, boundary, clientRequestId, left:
   { action: "save", contractId, ... } | { action: "discard" }, right?: { contractId?, ... } }`.
   One transaction: the left part `start..boundary` is saved (with its links) or discarded and the

@@ -3,7 +3,8 @@
  * `POST /api/time-entries` (date, `duration` text or `durationMinutes`, or `startTime` and
  * `endTime` alone; `assertEntryReferences` for contract, deliverable and work type; `noteId`
  * appends `[[noteId]]` to the description and links the entry). Problems are thrown as
- * `BatchItemError` with the single route's codes.
+ * `BatchItemError` with the single route's codes. As there, an item with only a total is stamped
+ * with the time it was made as its start, on the caller's clock (`context.timeZone`).
  */
 
 import { assertEntryReferences, EntryReferenceError } from '$lib/server/db/queries/entry-references';
@@ -17,6 +18,7 @@ import {
 import { extractDescriptionLinks } from '$lib/utils/reconcile-description-links';
 import { BatchItemError, type BatchItemSuccess, type BatchTransaction } from '$lib/server/batch/run-batch';
 import { isValidDate, readDurationFields } from '../entry-input';
+import { clockTimeIn } from '$lib/utils/entry-order';
 
 const ENTRY_FIELDS = new Set([
 	'contractId',
@@ -43,7 +45,7 @@ function optionalId(value: unknown, fieldName: string): string | null {
 	return value;
 }
 
-export function processEntryItem(context: { userId: string }) {
+export function processEntryItem(context: { userId: string; timeZone?: string }) {
 	return async (item: Record<string, unknown>, _index: number, transaction: BatchTransaction | null): Promise<BatchItemSuccess> => {
 		const unknown = Object.keys(item).filter((key) => !ENTRY_FIELDS.has(key));
 		if (unknown.length) throw new BatchItemError(`Unknown field${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}`, 'bad_request');
@@ -96,6 +98,8 @@ export function processEntryItem(context: { userId: string }) {
 			startTime: (typeof item.startTime === 'string' && item.startTime) || durationFields.startTime || null,
 			endTime: (typeof item.endTime === 'string' && item.endTime) || durationFields.endTime || null
 		};
+		// A total alone: the time it was made (as POST /api/time-entries)
+		if (!values.startTime && !values.endTime) values.startTime = clockTimeIn(new Date(), context.timeZone);
 		const links = extractDescriptionLinks(description);
 
 		if (transaction) {

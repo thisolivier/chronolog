@@ -3,7 +3,8 @@ import { createTimeEntryOnce, listTimeEntriesInRange } from '$lib/server/db/quer
 import { getNoteForUser, linkTimeEntryToNote } from '$lib/server/db/queries/notes';
 import { extractDescriptionLinks } from '$lib/utils/reconcile-description-links';
 import { apiError } from '$lib/server/api-errors';
-import { readClientRequestId, readJsonObject } from '$lib/server/api-request';
+import { readClientRequestId, readJsonObject, requestTimezoneOrServer } from '$lib/server/api-request';
+import { clockTimeIn } from '$lib/utils/entry-order';
 import { entryReferenceProblem, isValidDate, readDurationFields, UUID_PATTERN } from './entry-input';
 import type { RequestHandler } from './$types';
 
@@ -14,8 +15,9 @@ const MAX_RANGE_DAYS = 366;
  *
  * Non-draft entries in an inclusive date range (at most 366 days), with contract, client,
  * deliverable and work type names. For machine clients; the UI uses the week-shaped endpoints.
+ * Each day's entries are in day order (`$lib/utils/entry-order`, caller's `X-Timezone` / `?tz=`).
  */
-export const GET: RequestHandler = async ({ url, locals }) => {
+export const GET: RequestHandler = async ({ url, request, locals }) => {
 	const currentUser = locals.user;
 	if (!currentUser) return apiError(401, 'Unauthorized');
 
@@ -33,7 +35,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 		return apiError(400, 'contractId must be a UUID', 'invalid_contract');
 	}
 
-	const entries = await listTimeEntriesInRange(currentUser.id, fromDate, toDate, contractId);
+	const entries = await listTimeEntriesInRange(currentUser.id, fromDate, toDate, contractId, requestTimezoneOrServer(url, request));
 	const totalMinutes = entries.reduce((sum, entry) => sum + entry.durationMinutes, 0);
 	return json({ from: fromDate, to: toDate, totalMinutes, entries });
 };
@@ -50,8 +52,11 @@ export const GET: RequestHandler = async ({ url, locals }) => {
  * contract is a 400 `deliverable_mismatch`, a work type not under that deliverable (or given
  * without one) a 400 `work_type_mismatch`. `clientRequestId` (optional, sprint 045-CL): the caller's own
  * ID for the entry; a second create with the same one answers 200 with the first entry, unchanged.
+ * An entry given only a total (no range, no `startTime`) is stamped with the time it was made as
+ * its start, on the caller's clock (`X-Timezone` / `?tz=`, else the server's zone); its `endTime`
+ * stays null. Browser clients send their own `startTime`.
  */
-export const POST: RequestHandler = async ({ request, locals }) => {
+export const POST: RequestHandler = async ({ url, request, locals }) => {
 	const currentUser = locals.user;
 	if (!currentUser) return apiError(401, 'Unauthorized');
 
@@ -85,8 +90,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		}
 	}
 
-	const startTime = (typeof body.startTime === 'string' && body.startTime) || durationFields.startTime || null;
 	const endTime = (typeof body.endTime === 'string' && body.endTime) || durationFields.endTime || null;
+	// A total alone: the time it was made, on the caller's clock (never alongside a lone end)
+	const startTime =
+		(typeof body.startTime === 'string' && body.startTime) ||
+		durationFields.startTime ||
+		(endTime ? null : clockTimeIn(new Date(), requestTimezoneOrServer(url, request)));
 
 	const { entry, created } = await createTimeEntryOnce({
 		userId: currentUser.id,

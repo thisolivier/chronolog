@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types';
 import { apiError } from '$lib/server/api-errors';
-import { readJsonObject } from '$lib/server/api-request';
+import { readJsonObject, requestTimezoneOrServer } from '$lib/server/api-request';
 import { batchResponse, readBatchBody, runBatch } from '$lib/server/batch/run-batch';
 import { processEntryItem } from './entry-batch-item';
 
@@ -17,8 +17,9 @@ const MAX_ENTRY_BATCH_ITEMS = 500;
  * 200 `{ results: [{ index, ok, id?, updatedAt?, error?, code? }], created, updated, failed }`.
  * With `atomic: true` the first failure rolls every item back; the others report
  * `batch_rolled_back`. A malformed body or too many items is a 400 (`too_many_items`).
+ * An item with only a total gets the time it was made as its start (caller's `X-Timezone`).
  */
-export const POST: RequestHandler = async ({ request, locals }) => {
+export const POST: RequestHandler = async ({ url, request, locals }) => {
 	const currentUser = locals.user;
 	if (!currentUser) return apiError(401, 'Unauthorized');
 
@@ -27,5 +28,5 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const batch = readBatchBody(parsedBody.body, MAX_ENTRY_BATCH_ITEMS);
 	if (batch instanceof Response) return batch;
 
-	return batchResponse(await runBatch(batch.items, batch.atomic, processEntryItem({ userId: currentUser.id })));
+	return batchResponse(await runBatch(batch.items, batch.atomic, processEntryItem({ userId: currentUser.id, timeZone: requestTimezoneOrServer(url, request) })));
 };

@@ -2,7 +2,7 @@
 
 import { resolveContract } from '../lib/resolve.mjs';
 import { resolveEntryDeliverable, resolveEntryWorkType } from '../lib/entry-references.mjs';
-import { formatMinutes, parseWeekKey, resolveDateWord } from '../lib/dates.mjs';
+import { formatEntryClock, formatMinutes, parseWeekKey, resolveDateWord } from '../lib/dates.mjs';
 import { UsageError } from '../lib/args.mjs';
 import { currentWeekKey, fetchContracts } from './read.mjs';
 import { recordLastEntry } from '../lib/history.mjs';
@@ -32,7 +32,8 @@ export async function log({ api, print, positionals, flags, config, environment 
 	if (flags.note) body.noteId = flags.note;
 
 	const { entry } = await api.post('/api/time-entries', body);
-	const range = entry.startTime ? ` (${entry.startTime.slice(0, 5)}-${entry.endTime.slice(0, 5)})` : '';
+	// A total is stamped with the time it was logged (the server's clock in this CLI's X-Timezone)
+	const range = formatEntryClock(entry);
 	const summary = `${formatMinutes(entry.durationMinutes)}${range} on ${entry.date} to ${contract.clientShortCode}/${contract.name}: ${entry.description ?? ''}`;
 	try {
 		recordLastEntry({ entryId: entry.id, baseUrl: config?.baseUrl ?? null, createdAt: new Date().toISOString(), summary }, environment);

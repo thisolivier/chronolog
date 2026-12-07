@@ -106,7 +106,8 @@ describe('chronolog edit and undo', () => {
 		});
 
 		const plain = await runCli(['edit', entryId, '--duration', '1h30m', '--json']);
-		expect(JSON.parse(plain.stdout)).toMatchObject({ durationMinutes: 90, startTime: null, endTime: null });
+		// A plain duration keeps the start and clears the end (2026-12-07)
+		expect(JSON.parse(plain.stdout)).toMatchObject({ durationMinutes: 90, startTime: '09:00:00', endTime: null });
 
 		const range = await (await authGet('/api/time-entries?from=2026-02-09&to=2026-02-15')).json();
 		expect(range.entries.find((entry: { id: string }) => entry.id === entryId)).toMatchObject({ durationMinutes: 90 });

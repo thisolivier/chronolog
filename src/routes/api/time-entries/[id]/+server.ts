@@ -23,7 +23,9 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 /**
  * PUT or PATCH: partial update of a time entry. Body (all optional): `contractId`,
  * `deliverableId` / `workTypeId` (null clears), `date`, `durationMinutes` or `duration` text,
- * `description`, `startTime`, `endTime`. When the body names a contract, deliverable or work
+ * `description`, `startTime`, `endTime`. A new total (`durationMinutes`, or `duration` that is
+ * not a range) keeps the entry's start time and clears its end time, unless the body sets them
+ * itself; a range sets both. Times on a timer (a draft) are a 409 `entry_is_timer`. When the body names a contract, deliverable or work
  * type, the merged entry (current values plus the changes) must hold together: a contract that is
  * not the caller's is a 403, a deliverable off the contract a 400 `deliverable_mismatch`, a work
  * type not under the deliverable a 400 `work_type_mismatch`. `[[note-id]]` references in a new
@@ -60,9 +62,9 @@ const updateEntry: RequestHandler = async ({ params, request, locals }) => {
 		if (durationFields.startTime) {
 			updateData.startTime = durationFields.startTime;
 			updateData.endTime = durationFields.endTime;
-		} else if (body.duration !== undefined) {
-			// A plain duration replaces any old time range, which would no longer add up
-			updateData.startTime = null;
+		} else {
+			// A plain total keeps the start (the entry keeps its place in the day and shows that
+			// one time) and clears the end: the old range would no longer add up
 			updateData.endTime = null;
 		}
 	}
@@ -81,8 +83,15 @@ const updateEntry: RequestHandler = async ({ params, request, locals }) => {
 	// the entry's stale work type is rejected rather than silently kept
 	const touchesReferences =
 		updateData.contractId !== undefined || updateData.deliverableId !== undefined || updateData.workTypeId !== undefined;
+	const touchesTimes =
+		updateData.durationMinutes !== undefined || updateData.startTime !== undefined || updateData.endTime !== undefined;
+	const existing = touchesReferences || touchesTimes ? await getTimeEntryForUser(id, currentUser.id) : null;
+	// A timer's times belong to the timer routes: clearing a stopped timer's end here would make
+	// it look running again (a running timer is a draft with no end)
+	if (touchesTimes && existing?.isDraft) {
+		return apiError(409, 'This entry is a timer; change its times with the timer (/api/timer)', 'entry_is_timer');
+	}
 	if (touchesReferences) {
-		const existing = await getTimeEntryForUser(id, currentUser.id);
 		if (!existing) return apiError(404, 'Entry not found or unauthorized', 'not_found');
 		const referenceProblem = await entryReferenceProblem({
 			userId: currentUser.id,

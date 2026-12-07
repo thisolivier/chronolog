@@ -17,13 +17,15 @@ export type WeeklySummary = {
 
 /**
  * Get time entries for a week grouped by day, with totals.
- * Returns all 7 days (Mon-Sun), even if empty.
+ * Returns all 7 days (Mon-Sun), even if empty; each day's entries in day order
+ * (`$lib/utils/entry-order`), legacy entries placed by their creation time in `timeZone`.
  */
 export async function getWeeklySummary(
 	userId: string,
-	weekStart: string
+	weekStart: string,
+	timeZone?: string
 ): Promise<WeeklySummary> {
-	const allEntries = await listTimeEntriesForWeek(userId, weekStart);
+	const allEntries = await listTimeEntriesForWeek(userId, weekStart, timeZone);
 	const weekDates = getWeekDates(weekStart);
 
 	// Group entries by date

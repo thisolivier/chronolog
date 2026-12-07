@@ -12,6 +12,7 @@
 	import { formatDayHeading, formatWeekHeading } from '$lib/components/weekly/week-labels';
 	import { dayJumpScrollTop } from '$lib/components/weekly/day-jump';
 	import { formatMinutes } from '$lib/utils/duration';
+	import { sortDayEntries } from '$lib/utils/entry-order';
 	import { SvelteDate } from 'svelte/reactivity';
 	import { TIME_ENTRY_SAVED_EVENT, readTimeEntrySavedDetail } from '$lib/components/weekly/time-entry-events';
 	import { focusSavedEntry } from '$lib/components/weekly/entry-focus';
@@ -479,7 +480,8 @@
 		{#if entries.length > 0}
 			<!-- @container: the rows reflow on the panel's width, not the window's -->
 			<div class="@container flex flex-col">
-				{#each entries as entry (entry.id)}
+				<!-- Day order in this browser's zone (entry-order.ts), queued offline entries included -->
+				{#each sortDayEntries(entries) as entry (entry.id)}
 					<TimeEntryCard
 						{entry}
 						onUpdated={refreshWeeks}
