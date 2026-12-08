@@ -49,23 +49,23 @@
 		"svelte": "^5.49.2",
 		"svelte-check": "^4.3.6",
 		"tailwindcss": "^4.0.0",
-		"tsx": "^4.0.0",
+		"tsx": "^4.23.15",
 		"typescript": "^5.9.3",
-		"typescript-eslint": "^8.54.0",
+		"typescript-eslint": "^8.75.0",
 		"vite": "^7.3.1",
 		"vitest": "^4.0.18"
 	},
 	"dependencies": {
-		"@tiptap/core": "^3.19.0",
-		"@tiptap/extension-code-block-lowlight": "^3.23.6",
-		"@tiptap/extension-file-handler": "^3.19.0",
-		"@tiptap/extension-image": "^3.19.0",
-		"@tiptap/extension-link": "^3.19.0",
-		"@tiptap/extension-list": "^3.19.0",
-		"@tiptap/extension-placeholder": "^3.19.0",
-		"@tiptap/pm": "^3.19.0",
-		"@tiptap/starter-kit": "^3.19.0",
-		"@tiptap/suggestion": "^3.19.0",
+		"@tiptap/core": "^3.35.2",
+		"@tiptap/extension-code-block-lowlight": "^3.35.2",
+		"@tiptap/extension-file-handler": "^3.35.2",
+		"@tiptap/extension-image": "^3.35.2",
+		"@tiptap/extension-link": "^3.35.2",
+		"@tiptap/extension-list": "^3.35.2",
+		"@tiptap/extension-placeholder": "^3.35.2",
+		"@tiptap/pm": "^3.35.2",
+		"@tiptap/starter-kit": "^3.35.2",
+		"@tiptap/suggestion": "^3.35.2",
 		"better-auth": "^1.4.18",
 		"drizzle-orm": "^0.45.1",
 		"jsdom": "^29.1.1",
@@ -73,5 +73,16 @@
 		"postgres": "^3.4.0",
 		"qrcode": "^1.5.4",
 		"tiptap-markdown": "^0.9.0"
+	},
+	"overrides": {
+		"@esbuild-kit/core-utils": {
+			"esbuild": "^0.25.12"
+		},
+		"@sveltejs/kit": {
+			"cookie": "^0.7.2"
+		},
+		"workbox-build": {
+			"glob": "^14.0.6"
+		}
 	}
 }

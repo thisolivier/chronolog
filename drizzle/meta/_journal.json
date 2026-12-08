@@ -92,6 +92,13 @@
       "when": 1796655961550,
       "tag": "0012_contract_pattern_index",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796768397503,
+      "tag": "0013_better_auth_two_factor_lockout",
+      "breakpoints": true
     }
   ]
 }

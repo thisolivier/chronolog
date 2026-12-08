@@ -1,4 +1,4 @@
-import { Extension, type Editor } from '@tiptap/core';
+import { Extension, isAtStartOfNode, isNodeActive, type Editor } from '@tiptap/core';
 import { listHelpers } from '@tiptap/extension-list';
 import type { ResolvedPos } from '@tiptap/pm/model';
 import type { EditorState, Transaction } from '@tiptap/pm/state';
@@ -114,11 +114,29 @@ function deleteSelectedTodoLines(editor: Editor): boolean {
 	});
 }
 
+/**
+ * Backspace at the start of a list item joins it to the item above, as TipTap's list keymap did up
+ * to 3.19 (TipTap 3.2x lifts the item out of its list instead, so it loses its bullet / number).
+ * Kept so the security upgrade to TipTap 3.35 does not change how deleting in a list feels.
+ */
+function joinListItemBackward(editor: Editor, itemName: string): boolean {
+	const { state } = editor;
+	if (!state.selection.empty || !isNodeActive(state, itemName) || !isAtStartOfNode(state)) return false;
+	const listItemPos = listHelpers.findListItemPos(itemName, state);
+	if (!listItemPos) return false;
+	const previousItem = state.doc.resolve(listItemPos.$pos.pos - 2).node(listItemPos.depth);
+	if (!listHelpers.hasListItemBefore(itemName, state) || listHelpers.listItemHasSubList(itemName, state, previousItem)) return false;
+	return editor.commands.joinItemBackward();
+}
+
 function backspace({ editor }: { editor: Editor }): boolean {
 	return (
 		deleteSelectedTodoLines(editor) ||
 		deleteEmptyNestedTodo(editor, -1) ||
-		listTypesInScope(editor).some(({ itemName, wrapperNames }) => listHelpers.handleBackspace(editor, itemName, wrapperNames))
+		listTypesInScope(editor).some(
+			({ itemName, wrapperNames }) =>
+				joinListItemBackward(editor, itemName) || listHelpers.handleBackspace(editor, itemName, wrapperNames)
+		)
 	);
 }
 

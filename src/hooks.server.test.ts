@@ -80,6 +80,13 @@ describe('hooks.server handle auth guard', () => {
 		expect(response.status).toBe(401);
 		expect(console.error).toHaveBeenCalledTimes(1);
 	});
+
+	it('answers 404 to a path starting with // before anything else (GHSA-pfhg-q3qv-9q6r workaround)', async () => {
+		const response = await handle({ event: makeEvent('//evil.example/settings'), resolve });
+		expect(response.status).toBe(404);
+		expect(resolve).not.toHaveBeenCalled();
+		expect(getSession).not.toHaveBeenCalled();
+	});
 });
 
 describe('hooks.server handle device gate', () => {

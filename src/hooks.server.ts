@@ -53,6 +53,10 @@ async function finishApiResponse(pathname: string, response: Response): Promise<
 export const handle: Handle = async ({ event, resolve }) => {
 	const pathname = event.url.pathname;
 
+	// GHSA-pfhg-q3qv-9q6r workaround (fixed only in SvelteKit 3): a path starting with `//` could turn
+	// an enhanced form action's location into a protocol-relative URL (open redirect). No route uses one.
+	if (pathname.startsWith('//')) return new Response('Not found', { status: 404 });
+
 	// Device access gate first: an unauthorised request never reaches the session lookup or DB.
 	const gateResponse = enforceDeviceGate(event);
 	if (gateResponse) {
