@@ -241,3 +241,25 @@ duration), opening the same two cards as the timer split. Readings taken:
   disabled with the reason). Not on the phone layout, as the timer split.
 
 Details: `docs/sprints/sprint-SS-split-saved-entry.md`.
+
+## 2026-12-08 — Dependency security audit (deps-audit)
+
+`npm audit` found 51 advisories (3 critical, 28 high); after this pass 5 remain (1 high, 4 low),
+all from SvelteKit 2. `cargo audit` on `src-tauri`: no vulnerabilities (4 "unmaintained" notices
+with no upgrade: chrono and Linux-only zbus crates).
+
+- **Lockfile refresh** (`npm audit fix`) plus `tsx` 4.23, `typescript-eslint` 8.75 and every
+  `@tiptap/*` aligned on 3.35 (core needs ≥ 3.30.5; mixed 3.19 / 3.35 packages were left behind).
+- **`overrides`** for transitive dev/build-only packages: esbuild ^0.25.12 under drizzle-kit's
+  `@esbuild-kit/core-utils`, cookie ^0.7.2 under SvelteKit, glob ^14.0.6 under `workbox-build`.
+- **better-auth 1.4 → 1.7** (both criticals and most highs). 1.7 refuses to read sessions until
+  `two_factor` has `verified`, `failed_verification_count`, `locked_until`: migration 0013 adds them
+  (owner approved). The 2FA page narrows the enable answer by method (TOTP carries backup codes).
+- **TipTap list Backspace kept as it was.** TipTap 3.2x lifts a list item out of its list on
+  Backspace at its start; `extensions/list-keymap.ts` restores the 3.19 join-with-the-item-above.
+- **SvelteKit stays on 2.x.** Its remaining advisories are fixed only in Kit 3 (needs Vite 8,
+  vite-plugin-svelte 7, TypeScript 6, new adapter majors, `@vite-pwa/sveltekit` 2): a framework
+  migration for its own sprint. Both are rated low upstream: the prerender cache-control XSS does
+  not apply (nothing is prerendered); the enhanced-form open redirect is mitigated by the documented
+  workaround, `hooks.server.ts` answering 404 to any path starting with `//`.
+- **Node 22.23.5** (security release) in `Dockerfile`; `Dockerfile.dev` moved off end-of-life Node 20.

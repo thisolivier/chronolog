@@ -28,7 +28,7 @@ Fetch mode only: there is no sync service. Offline support is a later cache + ou
 | File | Purpose |
 |---|---|
 | `docker-compose.prod.yml` | App + Postgres. Project `chronolog-prod`; containers `chronolog-prod-app` / `chronolog-prod-postgres`; volume `chronolog-prod-postgres-data`. None of these can collide with the dev stack (project `chronolog`). |
-| `Dockerfile` | Multi-stage build on `node:22.23.4-alpine3.24`: `npm ci` + `vite build`, then a runtime stage with `build/`, `drizzle/`, `scripts/migrate.mjs` and production dependencies only, running as `node`. Build argument `BUILD_COMMIT` becomes `CHRONOLOG_BUILD_COMMIT` (see Updating). |
+| `Dockerfile` | Multi-stage build on `node:22.23.5-alpine3.24`: `npm ci` + `vite build`, then a runtime stage with `build/`, `drizzle/`, `scripts/migrate.mjs` and production dependencies only, running as `node`. Build argument `BUILD_COMMIT` becomes `CHRONOLOG_BUILD_COMMIT` (see Updating). |
 | `scripts/migrate.mjs` | Applies pending Drizzle migrations on every container start (idempotent), before `node build`. |
 | `.env.prod.example` | Template for `.env.prod` (gitignored, excluded from the build context). |
 | `scripts/deploy-prod.sh` | Validate, build, start, wait for health, print the URL and first-account steps. |

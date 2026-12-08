@@ -4,7 +4,7 @@
 # and runs as `node`.
 
 # ---- Build stage ----
-FROM node:22.23.4-alpine3.24 AS build
+FROM node:22.23.5-alpine3.24 AS build
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ COPY . .
 RUN npm run build
 
 # ---- Production dependencies only ----
-FROM node:22.23.4-alpine3.24 AS production-dependencies
+FROM node:22.23.5-alpine3.24 AS production-dependencies
 
 WORKDIR /app
 
@@ -27,7 +27,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --omit=optional --ignore-scripts && npm cache clean --force
 
 # ---- Runtime ----
-FROM node:22.23.4-alpine3.24
+FROM node:22.23.5-alpine3.24
 
 # The git commit this image is built from (.git is not in the build context, so the deploy script
 # passes it: --build-arg BUILD_COMMIT=$(git rev-parse HEAD)). /api/me reports it; the CLI compares.

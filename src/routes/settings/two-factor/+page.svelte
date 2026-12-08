@@ -58,7 +58,8 @@
 			}
 
 			// Extract backup codes from enable response
-			if (enableResult.data?.backupCodes) {
+			// better-auth 1.7 types the answer by method; TOTP (the only one configured) carries the codes
+			if (enableResult.data && 'backupCodes' in enableResult.data) {
 				recoveryCodes = enableResult.data.backupCodes;
 			}
 
