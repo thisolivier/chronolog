@@ -4,6 +4,10 @@ The CLI ships in the repo and takes its version from the root `package.json` (`c
 `chronolog me` also shows the server's version). A laptop is up to date after `git pull`. Sprints
 030, 033 and 035 changed nothing in the CLI and are not listed.
 
+## 1.8.1 (2026-12-08, security audit)
+
+- No CLI changes. Server: better-auth 1.7 (migration 0013), dependency security updates.
+
 ## 1.8.0 (2026-12-07, contract-icons): stored contract icons
 
 - New `chronolog contract edit <contract> --icon <motif id>` (e.g. `--icon crosshatch`): sets the
