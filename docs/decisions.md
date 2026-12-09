@@ -263,3 +263,50 @@ with no upgrade: chrono and Linux-only zbus crates).
   not apply (nothing is prerendered); the enhanced-form open redirect is mitigated by the documented
   workaround, `hooks.server.ts` answering 404 to any path starting with `//`.
 - **Node 22.23.5** (security release) in `Dockerfile`; `Dockerfile.dev` moved off end-of-life Node 20.
+
+## 2026-12-09 — SvelteKit 3 migration (067-SK)
+
+Clears the five advisories the 2026-12-08 audit left (all fixed only in SvelteKit 3): `npm audit`
+5 (1 high, 4 low) → 0. Sprint doc: `docs/sprints/sprint-067-SK.md`.
+
+- **Versions**: `@sveltejs/kit` 2.70 → 3.5, Vite 7.3 → 8.4 (Rolldown), vite-plugin-svelte 6 → 7,
+  adapter-node 5 → 6, TypeScript 5.9 → 6.0 (not 7: svelte-check and typescript-eslint stop at 6),
+  Svelte 5.49 → 5.60, svelte-check 4.7, eslint-plugin-svelte 3.24, Tailwind 4.3. Kit 3 needs Node
+  ≥ 22.17 (the image runs 22.23.5). Lockfile: rebuilt from the previous one with only the changed
+  packages re-resolved; a full regeneration also moved prosemirror-markdown 1.13 → 1.14 and
+  prosemirror-schema-list 1.5 → 1.6, which changed the editor's Markdown output and list keys
+  (16 unit tests), so it was not used. TipTap / ProseMirror versions are unchanged.
+- **`@vite-pwa/sveltekit` removed, not upgraded.** Since 045-CL it only emitted a manifest, and
+  `static/manifest.webmanifest` (kept current since design r1) is the same file; v2 is a rewrite
+  (`withPwa` wrapping `sveltekit()`, workbox 8) for features we do not use. The whole workbox and
+  Babel tree went with it. `adapter-auto` and `adapter-static` removed (never imported).
+- **Service worker**: `src/service-worker/index.ts` with its own `tsconfig.json` (`npm run check`
+  now type-checks it too). `$service-worker` is gone: `version` from `$app/env`, the precache list
+  from `$app/manifest` (paths relative to the worker's location). SvelteKit 3 bundles it as a
+  module worker, so our registration is `type: 'module'` everywhere; browsers holding the classic
+  registration update it in place. Precache: all 57 immutable build files and 6 static files.
+- **Environment**: `src/env.ts` declares the server variables; `$lib/server/env.ts` and
+  `/api/me`'s build commit read `$app/env/private` (`$env/dynamic/private` is deprecated and is not
+  generated once `src/env.ts` exists). All declared optional; `parseServerEnvironment` still decides
+  what is required. `ORIGIN` keeps working (adapter-node 6 reads it while `paths.origin` is unset).
+- **`$lib` → `#lib`** (Node subpath imports in `package.json`, with file extensions), by
+  `sv migrate sveltekit-3`, which also moved `svelte.config.js` into `vite.config.ts`, merged the
+  param matchers into `src/params.ts` and moved `Handle` to `@sveltejs/kit/hooks`.
+- **Navigation**: `goto` `{ replaceState, noScroll, keepFocus }` → `{ replace, reset: false }`
+  (the search field's `keepFocus` became `reset: false`, which also keeps the scroll position);
+  `invalidateAll` → `refreshAll`; `preloadCode` takes route IDs; `delta` read only on `popstate`.
+- **Enhanced form actions** now answer with the `fail()` status (400) instead of 200; the admin
+  enhancers branch on `result.type`, so nothing changed for them. All enhanced forms post to their
+  own page, so Kit 3's "navigate to the action's page" does not apply.
+- **Kept**: the `//`-path 404 in `hooks.server.ts` (GHSA-pfhg-q3qv-9q6r). Kit 3.5 fixes the
+  advisory; the check stays as cheap defence in depth (no route uses `//`). `json()` / `text()`
+  (deprecated, still supported) are left for a later sweep.
+- **Overrides**: `cookie` (Kit 3 uses cookie 2) and `glob` (workbox gone) removed; the esbuild
+  override under drizzle-kit's `@esbuild-kit/core-utils` stays.
+- **Known upstream bug**: Kit 3.5.2's adapter log uses `styleText('grey')`, which Node 25 rejects,
+  so `npm run build` fails on Node 25 (Homebrew's current node) at "Using @sveltejs/adapter-node".
+  Node 22 (Docker, CI) is fine; on Node 25 use `npx vite build --logLevel warn`. Dev is unaffected.
+- **Test notes**: Playwright J2 (Back restores the timesheet's scroll) fails identically on `main`,
+  so it is pre-existing, not part of this migration. Under the Vite 8 dev server, WebKit sometimes
+  fails a module import on first load and the page reloads (two `notes-followups` tests then lose
+  their next `page.goto`); the same specs pass against the production build.

@@ -28,7 +28,7 @@ Fetch mode only: there is no sync service. Offline support is a later cache + ou
 | File | Purpose |
 |---|---|
 | `docker-compose.prod.yml` | App + Postgres. Project `chronolog-prod`; containers `chronolog-prod-app` / `chronolog-prod-postgres`; volume `chronolog-prod-postgres-data`. None of these can collide with the dev stack (project `chronolog`). |
-| `Dockerfile` | Multi-stage build on `node:22.23.5-alpine3.24`: `npm ci` + `vite build`, then a runtime stage with `build/`, `drizzle/`, `scripts/migrate.mjs` and production dependencies only, running as `node`. Build argument `BUILD_COMMIT` becomes `CHRONOLOG_BUILD_COMMIT` (see Updating). |
+| `Dockerfile` | Multi-stage build on `node:22.23.5-alpine3.24` (SvelteKit 3.5 / Vite 8 / adapter-node 6 need Node ≥ 22.17; `npm run build` fails on Node 25, see decisions 2026-12-09): `npm ci` + `vite build`, then a runtime stage with `build/`, `drizzle/`, `scripts/migrate.mjs` and production dependencies only, running as `node`. Build argument `BUILD_COMMIT` becomes `CHRONOLOG_BUILD_COMMIT` (see Updating). |
 | `scripts/migrate.mjs` | Applies pending Drizzle migrations on every container start (idempotent), before `node build`. |
 | `.env.prod.example` | Template for `.env.prod` (gitignored, excluded from the build context). |
 | `scripts/deploy-prod.sh` | Validate, build, start, wait for health, print the URL and first-account steps. |
@@ -60,7 +60,7 @@ Compose reads `.env.prod` through `--env-file` and passes each container only wh
 | `DEVICE_ACCESS_KEY_HASH` | yes | The `DEVICE_ACCESS_KEY_HASH=scrypt:…` line from `node scripts/generate-device-key.mjs` (Node 22.18+, run from a checkout). Gates every page and API route; browsers unlock at `/unlock`. The raw `DEVICE_ACCESS_KEY` is for the password manager only. Rotation: [ONBOARDING.md](ONBOARDING.md#rotating-the-device-key). |
 | `POSTGRES_PASSWORD` | yes | `openssl rand -hex 24` (hex: URL-safe in `DATABASE_URL`). Applied only when the volume is first created. |
 | `BETTER_AUTH_URL` | yes | `https://chronolog.throb.online`. Better Auth base URL and trusted origin. |
-| `ORIGIN` | no | adapter-node CSRF origin for form actions. Defaults to `BETTER_AUTH_URL`. |
+| `ORIGIN` | no | adapter-node CSRF origin for form actions (still read by adapter-node 6 while SvelteKit's `paths.origin` is unset). Defaults to `BETTER_AUTH_URL`. |
 | `TRUSTED_ORIGINS` | no | Comma-separated extra origins Better Auth accepts (e.g. the Tauri app origin). |
 | `ALLOW_REGISTRATION` | no | Default `false`. `true` only while creating the first account. |
 | `APP_PORT` | no | Host port, default `3123` (bound to `127.0.0.1`). See [ports.md](ports.md). |

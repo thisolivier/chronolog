@@ -1,75 +1,52 @@
 /**
- * PWA manifest and static asset verification tests.
+ * PWA manifest and service worker.
  *
- * In dev mode, @vite-pwa/sveltekit does not serve the manifest at
- * /manifest.webmanifest (devOptions.enabled defaults to false).
- * The manifest is generated at build time from vite.config.ts.
+ * The web app manifest is the static file `static/manifest.webmanifest` (since sprint 067-SK; the
+ * @vite-pwa/sveltekit plugin that used to emit it is gone). It and the service worker are exempt
+ * from the device gate and need no session, so these tests run signed out.
  *
  * These tests verify:
- * 1. The static icon assets referenced by the manifest exist on disk
- * 2. The icon files are served correctly by the dev server
- * 3. The manifest configuration in vite.config.ts matches expectations
- *    (verified by reading the raw file)
+ * 1. The manifest is served as `application/manifest+json` with the install fields and icons
+ * 2. The icons it names are served and non-empty
+ * 3. `/service-worker.js` is served as JavaScript (SvelteKit builds `src/service-worker/index.ts`)
  */
 
 import { test, expect } from '@playwright/test';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const projectRoot = path.resolve(
-	path.dirname(fileURLToPath(import.meta.url)),
-	'..'
-);
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('PWA Configuration', () => {
-	test('vite.config.ts manifest has required PWA fields', () => {
-		const viteConfigPath = path.join(projectRoot, 'vite.config.ts');
-		const viteConfigContent = fs.readFileSync(viteConfigPath, 'utf-8');
+	test('the manifest is served with the install fields', async ({ request }) => {
+		const response = await request.get('/manifest.webmanifest');
+		expect(response.status()).toBe(200);
+		expect(response.headers()['content-type']).toContain('application/manifest+json');
 
-		// Verify essential manifest fields exist in the config
-		expect(viteConfigContent).toContain("name: 'Chronolog'");
-		expect(viteConfigContent).toContain("short_name: 'Chronolog'");
-		expect(viteConfigContent).toContain("display: 'standalone'");
-		expect(viteConfigContent).toContain('theme_color:');
-		expect(viteConfigContent).toContain('background_color:');
-		expect(viteConfigContent).toContain("start_url: '/'");
+		const manifest = await response.json();
+		expect(manifest.name).toBe('Chronolog');
+		expect(manifest.short_name).toBe('Chronolog');
+		expect(manifest.display).toBe('standalone');
+		expect(manifest.start_url).toBe('/');
+		expect(manifest.theme_color).toMatch(/^#[0-9a-f]{6}$/i);
+		expect(manifest.background_color).toMatch(/^#[0-9a-f]{6}$/i);
+
+		const iconSizes = manifest.icons.map((icon: { sizes: string }) => icon.sizes);
+		expect(iconSizes).toContain('192x192');
+		expect(iconSizes).toContain('512x512');
+		expect(manifest.icons.some((icon: { purpose?: string }) => icon.purpose === 'maskable')).toBe(true);
 	});
 
-	test('vite.config.ts manifest has icon entries', () => {
-		const viteConfigPath = path.join(projectRoot, 'vite.config.ts');
-		const viteConfigContent = fs.readFileSync(viteConfigPath, 'utf-8');
-
-		// Should reference both PWA icon sizes
-		expect(viteConfigContent).toContain('pwa-192x192.png');
-		expect(viteConfigContent).toContain('pwa-512x512.png');
-		expect(viteConfigContent).toContain("sizes: '192x192'");
-		expect(viteConfigContent).toContain("sizes: '512x512'");
-		expect(viteConfigContent).toContain("purpose: 'maskable'");
-	});
-
-	test('PWA icon files exist in static directory', () => {
-		const staticDir = path.join(projectRoot, 'static');
-
-		const requiredIcons = ['pwa-192x192.png', 'pwa-512x512.png'];
-
-		for (const iconFile of requiredIcons) {
-			const iconPath = path.join(staticDir, iconFile);
-			expect(
-				fs.existsSync(iconPath),
-				`Icon file ${iconFile} should exist in static/`
-			).toBe(true);
-
-			// Verify the files are non-empty (valid PNG should be > 100 bytes)
-			const stats = fs.statSync(iconPath);
-			expect(stats.size).toBeGreaterThan(100);
+	test('the icons the manifest names are served', async ({ request }) => {
+		const manifest = await (await request.get('/manifest.webmanifest')).json();
+		for (const icon of manifest.icons as Array<{ src: string }>) {
+			const response = await request.get(icon.src);
+			expect(response.status(), icon.src).toBe(200);
+			expect((await response.body()).length, icon.src).toBeGreaterThan(100);
 		}
 	});
 
-	/**
-	 * Note: In dev mode (Docker container), static files like PWA icons may
-	 * return 303/404 depending on the auth middleware configuration.
-	 * The build-time manifest will correctly reference these icons.
-	 * The file-system check above verifies the source files exist.
-	 */
+	test('the service worker script is served', async ({ request }) => {
+		const response = await request.get('/service-worker.js');
+		expect(response.status()).toBe(200);
+		expect(response.headers()['content-type']).toContain('javascript');
+	});
 });

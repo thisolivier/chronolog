@@ -38,7 +38,7 @@ npm run test:playwright:ui
 |---|---|
 | `auth.setup.ts` | Registers a test user and saves authenticated storage state |
 | `smoke.spec.ts` | Basic app rendering, login page, navigation between sections |
-| `pwa.spec.ts` | PWA manifest verification (JSON validity, fields, icon URLs) |
+| `pwa.spec.ts` | PWA: the served manifest (fields, icons served) and `/service-worker.js` |
 | `crud.spec.ts` | Full note CRUD through the UI (create, read, edit, delete) |
 | `offline-behavior.spec.ts` | Service worker and offline navigation behaviour |
 | `offline-outbox.spec.ts` | Sprint 045-CL (own `qa-045` user per test, `serviceWorkers: 'allow'` in Chromium): a note edit and a new time entry made offline are counted in the banner, survive a reload with no server (Chromium: offline, page from the service worker; WebKit: API refused, since Playwright's WebKit cannot load any page while emulated offline), replay on reconnect with a "replayed" marker; a note changed meanwhile from a second browser context is held and "Keep mine" resolves it; a note created offline gets its real ID (URL follows) and the editor keeps saving with no conflict; an entry conflict is held and "Keep the server's" drops mine; an entry whose create answer was lost (route fetches then aborts) is made once and keeps the edit made afterwards. Screenshots `sprint-045`. |

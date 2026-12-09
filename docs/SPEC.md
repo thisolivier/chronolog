@@ -102,11 +102,11 @@ Tracked via a backlinks index, extracted from `[[wiki-link]]` syntax in markdown
 ## Technology Stack
 
 ### Frontend
-- **SvelteKit** with two build targets:
-  - `@sveltejs/adapter-static` for the Tauri desktop build (static site loaded by the webview)
-  - `@sveltejs/adapter-node` for the server deployment (PWA mobile fallback)
+- **SvelteKit 3** (Vite 8) with `@sveltejs/adapter-node` for the server deployment; the Tauri
+  desktop and iOS shells load the deployed site, so there is no static build
 - **Svelte 5** runes for state management
-- **@vite-pwa/sveltekit** (v1.1+) for PWA / service worker (mobile only)
+- **PWA**: a static web app manifest (`static/manifest.webmanifest`) and SvelteKit's own service
+  worker (`src/service-worker/index.ts`), registered outside the Tauri shells
 - **TipTap** (v3.x) for WYSIWYG markdown editing
   - `@tiptap/extension-markdown` for markdown serialisation
   - Custom WikiLink node using Suggestion utility for `[[note-links]]`

@@ -1,7 +1,7 @@
 # Sprint 067-SK — SvelteKit 3 migration
 
 **Branch:** `sveltekit-3` from `main` at `24fade8` (v1.8.1), worktree `.claude/worktrees/sveltekit-3`.
-**Status:** in progress.
+**Status:** ready for review (not merged, not deployed, version not bumped).
 
 ## Goal
 
@@ -25,7 +25,9 @@ deployed site (`frontendDist: placeholder`), so they do not build from this repo
 | `@vite-pwa/sveltekit` | 1.1 | removed (see below) |
 | `typescript` | 5.9 | 6.0 (svelte-check and typescript-eslint do not accept 7 yet) |
 | `svelte` | 5.49 | 5.60 |
-| `vitest` | 4.0 | 4.1 (accepts Vite 8) |
+| `vitest` | 4.1 | 4.1 (already accepts Vite 8) |
+| `@tailwindcss/vite`, `tailwindcss` | 4.1 | 4.3 (Vite 8 peer) |
+| `svelte-check`, `eslint-plugin-svelte` | 4.3, 3.14 | 4.7, 3.24 |
 
 ## Breaking changes that apply here (from the official guide, `migrating-to-sveltekit-3.md`)
 
@@ -72,10 +74,33 @@ gone, nothing generated at build time.
 
 - `hooks.server.ts` `//`-path 404: kept as defence in depth (cheap, no route uses `//`).
 
-## Verification plan
+## What changed (beyond the plan)
 
-`npm run check`, `npm run lint`, `npm test`, `npm run build` (worker precache list, manifest
-emitted), production Docker build (no deploy), dev server on 5197 with the API e2e suite and
-Playwright (chromium; webkit for notes / timer / total time), a local `node build` smoke test
-(login with 2FA, settings form with `use:enhance`, device gate `/unlock`, SW registers in Chromium),
-`npm audit` before / after.
+- `sv migrate sveltekit-3` did items 1, 2, 3 (root), 5, 6, 7 and rewrote `$lib` in the module
+  readmes. Its `environment` task left `$lib/server/env.ts` broken (it removed the import it still
+  used); that file was migrated by hand with every variable declared in `src/env.ts`. Its
+  rewrites of historical sprint / review docs were reverted.
+- `preloadCode` now takes route IDs: the root layout preloads `/(workspace)`,
+  `/(workspace)/time/[[week=week]]`, `/(workspace)/notes/[contractId=uuid]` and `.../[note]`.
+- `npm run check` also type-checks the service worker project (`tsc -p src/service-worker`).
+- `e2e-playwright/pwa.spec.ts` tests the served manifest, its icons and `/service-worker.js`
+  (it used to grep `vite.config.ts` for the plugin's manifest).
+- `docker-compose.yml` no longer mounts `svelte.config.js`.
+- Lockfile rebuilt from the previous one with only the upgraded packages re-resolved (a full
+  regeneration also moved prosemirror-markdown / prosemirror-schema-list and broke 16 editor tests).
+
+## Results (2026-12-09)
+
+| Check | Result |
+|---|---|
+| `npm audit` | 5 (1 high, 4 low) → **0** |
+| `npm run check` | 0 errors, 0 warnings (2108 files) + service worker project clean |
+| `npm run lint` | clean |
+| `npm test` | 158 files, 1551 tests passed (same as before) |
+| `npm run build` | OK on Node 22.23.5; service worker precaches all 57 immutable files + 6 static files (manifest included); `manifest.webmanifest` emitted |
+| `docker build -f Dockerfile .` | OK (not deployed) |
+| API e2e (dev, 5197) | 26 files, 162 tests passed |
+| Playwright chromium (dev) | 189 passed, 1 flaky (search.spec, known), 28 skipped, 3 failed: 2 were the old `pwa.spec.ts` (rewritten: 3/3 pass), 1 `navigation-journeys` J2 (Back restores the timesheet scroll) **fails identically on `main`** (Kit 2), so pre-existing |
+| Playwright webkit, notes / timer / total time | against the production build: 51 passed, 0 failed. Against the Vite 8 dev server, 2 `notes-followups` tests fail: WebKit's module imports from the dev server fail on first load and the page reloads, interrupting the test's next `page.goto`; not reproducible against `node build` |
+| Production smoke (`node build`, Node 22, device gate on) | 10/10: gate 303 → `/unlock` and API 401; manifest, worker, icons exempt; `//` path 404; wrong / right key at `/unlock`; register; service worker activated (module) with 63 precached entries; `use:enhance` create 200 and duplicate → 400 `fail()` with the error banner, no reload; enable TOTP, sign out, password + code → app; no page errors |
+| Tauri shells | not rebuilt: both load the deployed site (`frontendDist: placeholder`) and `@tauri-apps/cli` is unchanged |

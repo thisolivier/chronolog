@@ -22,6 +22,8 @@ Server-only module that reads `$app/env/private` (variables declared in `src/env
 required secret; `hooks.server.ts` calls it at module scope so a misconfigured server refuses to boot.
 During `vite build` the secrets are optional (the Docker image is built without a `.env`).
 `parseServerEnvironment()` is the pure, testable core.
+A new variable must be added to `src/env.ts` first: SvelteKit 3 only exposes declared variables
+(`DATABASE_URL` is the exception, read from `process.env` by `db/index.ts` and the scripts).
 
 ### Field encryption (`crypto/`)
 
