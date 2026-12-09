@@ -4,11 +4,11 @@
  * build argument (`scripts/deploy-prod.sh` passes `git rev-parse HEAD`). `dev` when unset, as in
  * `npm run dev`; the CLI never reports drift against `dev`.
  */
-import { env } from '$env/dynamic/private';
+import { CHRONOLOG_BUILD_COMMIT } from '$app/env/private';
 import packageJson from '../../../../package.json';
 
 export const SERVER_VERSION: string = packageJson.version;
 
 export function serverBuildCommit(): string {
-	return env.CHRONOLOG_BUILD_COMMIT?.trim() || 'dev';
+	return CHRONOLOG_BUILD_COMMIT?.trim() || 'dev';
 }

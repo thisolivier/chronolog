@@ -6,13 +6,13 @@
  * reflection, not a second timer model: it never starts, stops, saves or discards anything, and
  * the first widget that mounts takes over publishing.
  */
-import type { DataService } from '$lib/services/data-service';
-import type { TimerDisplayState } from '$lib/stores/timer-state.svelte';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { TimerDisplayState } from '#lib/stores/timer-state.svelte.ts';
 import { formatContractLabel } from './contract-label';
 import { readPendingTimer } from './pending-timer';
 import { secondsBetweenTimes } from './timer-api';
-import { captureKeyFor } from '$lib/stores/capture-draft';
-import { captureDraft } from '$lib/stores/capture-draft.svelte';
+import { captureKeyFor } from '#lib/stores/capture-draft.ts';
+import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
 
 export async function loadTimerReflection(
 	dataService: Pick<DataService, 'getTimerStatus' | 'getContracts'>

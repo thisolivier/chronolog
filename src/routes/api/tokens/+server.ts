@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { createApiToken, listApiTokens, TOKEN_NAME_MAX_LENGTH } from '$lib/server/auth-tokens/token-store';
+import { apiError } from '#lib/server/api-errors.ts';
+import { createApiToken, listApiTokens, TOKEN_NAME_MAX_LENGTH } from '#lib/server/auth-tokens/token-store.ts';
 
 /**
  * Personal API tokens (sprint 028-CL). Managing tokens needs a signed-in browser session:

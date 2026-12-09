@@ -1,13 +1,13 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { readJsonObject, readRequestTimezone } from '$lib/server/api-request';
-import { getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
-import { splitDraftTimer } from '$lib/server/db/queries/timer-split';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readJsonObject, readRequestTimezone } from '#lib/server/api-request.ts';
+import { getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
+import { splitDraftTimer } from '#lib/server/db/queries/timer-split.ts';
 import { entryReferenceProblem } from '../../time-entries/entry-input';
 import { readSplitRequest } from '../split-request';
 import { draftEndMoment, draftStartMoment, splitBoundaryProblem } from '../timer-moments';
-import { momentMatches } from '$lib/server/db/queries/timer-draft-rules';
+import { momentMatches } from '#lib/server/db/queries/timer-draft-rules.ts';
 import { localMomentInTimezone } from '../timer-start-rules';
 
 /**

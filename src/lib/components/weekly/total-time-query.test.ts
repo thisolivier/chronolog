@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TotalTimeQuery } from './total-time-query.svelte';
-import type { TotalTimeRequest, TotalTimeResult } from '$lib/services/types';
+import type { TotalTimeRequest, TotalTimeResult } from '#lib/services/types.ts';
 
 const resultFor = (totalMinutes: number): TotalTimeResult => ({ from: null, to: null, totalMinutes, entryCount: 1, contracts: [] });
 const request = (contractId: string): TotalTimeRequest => ({ from: null, to: null, contracts: [contractId] });

@@ -1,48 +1,20 @@
+import adapterNode from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vitest/config';
 import { resolve } from 'node:path';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
-		SvelteKitPWA({
-			strategies: 'injectManifest',
-			srcDir: 'src',
-			filename: 'service-worker.ts',
-			injectRegister: false,
-			manifest: {
-				name: 'Chronolog',
-				short_name: 'Chronolog',
-				description: 'Time tracking and notes for consulting',
-				theme_color: '#294c3b',
-				background_color: '#f8f6f0',
-				display: 'standalone',
-				start_url: '/',
-				icons: [
-					{
-						src: '/pwa-192x192.png',
-						sizes: '192x192',
-						type: 'image/png'
-					},
-					{
-						src: '/pwa-512x512.png',
-						sizes: '512x512',
-						type: 'image/png'
-					},
-					{
-						src: '/pwa-512x512.png',
-						sizes: '512x512',
-						type: 'image/png',
-						purpose: 'maskable'
-					}
-				]
-			},
-			// SvelteKit builds and registers `src/service-worker.ts` (sprint 045-CL: offline reloads).
-			// The plugin keeps generating the manifest only; it no longer writes or registers a worker.
-			injectManifest: { injectionPoint: undefined }
+		// SvelteKit 3 reads its options here (svelte.config.js is gone). The web app manifest is the
+		// static file `static/manifest.webmanifest`; SvelteKit builds `src/service-worker/index.ts`.
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapterNode(),
+			// Registered by the root layout outside the Tauri desktop app (sprint 045-CL review fix 6)
+			serviceWorker: { register: false }
 		})
 	],
 	server: {

@@ -17,7 +17,7 @@
  *
  * Pure, so it is unit tested (note-context-ownership.test.ts) without a DOM.
  */
-import type { LayoutMode } from '$lib/stores/navigation.svelte';
+import type { LayoutMode } from '#lib/stores/navigation.svelte.ts';
 
 export type NoteListScope = 'contract' | 'client' | 'all';
 

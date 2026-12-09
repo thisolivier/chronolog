@@ -3,7 +3,7 @@
 Abstraction layer that decouples UI components from the data backend. Components
 program against the `DataService` interface and never call fetch or database APIs
 directly. `FetchDataService` talks to the SvelteKit API routes; the app uses its
-subclass `OfflineDataService` (`$lib/offline`, sprint 045-CL), which queues note and
+subclass `OfflineDataService` (`#lib/offline`, sprint 045-CL), which queues note and
 time entry writes in the offline outbox when the server is unreachable. Components
 reach it through a `DelegatingDataService` wrapper provided via Svelte context.
 

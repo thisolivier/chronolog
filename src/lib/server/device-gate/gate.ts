@@ -8,7 +8,7 @@
  */
 
 import { json, redirect, type RequestEvent } from '@sveltejs/kit';
-import { getServerEnvironment } from '$lib/server/env';
+import { getServerEnvironment } from '#lib/server/env.ts';
 import { keyFingerprint, verifyDeviceCookie, verifyDeviceKey } from './device-key';
 import { createLockoutTracker } from './lockout';
 

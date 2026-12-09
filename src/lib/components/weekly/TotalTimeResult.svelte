@@ -9,8 +9,8 @@
 	"0h", "0 entries"; a failed load offers Try again.
 -->
 <script lang="ts">
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import { formatMinutes } from '$lib/utils/duration';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { formatMinutes } from '#lib/utils/duration.ts';
 	import type { TotalDisplay } from './total-time';
 
 	let {

@@ -5,7 +5,7 @@
  * `timer-start-rules.ts` (read as UTC; only differences matter). A draft is dated by its start; an
  * end time earlier than the start time is on the next day (sprint 030), so a draft spans < 24 h.
  */
-import { isCalendarDate } from '$lib/utils/local-calendar';
+import { isCalendarDate } from '#lib/utils/local-calendar.ts';
 import { readLocalTime } from './local-clock';
 import { FUTURE_TOLERANCE_SECONDS, MAXIMUM_TIMER_SECONDS, wallClockSeconds, type LocalMoment } from './timer-start-rules';
 

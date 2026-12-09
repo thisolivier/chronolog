@@ -7,14 +7,14 @@ import {
 	getClientForUser,
 	setClientArchived,
 	nextClientColorIndex
-} from '$lib/server/db/queries/clients';
-import { listContractRefsForUser } from '$lib/server/db/queries/contracts';
+} from '#lib/server/db/queries/clients.ts';
+import { listContractRefsForUser } from '#lib/server/db/queries/contracts.ts';
 import {
 	deleteClientWithReassignment,
 	getClientUsage,
 	getContractUsage,
 	sumUsage
-} from '$lib/server/db/queries/safe-deletion';
+} from '#lib/server/db/queries/safe-deletion.ts';
 import {
 	archiveMessage,
 	deletionMessage,
@@ -22,8 +22,8 @@ import {
 	isUniqueViolation,
 	readUuidField,
 	requireUser
-} from '$lib/server/admin-actions';
-import { isValidClientColorIndex } from '$lib/utils/client-colors';
+} from '#lib/server/admin-actions.ts';
+import { isValidClientColorIndex } from '#lib/utils/client-colors.ts';
 
 /**
  * Parses the optional `color_index` form field. Returns `undefined` when absent (keep the

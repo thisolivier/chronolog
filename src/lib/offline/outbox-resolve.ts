@@ -6,7 +6,7 @@
  * - retry: a refused item goes back in the queue unchanged.
  * "Keep both" for a note is keep the server's plus a new note with my text (the held panel).
  */
-import type { NoteDetail, TimeEntryFields } from '$lib/services/types';
+import type { NoteDetail, TimeEntryFields } from '#lib/services/types.ts';
 import { ENTRY_GROUPS } from './outbox-merge';
 import { removeItem } from './outbox-queue';
 import type { NoteFieldValues, OutboxItem, OutboxState } from './outbox-types';

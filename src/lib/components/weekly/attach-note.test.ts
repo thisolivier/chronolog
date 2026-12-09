@@ -47,7 +47,7 @@ describe('attachNewNoteToEntry', () => {
 		const dataService = {
 			createNote: vi.fn(async (contractId: string) => {
 				calls.push(`create ${contractId}`);
-				return { id: 'ACME.20261105.002' } as Awaited<ReturnType<import('$lib/services/data-service').DataService['createNote']>>;
+				return { id: 'ACME.20261105.002' } as Awaited<ReturnType<import('#lib/services/data-service.ts').DataService['createNote']>>;
 			}),
 			updateTimeEntry: vi.fn(async (entryId: string) => {
 				calls.push(`update ${entryId}`);

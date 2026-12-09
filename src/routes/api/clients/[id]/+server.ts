@@ -5,13 +5,13 @@ import {
 	setClientArchived,
 	updateClient,
 	type ClientUpdateData
-} from '$lib/server/db/queries/clients';
-import { moveClientToPosition } from '$lib/server/db/queries/client-order';
-import { deleteClientWithReassignment, getClientUsage } from '$lib/server/db/queries/safe-deletion';
-import { archiveMessage, deletionMessage, isUniqueViolation } from '$lib/server/admin-actions';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
-import { isValidClientColorIndex, CLIENT_COLORS } from '$lib/utils/client-colors';
+} from '#lib/server/db/queries/clients.ts';
+import { moveClientToPosition } from '#lib/server/db/queries/client-order.ts';
+import { deleteClientWithReassignment, getClientUsage } from '#lib/server/db/queries/safe-deletion.ts';
+import { archiveMessage, deletionMessage, isUniqueViolation } from '#lib/server/admin-actions.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { isValidClientColorIndex, CLIENT_COLORS } from '#lib/utils/client-colors.ts';
 import {
 	clientJson,
 	duplicateShortCode,

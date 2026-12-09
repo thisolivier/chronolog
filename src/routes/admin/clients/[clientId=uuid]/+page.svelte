@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import ContractRow from '$lib/components/admin/ContractRow.svelte';
-	import AdminBreadcrumb from '$lib/components/admin/AdminBreadcrumb.svelte';
-	import FormFeedback from '$lib/components/admin/FormFeedback.svelte';
-	import { escapeCancels, closeOnSuccess } from '$lib/components/admin/form-enhancers';
+	import { refreshAll } from '$app/navigation';
+	import ContractRow from '#lib/components/admin/ContractRow.svelte';
+	import AdminBreadcrumb from '#lib/components/admin/AdminBreadcrumb.svelte';
+	import FormFeedback from '#lib/components/admin/FormFeedback.svelte';
+	import { escapeCancels, closeOnSuccess } from '#lib/components/admin/form-enhancers.ts';
 
 	let { data, form } = $props();
 
@@ -40,7 +40,7 @@
 		} catch (reorderError) {
 			reorderMessage = { error: `Couldn’t save the new order: ${reorderError instanceof Error ? reorderError.message : 'network error'}.` };
 		}
-		await invalidateAll();
+		await refreshAll();
 	}
 </script>
 

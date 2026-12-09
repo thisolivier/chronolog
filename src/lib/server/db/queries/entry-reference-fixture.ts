@@ -5,7 +5,7 @@
  * Used by `entry-references.test.ts` and `src/routes/api/entry-references-routes.test.ts`.
  */
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, timeEntries, users } from '$lib/server/db';
+import { database, clients, contracts, timeEntries, users } from '#lib/server/db/index.ts';
 import { createClient } from './clients';
 import { createContract } from './contracts';
 import { createDeliverable } from './deliverables';

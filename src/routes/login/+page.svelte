@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { authClient } from '$lib/auth-client';
-	import { clearDesktopTimer } from '$lib/desktop/bridge';
+	import { authClient } from '#lib/auth-client.ts';
+	import { clearDesktopTimer } from '#lib/desktop/bridge.ts';
 
 	// Sign-in only works through the script below; until it has hydrated, the submit buttons stay
 	// disabled so a fast click can't fall back to a native GET submit to /login? (QA R1).

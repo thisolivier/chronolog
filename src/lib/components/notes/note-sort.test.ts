@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { sortNotes } from './note-sort';
-import type { NoteSummary } from '$lib/services/types';
+import type { NoteSummary } from '#lib/services/types.ts';
 
 const note = (id: string, createdAt: string, updatedAt: string, isPinned = false): NoteSummary => ({
 	id,

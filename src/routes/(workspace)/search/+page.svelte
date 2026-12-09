@@ -10,11 +10,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import GlobalSearchField from '$lib/components/search/GlobalSearchField.svelte';
-	import SearchResults from '$lib/components/search/SearchResults.svelte';
-	import { revealTimeEntry } from '$lib/components/search/entry-reveal';
-	import { fetchGlobalSearch, type GlobalSearchResponse, type NoteHit, type TimeEntryHit } from '$lib/components/search/search-types';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import GlobalSearchField from '#lib/components/search/GlobalSearchField.svelte';
+	import SearchResults from '#lib/components/search/SearchResults.svelte';
+	import { revealTimeEntry } from '#lib/components/search/entry-reveal.ts';
+	import { fetchGlobalSearch, type GlobalSearchResponse, type NoteHit, type TimeEntryHit } from '#lib/components/search/search-types.ts';
 
 	const navigation = getNavigationContext();
 	const MINIMUM_QUERY_LENGTH = 2;

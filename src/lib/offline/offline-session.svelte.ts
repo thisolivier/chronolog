@@ -6,8 +6,8 @@
  * Replays are triggered at start, by the browser's `online` event, shortly after a change is
  * queued, and every few seconds while items wait. One tab replays at a time (Web Locks).
  */
-import { announceNotesChanged } from '$lib/services/notes-changed-event';
-import { clearReadCache, hydrateReadCache, setReadCacheLoading, setReadCachePersistence } from '$lib/services/fetch-helpers';
+import { announceNotesChanged } from '#lib/services/notes-changed-event.ts';
+import { clearReadCache, hydrateReadCache, setReadCacheLoading, setReadCachePersistence } from '#lib/services/fetch-helpers.ts';
 import { outbox } from './outbox-store.svelte';
 import { replayOutbox } from './outbox-replay';
 import { classifyReplayError, replayTransport } from './replay-transport';
@@ -17,7 +17,7 @@ import { deleteAllReadCaches, openReadCache, type OpenedReadCache } from './read
 export const OUTBOX_REPLAYED_EVENT = 'chronolog:outbox-replayed';
 /** Fired when a note or entry made offline got its real ID: `{ tempId, realId, type }` */
 export const OFFLINE_ID_REMAPPED_EVENT = 'chronolog:offline-id-remapped';
-/** Service-worker caches that can hold a signed-in user's pages or data (`src/service-worker.ts`) */
+/** Service-worker caches that can hold a signed-in user's pages or data (`src/service-worker/index.ts`) */
 export const USER_CACHE_NAMES = ['chronolog-pages', 'chronolog-runtime'];
 /** The account this browser's offline data last belonged to */
 const LAST_USER_KEY = 'chronolog-offline-last-user';

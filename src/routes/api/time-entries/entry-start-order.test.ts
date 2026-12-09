@@ -6,10 +6,10 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { database, timeEntries } from '$lib/server/db';
-import { getRunningTimer, getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
-import { removeBatchFixture, seedBatchFixture, type BatchFixture } from '$lib/server/batch/batch-test-fixture';
-import { clockTimeIn } from '$lib/utils/entry-order';
+import { database, timeEntries } from '#lib/server/db/index.ts';
+import { getRunningTimer, getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
+import { removeBatchFixture, seedBatchFixture, type BatchFixture } from '#lib/server/batch/batch-test-fixture.ts';
+import { clockTimeIn } from '#lib/utils/entry-order.ts';
 import * as timeEntriesRoute from './+server';
 import * as timeEntryRoute from './[id]/+server';
 import * as weeklyRoute from './weekly/+server';

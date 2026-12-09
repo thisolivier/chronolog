@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { database, clients, contracts, notes, users } from '$lib/server/db';
+import { database, clients, contracts, notes, users } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
 import {
 	getNextNoteId,
@@ -8,7 +8,7 @@ import {
 	updateNoteForUser,
 	NoteConflictError
 } from './notes';
-import { matchNote, parseSearchQuery } from '$lib/server/search/record-matcher';
+import { matchNote, parseSearchQuery } from '#lib/server/search/record-matcher.ts';
 
 describe('Note ID Generation', () => {
 	let testUserId: string;

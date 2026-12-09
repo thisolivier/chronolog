@@ -10,10 +10,10 @@
  * links and attachments). `scripts/purge-note-trash.mjs` does the same for every user, by hand.
  */
 import { and, desc, eq, isNotNull, isNull, lt } from 'drizzle-orm';
-import { database, notes, contracts, clients } from '$lib/server/db';
-import { decryptNullable, decryptText } from '$lib/server/crypto/server-cipher';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { extractMarkdownPreviewLines } from '$lib/utils/markdown-preview-lines';
+import { database, notes, contracts, clients } from '#lib/server/db/index.ts';
+import { decryptNullable, decryptText } from '#lib/server/crypto/server-cipher.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { extractMarkdownPreviewLines } from '#lib/utils/markdown-preview-lines.ts';
 import { wikiLinkPreviewOptions } from './wiki-link-titles';
 
 /** Days a trashed note can be restored; keep in sync with `scripts/purge-note-trash.mjs`. */

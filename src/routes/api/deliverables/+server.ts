@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createDeliverable, listDeliverablesForContract } from '$lib/server/db/queries/deliverables';
-import { getContractForUser } from '$lib/server/db/queries/contracts';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { createDeliverable, listDeliverablesForContract } from '#lib/server/db/queries/deliverables.ts';
+import { getContractForUser } from '#lib/server/db/queries/contracts.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 import {
 	firstProblem,
 	notFound,

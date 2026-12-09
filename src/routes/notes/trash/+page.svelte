@@ -5,11 +5,11 @@
 	bottom of the sidebar.
 -->
 <script lang="ts">
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import ConnectionStatus from '$lib/components/layout/ConnectionStatus.svelte';
-	import AppBarHome from '$lib/components/layout/AppBarHome.svelte';
-	import TrashList from '$lib/components/notes/TrashList.svelte';
-	import { fetchTrashedNotes, type TrashedNote } from '$lib/components/notes/trash-view';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import ConnectionStatus from '#lib/components/layout/ConnectionStatus.svelte';
+	import AppBarHome from '#lib/components/layout/AppBarHome.svelte';
+	import TrashList from '#lib/components/notes/TrashList.svelte';
+	import { fetchTrashedNotes, type TrashedNote } from '#lib/components/notes/trash-view.ts';
 
 	const navigation = getNavigationContext();
 

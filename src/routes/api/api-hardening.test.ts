@@ -5,9 +5,9 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, notes, timeEntries, users } from '$lib/server/db';
-import { createNoteForUser } from '$lib/server/db/queries/notes';
-import { createTimeEntry } from '$lib/server/db/queries/time-entries';
+import { database, clients, contracts, notes, timeEntries, users } from '#lib/server/db/index.ts';
+import { createNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { createTimeEntry } from '#lib/server/db/queries/time-entries.ts';
 import * as timerDiscard from './timer/discard/+server';
 import * as timerStart from './timer/start/+server';
 import * as timerSave from './timer/save/+server';

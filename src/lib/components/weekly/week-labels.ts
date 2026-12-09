@@ -3,7 +3,7 @@
  * headings, in the day-month order of the design ("2–8 Nov 2026", "Thursday, 5 November").
  * Week numbers are ISO 8601 (iso-week.ts), so a 53-week year shows Week 53.
  */
-import { isoWeekNumber, shiftWeek } from '$lib/utils/iso-week';
+import { isoWeekNumber, shiftWeek } from '#lib/utils/iso-week.ts';
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

@@ -6,7 +6,7 @@
 	A small copy icon beside the code (054-DR, NT-04) runs the same copy.
 -->
 <script lang="ts">
-	import { copyText } from '$lib/utils/copy-text';
+	import { copyText } from '#lib/utils/copy-text.ts';
 
 	let { noteCode }: { noteCode: string } = $props();
 

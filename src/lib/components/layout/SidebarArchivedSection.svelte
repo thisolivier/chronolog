@@ -10,8 +10,8 @@
 	import { untrack } from 'svelte';
 	import SidebarClientGroup from './SidebarClientGroup.svelte';
 	import { browserLocalStorage, readArchivedExpanded, writeArchivedExpanded } from './archived-section-state';
-	import type { ClientGroup } from '$lib/utils/group-contracts-by-client';
-	import type { ContractsByClientResult } from '$lib/services/types';
+	import type { ClientGroup } from '#lib/utils/group-contracts-by-client.ts';
+	import type { ContractsByClientResult } from '#lib/services/types.ts';
 
 	let {
 		groups,

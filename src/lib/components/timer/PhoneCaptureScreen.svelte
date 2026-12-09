@@ -13,7 +13,7 @@
 	import TimerWidget from './TimerWidget.svelte';
 	import { captureScreen } from './capture-screen.svelte';
 	import { VisualViewportBox } from './visual-viewport.svelte';
-	import { captureDraft } from '$lib/stores/capture-draft.svelte';
+	import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
 
 	const viewportBox = new VisualViewportBox();
 	$effect(() => viewportBox.track());

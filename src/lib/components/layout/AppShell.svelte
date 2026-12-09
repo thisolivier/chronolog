@@ -1,25 +1,25 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { getTimerStateContext } from '$lib/stores/timer-state.svelte';
-	import TimerIndicator from '$lib/components/weekly/TimerIndicator.svelte';
-	import PhoneCaptureScreen from '$lib/components/timer/PhoneCaptureScreen.svelte';
-	import { captureScreen } from '$lib/components/timer/capture-screen.svelte';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { getTimerStateContext } from '#lib/stores/timer-state.svelte.ts';
+	import TimerIndicator from '#lib/components/weekly/TimerIndicator.svelte';
+	import PhoneCaptureScreen from '#lib/components/timer/PhoneCaptureScreen.svelte';
+	import { captureScreen } from '#lib/components/timer/capture-screen.svelte.ts';
 	import ConnectionStatus from './ConnectionStatus.svelte';
-	import GlobalSearchField from '$lib/components/search/GlobalSearchField.svelte';
+	import GlobalSearchField from '#lib/components/search/GlobalSearchField.svelte';
 	import AppBarHome from './AppBarHome.svelte';
-	import { requestFindInPage } from '$lib/components/find/shortcuts';
+	import { requestFindInPage } from '#lib/components/find/shortcuts.ts';
 	import { titleForRoute } from './navigation-labels';
 	import { phoneTitleBarNamesContext } from './note-context-ownership';
-	import { getDataService } from '$lib/services/context';
+	import { getDataService } from '#lib/services/context.ts';
 	import { untrack } from 'svelte';
 	import {
 		headerReflectionFor,
 		isTimerWidgetOnScreen,
 		type HeaderReflection
-	} from '$lib/components/timer/timer-visibility';
-	import { isSidebarTimerWidgetMounted, mountedTimerWidgetCount } from '$lib/components/timer/timer-widget-registry.svelte';
-	import { loadTimerReflection } from '$lib/components/timer/timer-reflection';
+	} from '#lib/components/timer/timer-visibility.ts';
+	import { isSidebarTimerWidgetMounted, mountedTimerWidgetCount } from '#lib/components/timer/timer-widget-registry.svelte.ts';
+	import { loadTimerReflection } from '#lib/components/timer/timer-reflection.ts';
 	import { shellPresentation } from './shell-presentation.svelte';
 
 	interface Props {

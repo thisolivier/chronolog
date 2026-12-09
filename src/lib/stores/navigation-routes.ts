@@ -13,7 +13,7 @@
  *   /notes/all/<contractId>/<noteId>  a note open with all notes as the list (`/new`: a draft)
  *   /notes/trash                      not a workspace URL: the trash page (043-CL)
  */
-import { getMondayOfWeek, isoWeekKey, parseIsoWeekKey } from '$lib/utils/iso-week';
+import { getMondayOfWeek, isoWeekKey, parseIsoWeekKey } from '#lib/utils/iso-week.ts';
 
 export type WorkspaceRoute =
 	| { kind: 'home' }

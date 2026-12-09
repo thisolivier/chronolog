@@ -5,7 +5,7 @@
  * Linked Time Entries. Both writes go through the data service, so offline they queue in the
  * outbox (the entry edit waits for the note's create and gets its real ID on replay).
  */
-import type { DataService } from '$lib/services/data-service';
+import type { DataService } from '#lib/services/data-service.ts';
 import { FORMERLY_LINE_PATTERN } from './formerly-lines';
 
 /**

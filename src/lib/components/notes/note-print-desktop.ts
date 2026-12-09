@@ -4,7 +4,7 @@
  * The browser has no Chronolog session, so the document carries everything: images are inlined
  * as `data:` URLs (in the app they are `blob:` URLs, which only this page can read).
  */
-import { isDesktopShell, openPrintPageInSystemBrowser } from '$lib/desktop/bridge';
+import { isDesktopShell, openPrintPageInSystemBrowser } from '#lib/desktop/bridge.ts';
 import { buildPrintDocument, cleanEditorCopy } from './note-print';
 import { sanitizeFilename } from './note-export';
 

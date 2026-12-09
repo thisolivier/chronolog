@@ -5,9 +5,9 @@
  * that was saved elsewhere. A save also links the notes its description `[[links]]` to.
  */
 import { and, eq } from 'drizzle-orm';
-import { database, timeEntries } from '$lib/server/db';
-import { decryptNullable, encryptNullable } from '$lib/server/crypto/server-cipher';
-import type { BatchTransaction } from '$lib/server/batch/run-batch';
+import { database, timeEntries } from '#lib/server/db/index.ts';
+import { decryptNullable, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import type { BatchTransaction } from '#lib/server/batch/run-batch.ts';
 import { reconcileTimeEntryLinksInTransaction } from './time-entries-batch';
 import { isSplitRemainder, momentMatches, type ExpectedMoment } from './timer-draft-rules';
 

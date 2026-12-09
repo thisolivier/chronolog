@@ -14,12 +14,12 @@ State modules use Svelte 5's runes (`$state`, `$derived`) with a context-based p
 // type on first load (see src/routes/+layout.svelte).
 import { afterNavigate, goto } from '$app/navigation';
 import { page } from '$app/state';
-import { createNavigationState, setNavigationContext } from '$lib/stores/navigation.svelte';
+import { createNavigationState, setNavigationContext } from '#lib/stores/navigation.svelte.ts';
 
 const navigationState = createNavigationState({
 	initialUrl: page.url,
 	adapter: {
-		navigate: (path, { replace }) => goto(path, { replaceState: replace, noScroll: true, keepFocus: true }),
+		navigate: (path, { replace }) => goto(path, { replace, reset: false }),
 		back: () => history.back(),
 		forward: () => history.forward()
 	},
@@ -32,7 +32,7 @@ afterNavigate((navigation) => {
 });
 
 // In any component:
-import { getNavigationContext } from '$lib/stores/navigation.svelte';
+import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
 const navigation = getNavigationContext();
 navigation.selectTimeEntries();
 ```
@@ -92,7 +92,7 @@ App-wide connectivity. Offline means the browser reports it (`navigator.onLine`)
 
 ### contract-directory.svelte.ts
 
-The user's contracts, archived ones included, filled by the sidebar when it loads them (`GET /api/contracts-by-client?includeArchived=true`). `labels` holds each contract's name, client name and client ID; other parts of the shell read them without another request: the page `<title>`, the phone title bar, the note list and editor headers, and the timesheet's card links (so a note on an archived contract still opens under it). `contextLabel(contractId)` returns "Client · Contract", or null while the sidebar has not loaded that contract. The navigation store takes `selectedClientId` from the client ID here. The store decides what is active (sprint 033-CL): `sections` (from `$lib/utils/sidebar-sections.ts`) splits the list into the active client groups and the Archived section, and `isArchived(contractId)` answers for one contract. Contract icons: `patternIndexOf(contractId)` gives a contract's stored pattern tile (`contracts.pattern_index`), which `ContractMark` and `ContractTileRepeat` use when their caller passes only the id; `setPatternIndex` applies a tile saved in Settings at once.
+The user's contracts, archived ones included, filled by the sidebar when it loads them (`GET /api/contracts-by-client?includeArchived=true`). `labels` holds each contract's name, client name and client ID; other parts of the shell read them without another request: the page `<title>`, the phone title bar, the note list and editor headers, and the timesheet's card links (so a note on an archived contract still opens under it). `contextLabel(contractId)` returns "Client · Contract", or null while the sidebar has not loaded that contract. The navigation store takes `selectedClientId` from the client ID here. The store decides what is active (sprint 033-CL): `sections` (from `#lib/utils/sidebar-sections.ts`) splits the list into the active client groups and the Archived section, and `isArchived(contractId)` answers for one contract. Contract icons: `patternIndexOf(contractId)` gives a contract's stored pattern tile (`contracts.pattern_index`), which `ContractMark` and `ContractTileRepeat` use when their caller passes only the id; `setPatternIndex` applies a tile saved in Settings at once.
 
 ### timer-state.svelte.ts
 
@@ -100,4 +100,4 @@ Shared timer display state for cross-component communication. `TimerWidget` (in 
 
 ### capture-draft.svelte.ts / capture-draft.ts
 
-The one unfinished capture's completion fields (sprint 053-DR, IN-03 / TC-06): contract, deliverable, work type, description, time text and the measured text. The frozen interval is not stored: the server row (or the pending timer) is its only source. `captureDraft.open(captureKey, intervalKey, initial)` (TimerWidget, on Stop or when it finds a stopped draft) resumes held fields for the same capture (`captureKey`: draft id or pending start) or starts from `initial`; when the interval changed since the time text was measured (`intervalKey`: date, start, end, minutes; a split, resume or move keeps the id) the time text and measured text come from `initial` and the other fields are kept; `contractFor(captureKey)` gives the header the form's chosen contract; `TimerCompletionForm` binds to `captureDraft.fields` and calls `persist()`; Save and Discard call `clear()`. Persisted in localStorage per user (`chronolog:capture-draft:<userId>`, configured by the root layout). Not a queue and not a second timer model: the server row (or the pending timer) stays the capture. Tested in `capture-draft.test.ts`. Inside the desktop app it also pushes the timer to the menu bar through `$lib/desktop/bridge`. Provided with `setTimerStateContext(createTimerState())` and read with `getTimerStateContext()`.
+The one unfinished capture's completion fields (sprint 053-DR, IN-03 / TC-06): contract, deliverable, work type, description, time text and the measured text. The frozen interval is not stored: the server row (or the pending timer) is its only source. `captureDraft.open(captureKey, intervalKey, initial)` (TimerWidget, on Stop or when it finds a stopped draft) resumes held fields for the same capture (`captureKey`: draft id or pending start) or starts from `initial`; when the interval changed since the time text was measured (`intervalKey`: date, start, end, minutes; a split, resume or move keeps the id) the time text and measured text come from `initial` and the other fields are kept; `contractFor(captureKey)` gives the header the form's chosen contract; `TimerCompletionForm` binds to `captureDraft.fields` and calls `persist()`; Save and Discard call `clear()`. Persisted in localStorage per user (`chronolog:capture-draft:<userId>`, configured by the root layout). Not a queue and not a second timer model: the server row (or the pending timer) stays the capture. Tested in `capture-draft.test.ts`. Inside the desktop app it also pushes the timer to the menu bar through `#lib/desktop/bridge.ts`. Provided with `setTimerStateContext(createTimerState())` and read with `getTimerStateContext()`.

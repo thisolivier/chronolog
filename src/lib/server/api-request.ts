@@ -9,7 +9,7 @@
  */
 
 import { apiError } from './api-errors';
-import { isValidTimezone } from '$lib/utils/local-calendar';
+import { isValidTimezone } from '#lib/utils/local-calendar.ts';
 
 export type JsonObjectResult =
 	| { ok: true; body: Record<string, unknown> }

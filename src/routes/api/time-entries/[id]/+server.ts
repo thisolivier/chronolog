@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { database } from '$lib/server/db';
-import { deleteTimeEntry, getTimeEntryForUser, updateTimeEntry } from '$lib/server/db/queries/time-entries';
-import { reconcileTimeEntryLinksInTransaction } from '$lib/server/db/queries/time-entries-batch';
-import { apiError } from '$lib/server/api-errors';
-import { readJsonObject } from '$lib/server/api-request';
+import { database } from '#lib/server/db/index.ts';
+import { deleteTimeEntry, getTimeEntryForUser, updateTimeEntry } from '#lib/server/db/queries/time-entries.ts';
+import { reconcileTimeEntryLinksInTransaction } from '#lib/server/db/queries/time-entries-batch.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
 import { entryReferenceProblem, isValidDate, readDurationFields, UUID_PATTERN } from '../entry-input';
 import type { RequestHandler } from './$types';
 

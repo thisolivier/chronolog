@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
-import { getWeeklySummary } from '$lib/server/db/queries/time-entries-weekly';
-import { getWeeklyStatusForWeekStart } from '$lib/server/db/queries/weekly-statuses';
-import { mondayOnOrBefore } from '$lib/utils/iso-week';
-import { isCalendarDate } from '$lib/utils/local-calendar';
-import { requestTimezoneOrServer } from '$lib/server/api-request';
+import { getWeeklySummary } from '#lib/server/db/queries/time-entries-weekly.ts';
+import { getWeeklyStatusForWeekStart } from '#lib/server/db/queries/weekly-statuses.ts';
+import { mondayOnOrBefore } from '#lib/utils/iso-week.ts';
+import { isCalendarDate } from '#lib/utils/local-calendar.ts';
+import { requestTimezoneOrServer } from '#lib/server/api-request.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url, request, locals }) => {

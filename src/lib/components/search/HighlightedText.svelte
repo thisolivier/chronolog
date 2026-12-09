@@ -4,7 +4,7 @@
 	entry card (sprint 060-DR).
 -->
 <script lang="ts">
-	import { snippetParts, type MatchRange } from '$lib/utils/search-snippet';
+	import { snippetParts, type MatchRange } from '#lib/utils/search-snippet.ts';
 
 	let { text, matches, deletedLinks = [] }: { text: string; matches: MatchRange[]; deletedLinks?: MatchRange[] } = $props();
 

@@ -6,10 +6,10 @@
 	 * button that opens the held panel.
 	 */
 	import { onMount } from 'svelte';
-	import { connectivity, trackBrowserConnectivity } from '$lib/stores/connectivity.svelte';
-	import type { NavigationMode } from '$lib/stores/navigation.svelte';
-	import { outbox } from '$lib/offline/outbox-store.svelte';
-	import OutboxHeldPanel from '$lib/offline/OutboxHeldPanel.svelte';
+	import { connectivity, trackBrowserConnectivity } from '#lib/stores/connectivity.svelte.ts';
+	import type { NavigationMode } from '#lib/stores/navigation.svelte.ts';
+	import { outbox } from '#lib/offline/outbox-store.svelte.ts';
+	import OutboxHeldPanel from '#lib/offline/OutboxHeldPanel.svelte';
 
 	/** The main screen passes its mode so the message matches what is on screen. */
 	let { mode = null }: { mode?: NavigationMode | null } = $props();

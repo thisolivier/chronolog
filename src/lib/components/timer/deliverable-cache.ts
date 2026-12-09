@@ -3,7 +3,7 @@
  * time-entry card can decide whether to show its "Add deliverable…" prompt without
  * one request per card. Entries expire after a minute so admin changes show up.
  */
-import type { DataService } from '$lib/services/data-service';
+import type { DataService } from '#lib/services/data-service.ts';
 
 const CACHE_LIFETIME_MILLISECONDS = 60_000;
 

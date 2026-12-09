@@ -1,5 +1,5 @@
 /** The optional `expectedStartedAt` of the timer routes (sprint 056-DR): the draft start the client shows. */
-import { apiError } from '$lib/server/api-errors';
+import { apiError } from '#lib/server/api-errors.ts';
 import { parseExpectedMoment } from './timer-moments';
 import type { LocalMoment } from './timer-start-rules';
 

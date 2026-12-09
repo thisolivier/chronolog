@@ -1,9 +1,9 @@
 import { eq, and, between, asc } from 'drizzle-orm';
-import { database, timeEntries, contracts, clients, deliverables, workTypes } from '$lib/server/db';
+import { database, timeEntries, contracts, clients, deliverables, workTypes } from '#lib/server/db/index.ts';
 import { calculateTimerDurationMinutes } from './timer-duration';
-import { isUniqueViolation } from '$lib/server/admin-actions';
-import { decryptNullable, decryptText, encryptNullable } from '$lib/server/crypto/server-cipher';
-import { compareEntriesInDay } from '$lib/utils/entry-order';
+import { isUniqueViolation } from '#lib/server/admin-actions.ts';
+import { decryptNullable, decryptText, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import { compareEntriesInDay } from '#lib/utils/entry-order.ts';
 
 type TimeEntryRow = typeof timeEntries.$inferSelect;
 
@@ -86,7 +86,7 @@ function timeEntrySelectWithContext() {
 }
 
 /**
- * Date, then the day order (`$lib/utils/entry-order`): start time, else the creation's local
+ * Date, then the day order (`#lib/utils/entry-order.ts`): start time, else the creation's local
  * clock time in `timeZone` (the caller's; default the server's), then creation.
  */
 function sortByDateAndDayOrder(rows: TimeEntryWithContext[], timeZone?: string): TimeEntryWithContext[] {

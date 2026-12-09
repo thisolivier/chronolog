@@ -12,7 +12,7 @@
 	import { tick } from 'svelte';
 	import { formatContractLabel } from './contract-label';
 	import { nextMenuItemIndex, placeContractMenu, type MenuPlacement } from './contract-menu';
-	import type { ContractOption } from '$lib/services/types';
+	import type { ContractOption } from '#lib/services/types.ts';
 
 	let {
 		contracts,

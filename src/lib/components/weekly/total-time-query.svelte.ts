@@ -5,7 +5,7 @@
  * the same filters (TT-12's Try again).
  */
 import { untrack } from 'svelte';
-import type { TotalTimeRequest, TotalTimeResult } from '$lib/services/types';
+import type { TotalTimeRequest, TotalTimeResult } from '#lib/services/types.ts';
 
 export type TotalTimeFailure = 'offline' | 'error';
 

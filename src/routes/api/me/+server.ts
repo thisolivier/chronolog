@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { readRequestTimezone } from '$lib/server/api-request';
-import { localCalendar } from '$lib/utils/local-calendar';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readRequestTimezone } from '#lib/server/api-request.ts';
+import { localCalendar } from '#lib/utils/local-calendar.ts';
 import { SERVER_VERSION, serverBuildCommit } from './server-version';
 
 /**

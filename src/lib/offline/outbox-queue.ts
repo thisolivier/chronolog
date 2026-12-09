@@ -9,7 +9,7 @@
  * - deleting an entry created offline removes its create item; deleting an entry with a queued
  *   update turns that update into the delete.
  */
-import type { CreateTimeEntryInput, TimeEntryDisplay, TimeEntryFields } from '$lib/services/types';
+import type { CreateTimeEntryInput, TimeEntryDisplay, TimeEntryFields } from '#lib/services/types.ts';
 import {
 	TEMP_ID_PREFIX,
 	type EntryCreateItem,

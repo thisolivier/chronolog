@@ -1,9 +1,9 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getNoteForUser, deleteNoteForUser } from '$lib/server/db/queries/notes';
-import { trashPurgeDate } from '$lib/server/db/queries/note-trash';
+import { getNoteForUser, deleteNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { trashPurgeDate } from '#lib/server/db/queries/note-trash.ts';
 import { applyNoteChanges } from './note-changes';
-import { apiError } from '$lib/server/api-errors';
+import { apiError } from '#lib/server/api-errors.ts';
 
 /**
  * GET /api/notes/[noteId]

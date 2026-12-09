@@ -12,8 +12,8 @@
  */
 
 import { json } from '@sveltejs/kit';
-import { database } from '$lib/server/db';
-import { apiError } from '$lib/server/api-errors';
+import { database } from '#lib/server/db/index.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 
 export type BatchTransaction = Parameters<Parameters<typeof database.transaction>[0]>[0];
 

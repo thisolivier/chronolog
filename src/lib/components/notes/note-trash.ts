@@ -7,9 +7,9 @@
  * wiki-link opens, next to the link; it is plain DOM so the TipTap node view and Svelte
  * components share it.
  */
-import type { DataService } from '$lib/services/data-service';
-import type { RestoredNote } from '$lib/services/types';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { RestoredNote } from '#lib/services/types.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
 import { dispatchNoteEvent } from './note-events';
 import { getCachedNoteTitle, rememberNoteTitle } from './note-titles.svelte';
 

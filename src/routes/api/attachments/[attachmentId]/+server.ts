@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getNoteForUser } from '$lib/server/db/queries/notes';
-import { getAttachment, deleteAttachment } from '$lib/server/db/queries/attachments';
+import { getNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { getAttachment, deleteAttachment } from '#lib/server/db/queries/attachments.ts';
 
 /** Attachment IDs are UUIDs; anything else (e.g. the literal "undefined") is a 404, not a DB error. */
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

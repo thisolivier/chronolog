@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { getDataService } from '$lib/services/context';
+	import { getDataService } from '#lib/services/context.ts';
 	import { formatContractLabel } from './contract-label';
-	import type { ContractOption } from '$lib/services/types';
+	import type { ContractOption } from '#lib/services/types.ts';
 
 	const dataService = getDataService();
 

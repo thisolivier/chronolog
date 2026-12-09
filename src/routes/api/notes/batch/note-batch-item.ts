@@ -4,12 +4,12 @@
  * thrown as `BatchItemError` with the codes the single routes use.
  */
 
-import { contractBelongsToUser } from '$lib/server/db/queries/contracts';
-import { createNoteForUser, getNoteForUser, NoteConflictError, updateNoteForUser } from '$lib/server/db/queries/notes';
-import { createNoteInTransaction, lockNoteInTransaction, updateNoteInTransaction } from '$lib/server/db/queries/notes-batch';
-import { updateNoteLinks } from '$lib/server/db/queries/note-links';
-import { BatchItemError, type BatchItemSuccess, type BatchTransaction } from '$lib/server/batch/run-batch';
-import { isCalendarDate, localDateString, noonInTimezone } from '$lib/utils/local-calendar';
+import { contractBelongsToUser } from '#lib/server/db/queries/contracts.ts';
+import { createNoteForUser, getNoteForUser, NoteConflictError, updateNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { createNoteInTransaction, lockNoteInTransaction, updateNoteInTransaction } from '#lib/server/db/queries/notes-batch.ts';
+import { updateNoteLinks } from '#lib/server/db/queries/note-links.ts';
+import { BatchItemError, type BatchItemSuccess, type BatchTransaction } from '#lib/server/batch/run-batch.ts';
+import { isCalendarDate, localDateString, noonInTimezone } from '#lib/utils/local-calendar.ts';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CREATE_FIELDS = new Set(['contractId', 'title', 'content', 'createdAt']);

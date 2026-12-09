@@ -1,14 +1,14 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { listNotesForUser, createNoteOnce, extractPreviewLines } from '$lib/server/db/queries/notes';
-import { extractMarkdownPreviewLines } from '$lib/utils/markdown-preview-lines';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { wikiLinkPreviewOptions } from '$lib/server/db/queries/wiki-link-titles';
-import { apiError } from '$lib/server/api-errors';
-import { readClientRequestId, readJsonObject, readRequestTimezone } from '$lib/server/api-request';
-import { contractBelongsToUser } from '$lib/server/db/queries/contracts';
-import { updateNoteLinks } from '$lib/server/db/queries/note-links';
-import { isCalendarDate, localDateString, noonInTimezone } from '$lib/utils/local-calendar';
+import { listNotesForUser, createNoteOnce, extractPreviewLines } from '#lib/server/db/queries/notes.ts';
+import { extractMarkdownPreviewLines } from '#lib/utils/markdown-preview-lines.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { wikiLinkPreviewOptions } from '#lib/server/db/queries/wiki-link-titles.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readClientRequestId, readJsonObject, readRequestTimezone } from '#lib/server/api-request.ts';
+import { contractBelongsToUser } from '#lib/server/db/queries/contracts.ts';
+import { updateNoteLinks } from '#lib/server/db/queries/note-links.ts';
+import { isCalendarDate, localDateString, noonInTimezone } from '#lib/utils/local-calendar.ts';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

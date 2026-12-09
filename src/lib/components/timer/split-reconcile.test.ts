@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { HttpError } from '$lib/services/fetch-helpers';
-import type { DataService } from '$lib/services/data-service';
-import type { SplitTimerInput, SplitTimerResult, TimerEntry } from '$lib/services/types';
+import { HttpError } from '#lib/services/fetch-helpers.ts';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { SplitTimerInput, SplitTimerResult, TimerEntry } from '#lib/services/types.ts';
 import { isUnsettledFailure, reconcileSplitMarker, requestFailureOf } from './split-reconcile';
 import { readSplitMarker, splitMarkerFor, writeSplitMarker } from './split-marker';
 import { readPendingTimer } from './pending-timer';

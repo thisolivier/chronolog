@@ -5,10 +5,10 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, notes, users, timeEntries } from '$lib/server/db';
-import { createNoteForUser } from '$lib/server/db/queries/notes';
-import { deleteNoteForUser } from '$lib/server/db/queries/note-trash';
-import { createTimeEntry } from '$lib/server/db/queries/time-entries';
+import { database, clients, contracts, notes, users, timeEntries } from '#lib/server/db/index.ts';
+import { createNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { deleteNoteForUser } from '#lib/server/db/queries/note-trash.ts';
+import { createTimeEntry } from '#lib/server/db/queries/time-entries.ts';
 import * as searchRoute from './+server';
 
 const suffix = `${Date.now()}`.slice(-6);

@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getBacklinksForNote } from '$lib/server/db/queries/note-links';
+import { getBacklinksForNote } from '#lib/server/db/queries/note-links.ts';
 
 /**
  * GET /api/notes/[noteId]/backlinks

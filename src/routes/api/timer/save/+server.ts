@@ -1,10 +1,10 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { saveDraftTimer } from '$lib/server/db/queries/timer-draft';
-import { apiError } from '$lib/server/api-errors';
-import { validateDurationMinutes } from '$lib/utils/duration';
+import { saveDraftTimer } from '#lib/server/db/queries/timer-draft.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { validateDurationMinutes } from '#lib/utils/duration.ts';
 import { readLocalTime } from '../local-clock';
-import { readJsonObject } from '$lib/server/api-request';
+import { readJsonObject } from '#lib/server/api-request.ts';
 import { entryReferenceProblem } from '../../time-entries/entry-input';
 import { readExpectedStart } from '../expected-start';
 

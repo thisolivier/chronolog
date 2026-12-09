@@ -5,20 +5,20 @@
  * the user is redirected to the login page with a session-expired message.
  */
 
-import { connectivity } from '$lib/stores/connectivity.svelte';
+import { connectivity } from '#lib/stores/connectivity.svelte.ts';
 
 /**
  * Last successful JSON body per GET URL. When the network is down, a GET that was loaded before
  * returns this copy instead of failing, so the timesheet keeps showing the last loaded week
  * (with the offline banner saying so) instead of "No entries". A successful write updates or
  * evicts the cached reads of the resource it changed. Writes made offline are queued one level up,
- * by the outbox (`$lib/offline`, sprint 045-CL), never here.
+ * by the outbox (`#lib/offline`, sprint 045-CL), never here.
  */
 const lastLoadedResponses = new Map<string, unknown>();
 
 /**
  * Where the read cache is kept between page loads (sprint 045-CL: IndexedDB per user, see
- * `$lib/offline/read-cache-store.ts`). Without one the cache lives for the page session only.
+ * `#lib/offline/read-cache-store.ts`). Without one the cache lives for the page session only.
  */
 export interface ReadCachePersistence {
 	put(url: string, body: unknown): void;

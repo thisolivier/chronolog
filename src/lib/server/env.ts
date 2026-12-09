@@ -1,9 +1,9 @@
 /**
  * Server-only environment access.
  *
- * Reads runtime environment variables via `$env/dynamic/private` (so values come
- * from the process environment at server start, not from the build) and fails
- * fast with a clear message when a required secret is missing.
+ * Reads runtime environment variables via `$app/env/private` (declared in `src/env.ts`;
+ * values come from the process environment at server start, not from the build) and
+ * fails fast with a clear message when a required secret is missing.
  *
  * `getServerEnvironment()` is called from `hooks.server.ts` at module scope so a
  * misconfigured deployment refuses to boot. During `vite build` (`building` is
@@ -19,8 +19,8 @@
  * - `TRUSTED_ORIGINS`    (optional) — comma-separated extra origins for Better Auth CSRF checks
  */
 
-import { env as dynamicPrivateEnv } from '$env/dynamic/private';
-import { building } from '$app/environment';
+import * as privateEnvironment from '$app/env/private';
+import { building } from '$app/env';
 import { decodeEncryptionKey } from './crypto/field-encryption';
 import { parseDeviceKeyHash } from './device-gate/device-key';
 
@@ -130,8 +130,8 @@ let cachedEnvironment: ServerEnvironment | null = null;
  */
 export function getServerEnvironment(): ServerEnvironment {
 	if (cachedEnvironment === null) {
-		const isProduction = (dynamicPrivateEnv.NODE_ENV ?? process.env.NODE_ENV) === 'production';
-		cachedEnvironment = parseServerEnvironment(dynamicPrivateEnv, {
+		const isProduction = (privateEnvironment.NODE_ENV ?? process.env.NODE_ENV) === 'production';
+		cachedEnvironment = parseServerEnvironment(privateEnvironment, {
 			requireSecrets: !building,
 			isProduction
 		});

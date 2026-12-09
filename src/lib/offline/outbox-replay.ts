@@ -7,7 +7,7 @@
  * replay with everything still queued; a conflict or a refusal holds that item for the user.
  * An item edited while its request was in flight is kept, rebased on what was sent.
  */
-import type { CreateTimeEntryInput, TimeEntryFields } from '$lib/services/types';
+import type { CreateTimeEntryInput, TimeEntryFields } from '#lib/services/types.ts';
 import { planEntryDelete, planEntryUpdate, planNoteUpdate, type ServerEntry, type ServerNote } from './outbox-merge';
 import { applyIdMapping, replaceTempIds, tempIdsIn } from './outbox-queue';
 import type { EntryCreateItem, EntryUpdateItem, HoldInfo, NoteFieldValues, OutboxItem, OutboxState } from './outbox-types';

@@ -5,9 +5,9 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, notes, timeEntries, users } from '$lib/server/db';
-import { createTimeEntry } from '$lib/server/db/queries/time-entries';
-import { decryptNullable } from '$lib/server/crypto/server-cipher';
+import { database, clients, contracts, notes, timeEntries, users } from '#lib/server/db/index.ts';
+import { createTimeEntry } from '#lib/server/db/queries/time-entries.ts';
+import { decryptNullable } from '#lib/server/crypto/server-cipher.ts';
 import * as clientsRoute from './clients/+server';
 import * as clientRoute from './clients/[id]/+server';
 import * as contractsRoute from './contracts/+server';

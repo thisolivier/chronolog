@@ -4,8 +4,8 @@
 	takes the note out of the trash and opens it again.
 -->
 <script lang="ts">
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { getDataService } from '$lib/services/context';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { getDataService } from '#lib/services/context.ts';
 	import { restoreTrashedNote } from './note-trash';
 	import { dismissTrashToast, showTrashToastError, trashToastState } from './note-trash-toast.svelte';
 

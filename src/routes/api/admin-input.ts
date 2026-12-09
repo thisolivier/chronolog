@@ -8,11 +8,11 @@
  * same 404 as a missing one, never a 403.
  */
 
-import { apiError } from '$lib/server/api-errors';
-import { duplicateShortCodeMessage } from '$lib/server/admin-actions';
-import { isUuid } from '$lib/utils/uuid';
-import { effectiveMotifId, isValidTileIndex, parseTileChoice } from '$lib/components/identity/tile-allocation';
-import { TILE_COUNT } from '$lib/components/identity/tile-library';
+import { apiError } from '#lib/server/api-errors.ts';
+import { duplicateShortCodeMessage } from '#lib/server/admin-actions.ts';
+import { isUuid } from '#lib/utils/uuid.ts';
+import { effectiveMotifId, isValidTileIndex, parseTileChoice } from '#lib/components/identity/tile-allocation.ts';
+import { TILE_COUNT } from '#lib/components/identity/tile-library.ts';
 
 export type AdminObjectKind = 'client' | 'contract' | 'deliverable' | 'work type';
 

@@ -1,5 +1,5 @@
 import type { DataService } from './data-service';
-import { localDateString, localTimeString } from '$lib/components/timer/local-date';
+import { localDateString, localTimeString } from '#lib/components/timer/local-date.ts';
 import type { TimerLocalStart,
 	ContractsByClientResult,
 	ContractsByClientOptions,

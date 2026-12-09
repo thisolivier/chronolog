@@ -1,5 +1,5 @@
 import { eq, and } from 'drizzle-orm';
-import { database, workTypes, deliverables, contracts, clients } from '$lib/server/db';
+import { database, workTypes, deliverables, contracts, clients } from '#lib/server/db/index.ts';
 
 /**
  * One of the user's work types with its deliverable's name and contract, found through the

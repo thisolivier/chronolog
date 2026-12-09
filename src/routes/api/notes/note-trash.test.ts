@@ -6,12 +6,12 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { and, eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, notes, users, timeEntries, noteTimeEntries } from '$lib/server/db';
-import { noteLinks } from '$lib/server/db/schema/note-links';
-import { createNoteForUser, getNoteForUser, listNotesForUser } from '$lib/server/db/queries/notes';
-import { updateNoteLinks } from '$lib/server/db/queries/note-links';
-import { listContractsByClientWithNoteCount } from '$lib/server/db/queries/contracts';
-import { deleteNoteForUser, purgeExpiredTrash, trashPurgeDate, TRASH_RETENTION_DAYS } from '$lib/server/db/queries/note-trash';
+import { database, clients, contracts, notes, users, timeEntries, noteTimeEntries } from '#lib/server/db/index.ts';
+import { noteLinks } from '#lib/server/db/schema/note-links.ts';
+import { createNoteForUser, getNoteForUser, listNotesForUser } from '#lib/server/db/queries/notes.ts';
+import { updateNoteLinks } from '#lib/server/db/queries/note-links.ts';
+import { listContractsByClientWithNoteCount } from '#lib/server/db/queries/contracts.ts';
+import { deleteNoteForUser, purgeExpiredTrash, trashPurgeDate, TRASH_RETENTION_DAYS } from '#lib/server/db/queries/note-trash.ts';
 import * as noteRoute from './[noteId]/+server';
 import * as restoreRoute from './[noteId]/restore/+server';
 import * as backlinksRoute from './[noteId]/backlinks/+server';

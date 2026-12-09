@@ -5,7 +5,7 @@
 	The choice is ringed (the mark's `selected` pine edge); `onchange` reports it for a live preview.
 -->
 <script lang="ts">
-	import { getClientDotClass } from '$lib/utils/client-colors';
+	import { getClientDotClass } from '#lib/utils/client-colors.ts';
 	import { TILE_MOTIFS, tileMaskStyle } from './tile-library';
 
 	interface Props {

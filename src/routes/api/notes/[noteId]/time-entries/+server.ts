@@ -5,9 +5,9 @@ import {
 	getLinkedTimeEntriesForNote,
 	linkTimeEntryToNote,
 	unlinkTimeEntryFromNote
-} from '$lib/server/db/queries/notes';
-import { readJsonObject } from '$lib/server/api-request';
-import { getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
+} from '#lib/server/db/queries/notes.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

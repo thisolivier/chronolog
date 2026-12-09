@@ -1,18 +1,18 @@
 <script lang="ts">
 	import '../app.css';
-	import { browser, dev } from '$app/environment';
+	import { browser } from '$app/env';
 	import { untrack } from 'svelte';
 	import { afterNavigate, goto, preloadCode } from '$app/navigation';
 	import { page } from '$app/state';
-	import { createNavigationState, setNavigationContext } from '$lib/stores/navigation.svelte';
-	import { createTimerState, setTimerStateContext } from '$lib/stores/timer-state.svelte';
-	import { setDataServiceContext } from '$lib/services/context';
-	import { DelegatingDataService } from '$lib/services/delegating-data-service';
-	import { OfflineDataService } from '$lib/offline/offline-data-service';
-	import { startOfflineSession } from '$lib/offline/offline-session.svelte';
-	import { captureDraft } from '$lib/stores/capture-draft.svelte';
-	import { registerServiceWorker, watchServiceWorkerUpdates } from '$lib/offline/service-worker-updates';
-	import { historyReturns } from '$lib/components/notes/note-scroll-memory';
+	import { createNavigationState, setNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { createTimerState, setTimerStateContext } from '#lib/stores/timer-state.svelte.ts';
+	import { setDataServiceContext } from '#lib/services/context.ts';
+	import { DelegatingDataService } from '#lib/services/delegating-data-service.ts';
+	import { OfflineDataService } from '#lib/offline/offline-data-service.ts';
+	import { startOfflineSession } from '#lib/offline/offline-session.svelte.ts';
+	import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
+	import { registerServiceWorker, watchServiceWorkerUpdates } from '#lib/offline/service-worker-updates.ts';
+	import { historyReturns } from '#lib/components/notes/note-scroll-memory.ts';
 
 	let { children, data } = $props();
 
@@ -23,9 +23,9 @@
 	// The URL is the navigation state (sprint 027-CL): the store starts from this URL, writes
 	// user moves back with goto, and re-reads the URL after every navigation, Back included.
 	const navState = createNavigationState({
-		initialUrl: page.url,
+		initialUrl: new URL(page.url.href),
 		adapter: {
-			navigate: (path, { replace }) => goto(path, { replaceState: replace, noScroll: true, keepFocus: true }),
+			navigate: (path, { replace }) => goto(path, { replace, reset: false }),
 			back: () => history.back(),
 			forward: () => history.forward()
 		},
@@ -41,7 +41,8 @@
 				: undefined;
 		// Back / Forward to a note restores where it was read (054-DR, SH-07)
 		historyReturns.record(navigation.type, navigation.to.url.pathname);
-		void navState.syncFromUrl(navigation.to.url, navigation.type, navigation.delta, loadType);
+		const delta = navigation.type === 'popstate' ? navigation.delta : undefined;
+		void navState.syncFromUrl(navigation.to.url, navigation.type, delta, loadType);
 	});
 
 	// Once signed in, load every workspace route's code up front: moving between them is then a
@@ -49,9 +50,14 @@
 	// page load).
 	$effect(() => {
 		if (!data.user) return;
-		const sampleContract = '00000000-0000-4000-8000-000000000000';
-		for (const path of ['/', '/time/2026-W01', `/notes/${sampleContract}`, `/notes/${sampleContract}/new`]) {
-			void preloadCode(path).catch(() => {});
+		const workspaceRouteIds = [
+			'/(workspace)',
+			'/(workspace)/time/[[week=week]]',
+			'/(workspace)/notes/[contractId=uuid]',
+			'/(workspace)/notes/[contractId=uuid]/[note]'
+		] as const;
+		for (const routeId of workspaceRouteIds) {
+			void preloadCode(routeId).catch(() => {});
 		}
 	});
 
@@ -85,7 +91,7 @@
 		captureDraft.configure(data.user?.id ?? '', safeStorage(() => window.localStorage));
 	});
 
-	// A new version of the app's service worker is waiting (src/service-worker.ts, sprint 045-CL)
+	// A new version of the app's service worker is waiting (src/service-worker/index.ts, sprint 045-CL)
 	let showUpdatePrompt = $state(false);
 	let activateUpdate: (() => void) | null = null;
 
@@ -93,7 +99,7 @@
 	$effect(() => {
 		const isTauri = '__TAURI__' in window || '__TAURI_INTERNALS__' in window;
 		if (isTauri) return;
-		registerServiceWorker(dev);
+		registerServiceWorker();
 		return watchServiceWorkerUpdates((activate) => {
 			activateUpdate = activate;
 			showUpdatePrompt = true;

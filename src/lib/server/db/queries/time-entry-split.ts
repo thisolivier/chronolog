@@ -13,11 +13,11 @@
  * replays. A stale screen (the entry's times changed since it loaded) gets 409 `entry_changed`.
  */
 import { and, eq } from 'drizzle-orm';
-import { database, timeEntries } from '$lib/server/db';
-import { decryptNullable, encryptNullable } from '$lib/server/crypto/server-cipher';
-import { isUniqueViolation } from '$lib/server/admin-actions';
-import type { BatchTransaction } from '$lib/server/batch/run-batch';
-import { extractDescriptionLinks } from '$lib/utils/reconcile-description-links';
+import { database, timeEntries } from '#lib/server/db/index.ts';
+import { decryptNullable, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import { isUniqueViolation } from '#lib/server/admin-actions.ts';
+import type { BatchTransaction } from '#lib/server/batch/run-batch.ts';
+import { extractDescriptionLinks } from '#lib/utils/reconcile-description-links.ts';
 import { linkTimeEntryToNotesInTransaction, reconcileTimeEntryLinksInTransaction } from './time-entries-batch';
 import { lockUserEntry } from './timer-draft';
 import { momentMatches, type ExpectedMoment } from './timer-draft-rules';

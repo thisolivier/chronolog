@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { parseDuration } from '$lib/utils/duration';
-	import { localTimeString } from '$lib/components/timer/local-date';
-	import { getDataService } from '$lib/services/context';
-	import { getClientBorderClass } from '$lib/utils/client-colors';
-	import CascadeSelect from '$lib/components/timer/CascadeSelect.svelte';
-	import { OntologyCascade, type CascadeSelection } from '$lib/components/timer/ontology-cascade.svelte';
-	import { cascadeIdForSave } from '$lib/components/timer/ontology-cascade';
-	import DurationField from '$lib/components/timer/DurationField.svelte';
-	import { describeSaveError } from '$lib/components/timer/save-error';
+	import { parseDuration } from '#lib/utils/duration.ts';
+	import { localTimeString } from '#lib/components/timer/local-date.ts';
+	import { getDataService } from '#lib/services/context.ts';
+	import { getClientBorderClass } from '#lib/utils/client-colors.ts';
+	import CascadeSelect from '#lib/components/timer/CascadeSelect.svelte';
+	import { OntologyCascade, type CascadeSelection } from '#lib/components/timer/ontology-cascade.svelte.ts';
+	import { cascadeIdForSave } from '#lib/components/timer/ontology-cascade.ts';
+	import DurationField from '#lib/components/timer/DurationField.svelte';
+	import { describeSaveError } from '#lib/components/timer/save-error.ts';
 	import WikiLinkInput from './WikiLinkInput.svelte';
-	import type { ContractOption, CreateTimeEntryInput } from '$lib/services/types';
+	import type { ContractOption, CreateTimeEntryInput } from '#lib/services/types.ts';
 
 	const dataService = getDataService();
 

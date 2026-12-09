@@ -3,7 +3,7 @@
  * server's (`src/routes/api/timer/timer-start-rules.ts`), and reading the server's refusal.
  */
 
-import { parseClockText } from '$lib/utils/clock-text';
+import { parseClockText } from '#lib/utils/clock-text.ts';
 
 const DAY_SECONDS = 24 * 60 * 60;
 

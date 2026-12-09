@@ -16,12 +16,12 @@
 <script lang="ts">
 	import { onMount, tick, untrack } from 'svelte';
 	import { MediaQuery, SvelteSet } from 'svelte/reactivity';
-	import { getDataService } from '$lib/services/context';
-	import { connectivity } from '$lib/stores/connectivity.svelte';
-	import { getSundayOfWeek } from '$lib/utils/iso-week';
-	import { localDateString } from '$lib/components/timer/local-date';
-	import { VisualViewportBox } from '$lib/components/timer/visual-viewport.svelte';
-	import { lockBodyScroll } from '$lib/utils/scroll-lock';
+	import { getDataService } from '#lib/services/context.ts';
+	import { connectivity } from '#lib/stores/connectivity.svelte.ts';
+	import { getSundayOfWeek } from '#lib/utils/iso-week.ts';
+	import { localDateString } from '#lib/components/timer/local-date.ts';
+	import { VisualViewportBox } from '#lib/components/timer/visual-viewport.svelte.ts';
+	import { lockBodyScroll } from '#lib/utils/scroll-lock.ts';
 	import TotalTimeContractList from './TotalTimeContractList.svelte';
 	import TotalTimeContractsPanel from './TotalTimeContractsPanel.svelte';
 	import TotalTimeContractSheet from './TotalTimeContractSheet.svelte';

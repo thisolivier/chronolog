@@ -30,7 +30,7 @@ import {
 	parseWorkspacePath,
 	type WorkspaceRoute
 } from './navigation-routes';
-import { getMondayOfWeek } from '$lib/utils/iso-week';
+import { getMondayOfWeek } from '#lib/utils/iso-week.ts';
 
 const NAVIGATION_CONTEXT_KEY = Symbol('navigation');
 const SIDEBAR_PREFERENCE_KEY = 'chronolog:sidebar-collapsed';

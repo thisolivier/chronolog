@@ -1,5 +1,5 @@
 import { SvelteMap } from 'svelte/reactivity';
-import type { PreviewTextOptions } from '$lib/utils/wiki-link-text';
+import type { PreviewTextOptions } from '#lib/utils/wiki-link-text.ts';
 
 /**
  * Client-side cache of note display titles, used wherever a `[[id]]` wiki-link is

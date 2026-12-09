@@ -12,10 +12,10 @@
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { getDataService } from '$lib/services/context';
-	import CascadeSelect from '$lib/components/timer/CascadeSelect.svelte';
-	import { OntologyCascade, type CascadeSelection } from '$lib/components/timer/ontology-cascade.svelte';
-	import { CASCADE_NONE, cascadeIdForSave } from '$lib/components/timer/ontology-cascade';
+	import { getDataService } from '#lib/services/context.ts';
+	import CascadeSelect from '#lib/components/timer/CascadeSelect.svelte';
+	import { OntologyCascade, type CascadeSelection } from '#lib/components/timer/ontology-cascade.svelte.ts';
+	import { CASCADE_NONE, cascadeIdForSave } from '#lib/components/timer/ontology-cascade.ts';
 
 	let {
 		contractId,

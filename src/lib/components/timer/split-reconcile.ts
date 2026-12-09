@@ -11,13 +11,13 @@
  *   remainder is restored from the marker if the browser had not written it yet.
  * - No connection: keep the marker for the next load.
  */
-import type { DataService } from '$lib/services/data-service';
-import type { SplitTimerInput, SplitTimerResult } from '$lib/services/types';
-import { HttpError } from '$lib/services/fetch-helpers';
-import { NotAvailableOfflineError } from '$lib/offline/online-only';
-import { isOfflineError } from '$lib/offline/replay-transport';
-import { dispatchTimeEntrySaved } from '$lib/components/weekly/time-entry-events';
-import { captureDraft } from '$lib/stores/capture-draft.svelte';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { SplitTimerInput, SplitTimerResult } from '#lib/services/types.ts';
+import { HttpError } from '#lib/services/fetch-helpers.ts';
+import { NotAvailableOfflineError } from '#lib/offline/online-only.ts';
+import { isOfflineError } from '#lib/offline/replay-transport.ts';
+import { dispatchTimeEntrySaved } from '#lib/components/weekly/time-entry-events.ts';
+import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
 import { readPendingTimer, writePendingTimer } from './pending-timer';
 import { clearSplitMarker, markSplitMarkerCancelled, readSplitMarker, reconcileStepFor, resendFailureMeaning } from './split-marker';
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { database, clients, contracts, notes, users, attachments } from '$lib/server/db';
+import { database, clients, contracts, notes, users, attachments } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
 import {
 	createAttachment,

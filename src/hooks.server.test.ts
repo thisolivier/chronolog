@@ -10,20 +10,20 @@ const getSession = vi.fn();
 
 // Mutable so the device-gate tests can switch the gate on; null hash = gate disabled.
 const mockEnvironment: { deviceAccessKeyHash: string | null } = { deviceAccessKeyHash: null };
-vi.mock('$lib/server/env', () => ({ getServerEnvironment: () => mockEnvironment }));
-vi.mock('$lib/server/db', () => ({ database: {} }));
-vi.mock('$lib/server/auth', () => ({ auth: { api: { getSession } } }));
+vi.mock('#lib/server/env.ts', () => ({ getServerEnvironment: () => mockEnvironment }));
+vi.mock('#lib/server/db/index.ts', () => ({ database: {} }));
+vi.mock('#lib/server/auth.ts', () => ({ auth: { api: { getSession } } }));
 const resolveApiToken = vi.fn();
 const getAuthUserById = vi.fn();
-vi.mock('$lib/server/auth-tokens/token-store', () => ({ resolveApiToken, getAuthUserById }));
-vi.mock('$lib/server/db/queries/app-user', () => ({ ensureAppUser: vi.fn() }));
+vi.mock('#lib/server/auth-tokens/token-store.ts', () => ({ resolveApiToken, getAuthUserById }));
+vi.mock('#lib/server/db/queries/app-user.ts', () => ({ ensureAppUser: vi.fn() }));
 vi.mock('better-auth/svelte-kit', () => ({
 	svelteKitHandler: ({ event, resolve }: { event: RequestEvent; resolve: (e: RequestEvent) => Response }) =>
 		resolve(event)
 }));
 
 const { handle } = await import('./hooks.server');
-const { hashDeviceKey, deviceCookieValue } = await import('$lib/server/device-gate/device-key');
+const { hashDeviceKey, deviceCookieValue } = await import('#lib/server/device-gate/device-key.ts');
 
 function makeEvent(
 	pathname: string,

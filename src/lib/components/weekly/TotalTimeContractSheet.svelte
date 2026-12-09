@@ -13,7 +13,7 @@
 -->
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
-	import { lockBodyScroll } from '$lib/utils/scroll-lock';
+	import { lockBodyScroll } from '#lib/utils/scroll-lock.ts';
 	import TotalTimeBulkActions from './TotalTimeBulkActions.svelte';
 	import { selectedCountLabel } from './total-time';
 	import { attachSheetDrag } from './sheet-drag';

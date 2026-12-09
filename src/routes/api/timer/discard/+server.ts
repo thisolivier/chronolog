@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { discardDraftTimer } from '$lib/server/db/queries/timer-draft';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { discardDraftTimer } from '#lib/server/db/queries/timer-draft.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 import { readExpectedStart } from '../expected-start';
 
 /**

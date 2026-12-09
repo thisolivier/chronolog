@@ -2,8 +2,8 @@
  * The HTTP side of the outbox replay (sprint 045-CL): the same routes the app, the CLI and the
  * laptop secretary use, with reads that never answer from the cache.
  */
-import { deleteRequest, fetchFreshJson, HttpError, isGatewayStatus, postJsonWithStatus, putJson, SessionExpiredError } from '$lib/services/fetch-helpers';
-import type { CreateTimeEntryInput, NoteDetail, TimeEntryFields } from '$lib/services/types';
+import { deleteRequest, fetchFreshJson, HttpError, isGatewayStatus, postJsonWithStatus, putJson, SessionExpiredError } from '#lib/services/fetch-helpers.ts';
+import type { CreateTimeEntryInput, NoteDetail, TimeEntryFields } from '#lib/services/types.ts';
 import type { ErrorKind, ReplayTransport } from './outbox-replay';
 import type { ServerEntry, ServerNote } from './outbox-merge';
 

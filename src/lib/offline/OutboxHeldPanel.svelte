@@ -5,10 +5,10 @@
 	server refused can be tried again or discarded. Nothing is dropped without one of these clicks.
 -->
 <script lang="ts">
-	import { getDataService } from '$lib/services/context';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { peekCachedRead } from '$lib/services/fetch-helpers';
-	import type { NoteDetail } from '$lib/services/types';
+	import { getDataService } from '#lib/services/context.ts';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { peekCachedRead } from '#lib/services/fetch-helpers.ts';
+	import type { NoteDetail } from '#lib/services/types.ts';
 	import { outbox } from './outbox-store.svelte';
 	import { scheduleReplay } from './offline-session.svelte';
 	import { myNoteText, OUTBOX_RESOLVED_EVENT, resolveHeldItem, serverNoteText, type HoldChoice } from './outbox-resolve';

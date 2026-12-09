@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getNoteForUser } from '$lib/server/db/queries/notes';
-import { createAttachment, listAttachmentsForNote } from '$lib/server/db/queries/attachments';
+import { getNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { createAttachment, listAttachmentsForNote } from '#lib/server/db/queries/attachments.ts';
 import { checkAttachmentType } from './file-type';
 
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB

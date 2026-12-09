@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { stopTimer, getRunningTimer } from '$lib/server/db/queries/time-entries';
+import { stopTimer, getRunningTimer } from '#lib/server/db/queries/time-entries.ts';
 import { readLocalTime } from '../local-clock';
 
 export const POST: RequestHandler = async ({ locals, request }) => {

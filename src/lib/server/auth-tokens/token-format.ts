@@ -7,7 +7,7 @@
  */
 
 import { randomBytes, randomUUID } from 'node:crypto';
-import { hashDeviceKey, keyFingerprint, verifyDeviceKey } from '$lib/server/device-gate/device-key';
+import { hashDeviceKey, keyFingerprint, verifyDeviceKey } from '#lib/server/device-gate/device-key.ts';
 
 export const API_TOKEN_PREFIX = 'clg_';
 const TOKEN_PATTERN = /^clg_([0-9a-f]{32})_([A-Za-z0-9_-]{43})$/;

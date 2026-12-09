@@ -9,7 +9,7 @@
  * deletes the only row, so its retry answers 404 `not_found`. The browser, which knows its own
  * request, treats that 404 as settled and restores the pending remainder from the marker.
  */
-import type { SplitTimerInput, TimerEntry } from '$lib/services/types';
+import type { SplitTimerInput, TimerEntry } from '#lib/services/types.ts';
 
 export type SplitMarker = {
 	clientRequestId: string;

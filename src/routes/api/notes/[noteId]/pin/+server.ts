@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { setNotePinnedForUser } from '$lib/server/db/queries/note-pins';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { setNotePinnedForUser } from '#lib/server/db/queries/note-pins.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 
 /**
  * PUT /api/notes/[noteId]/pin  (sprint 039-CL)

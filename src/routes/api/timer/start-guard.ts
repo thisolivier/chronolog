@@ -3,10 +3,10 @@
  * `PATCH /api/timer`. "Now" is the caller's wall clock: the server's clock read in the caller's
  * timezone (`X-Timezone` / `?tz=`, sent by the browser and the CLI).
  */
-import { apiError } from '$lib/server/api-errors';
-import { readRequestTimezone } from '$lib/server/api-request';
-import { getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
-import { listTimedEntriesBetween } from '$lib/server/db/queries/timer-start';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readRequestTimezone } from '#lib/server/api-request.ts';
+import { getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
+import { listTimedEntriesBetween } from '#lib/server/db/queries/timer-start.ts';
 import {
 	findOverlappingEntry,
 	localMomentInTimezone,

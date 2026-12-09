@@ -4,26 +4,26 @@
 		parseDuration,
 		formatMinutes,
 		formatDurationInput
-	} from '$lib/utils/duration';
-	import { formatEntryTime } from '$lib/utils/entry-order';
-	import { getDataService } from '$lib/services/context';
-	import ContractSelect from '$lib/components/timer/ContractSelect.svelte';
-	import DurationField from '$lib/components/timer/DurationField.svelte';
-	import { formatContractLabel } from '$lib/components/timer/contract-label';
-	import { contractHasDeliverables } from '$lib/components/timer/deliverable-cache';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
+	} from '#lib/utils/duration.ts';
+	import { formatEntryTime } from '#lib/utils/entry-order.ts';
+	import { getDataService } from '#lib/services/context.ts';
+	import ContractSelect from '#lib/components/timer/ContractSelect.svelte';
+	import DurationField from '#lib/components/timer/DurationField.svelte';
+	import { formatContractLabel } from '#lib/components/timer/contract-label.ts';
+	import { contractHasDeliverables } from '#lib/components/timer/deliverable-cache.ts';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
 	import { deliverableHasWorkTypes } from './work-type-options';
 	import { missingDetailAction, missingDetailFor } from './missing-detail';
-	import { describeSaveError } from '$lib/components/timer/save-error';
+	import { describeSaveError } from '#lib/components/timer/save-error.ts';
 	import WikiLinkRenderer from './WikiLinkRenderer.svelte';
-	import OutboxMarker from '$lib/offline/OutboxMarker.svelte';
+	import OutboxMarker from '#lib/offline/OutboxMarker.svelte';
 	import WikiLinkInput from './WikiLinkInput.svelte';
 	import AttachNoteButton from './AttachNoteButton.svelte';
 	import SplitEntryButton from './SplitEntryButton.svelte';
 	import EntryClassificationEditor from './EntryClassificationEditor.svelte';
 	import { attachNewNoteToEntry, attachNoteBlockedReason } from './attach-note';
 	import { splitFormerlyLines } from './formerly-lines';
-	import type { TimeEntryFields } from '$lib/services/types';
+	import type { TimeEntryFields } from '#lib/services/types.ts';
 
 	const dataService = getDataService();
 

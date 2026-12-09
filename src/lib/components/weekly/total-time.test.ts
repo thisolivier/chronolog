@@ -12,7 +12,7 @@ import {
 	rangePresets,
 	totalDisplay
 } from './total-time';
-import type { TotalTimeResult } from '$lib/services/types';
+import type { TotalTimeResult } from '#lib/services/types.ts';
 import type { PickerContract } from './total-time';
 
 describe('rangePresets', () => {

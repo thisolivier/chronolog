@@ -3,9 +3,9 @@
  * the "what moved where" success messages.
  */
 import { error } from '@sveltejs/kit';
-import { describeUsage } from '$lib/utils/usage-summary';
-import type { DeletionResult } from '$lib/server/db/queries/safe-deletion';
-import { isUuid } from '$lib/utils/uuid';
+import { describeUsage } from '#lib/utils/usage-summary.ts';
+import type { DeletionResult } from '#lib/server/db/queries/safe-deletion.ts';
+import { isUuid } from '#lib/utils/uuid.ts';
 
 /**
  * Postgres unique-constraint violation (code 23505). Drizzle wraps the driver error in a

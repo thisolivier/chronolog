@@ -8,11 +8,11 @@
  * A target's own wiki-links are not followed (one level); unknown targets read as their ID.
  */
 import { and, eq, inArray } from 'drizzle-orm';
-import { database, notes } from '$lib/server/db';
-import { decryptNullable } from '$lib/server/crypto/server-cipher';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { extractMarkdownPreviewLines } from '$lib/utils/markdown-preview-lines';
-import { collectWikiLinkNoteIds, type PreviewTextOptions } from '$lib/utils/wiki-link-text';
+import { database, notes } from '#lib/server/db/index.ts';
+import { decryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { extractMarkdownPreviewLines } from '#lib/utils/markdown-preview-lines.ts';
+import { collectWikiLinkNoteIds, type PreviewTextOptions } from '#lib/utils/wiki-link-text.ts';
 
 type LinkingNote = { contentJson?: string | null; content?: string | null };
 

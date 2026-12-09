@@ -4,7 +4,7 @@ import { queueEntryCreate, queueEntryDelete, queueEntryUpdate, queueNoteCreate, 
 import { resolveHeldItem } from './outbox-resolve';
 import { cachedEntry, contractInfo, knownNotes, searchCachedNotes, titlesFromCache, weeksFromCache } from './offline-reads';
 import { emptyOutboxState, type NoteUpdateItem } from './outbox-types';
-import type { NoteDetail, NoteSummary, TimeEntryDisplay, WeekData } from '$lib/services/types';
+import type { NoteDetail, NoteSummary, TimeEntryDisplay, WeekData } from '#lib/services/types.ts';
 
 const NOW = '2026-11-04T10:00:00.000Z';
 

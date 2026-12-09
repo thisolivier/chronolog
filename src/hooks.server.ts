@@ -1,19 +1,19 @@
-import { auth } from '$lib/server/auth';
-import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { building } from '$app/environment';
 import { redirect } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit';
-import { getServerEnvironment } from '$lib/server/env';
-import { ensureAppUser } from '$lib/server/db/queries/app-user';
-import { clientIpAddress, enforceDeviceGate, isGateExemptPath } from '$lib/server/device-gate/gate';
-import { apiError, normalizeApiErrorResponse } from '$lib/server/api-errors';
-import { readBearerToken } from '$lib/server/auth-tokens/token-format';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { auth } from '#lib/server/auth.ts';
+import { svelteKitHandler } from 'better-auth/svelte-kit';
+import { building } from '$app/env';
+import { getServerEnvironment } from '#lib/server/env.ts';
+import { ensureAppUser } from '#lib/server/db/queries/app-user.ts';
+import { clientIpAddress, enforceDeviceGate, isGateExemptPath } from '#lib/server/device-gate/gate.ts';
+import { apiError, normalizeApiErrorResponse } from '#lib/server/api-errors.ts';
+import { readBearerToken } from '#lib/server/auth-tokens/token-format.ts';
 import {
 	authFailureLimiter,
 	authenticateBearer,
 	isLimitedAuthPath,
 	rateLimitedResponse
-} from '$lib/server/auth-tokens/bearer';
+} from '#lib/server/auth-tokens/bearer.ts';
 
 // Fail fast at server boot when required secrets are missing (no-op during build).
 const serverEnvironment = getServerEnvironment();

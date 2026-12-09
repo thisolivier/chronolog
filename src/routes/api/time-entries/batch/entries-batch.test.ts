@@ -5,10 +5,10 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { database, noteTimeEntries, timeEntries } from '$lib/server/db';
-import { createNoteForUser, deleteNoteForUser } from '$lib/server/db/queries/notes';
-import { getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
-import { callBatch, removeBatchFixture, seedBatchFixture, type BatchFixture } from '$lib/server/batch/batch-test-fixture';
+import { database, noteTimeEntries, timeEntries } from '#lib/server/db/index.ts';
+import { createNoteForUser, deleteNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
+import { callBatch, removeBatchFixture, seedBatchFixture, type BatchFixture } from '#lib/server/batch/batch-test-fixture.ts';
 import * as batchRoute from './+server';
 
 let fixture: BatchFixture;

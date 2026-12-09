@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { getDataService } from '$lib/services/context';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { getDataService } from '#lib/services/context.ts';
 	import { tick } from 'svelte';
-	import TimerWidget from '$lib/components/timer/TimerWidget.svelte';
+	import TimerWidget from '#lib/components/timer/TimerWidget.svelte';
 	import SidebarClientGroup from './SidebarClientGroup.svelte';
 	import SidebarArchivedSection from './SidebarArchivedSection.svelte';
 	import SidebarUtilityLinks from './SidebarUtilityLinks.svelte';
-	import { CLIENTS_SETTINGS_HREF } from '$lib/components/onboarding/first-run';
-	import { NOTES_CHANGED_EVENT } from '$lib/services/notes-changed-event';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { CLIENTS_SETTINGS_HREF } from '#lib/components/onboarding/first-run.ts';
+	import { NOTES_CHANGED_EVENT } from '#lib/services/notes-changed-event.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 	import { browserLocalStorage } from './archived-section-state';
 	import { readCollapsedClientIds, withClientCollapsed, writeCollapsedClientIds } from './client-collapse-state';
 	import { ClientReorderController } from './client-reorder.svelte';

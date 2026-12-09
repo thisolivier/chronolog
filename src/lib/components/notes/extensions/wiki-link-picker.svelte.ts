@@ -15,10 +15,10 @@ import { mount, tick, unmount } from 'svelte';
 import type { Editor } from '@tiptap/core';
 import { exitSuggestion, type SuggestionKeyDownProps, type SuggestionProps } from '@tiptap/suggestion';
 import type { PluginKey } from '@tiptap/pm/state';
-import LinkPicker from '$lib/components/search/LinkPicker.svelte';
-import { createLinkPickerSearch, type LinkPickerSearch } from '$lib/components/search/link-picker-search.svelte';
-import { placeLinkPicker } from '$lib/components/search/link-picker-placement';
-import type { LinkPickerItem } from '$lib/components/search/link-targets';
+import LinkPicker from '#lib/components/search/LinkPicker.svelte';
+import { createLinkPickerSearch, type LinkPickerSearch } from '#lib/components/search/link-picker-search.svelte.ts';
+import { placeLinkPicker } from '#lib/components/search/link-picker-placement.ts';
+import type { LinkPickerItem } from '#lib/components/search/link-targets.ts';
 
 export type WikiLinkPickerCommand = { noteId: string; label: string };
 

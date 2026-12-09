@@ -3,10 +3,10 @@
  * draft (it kept a contract) or the browser's pending timer (no contract: source map §a6). These
  * functions finish it through the ordinary timer paths; `split-session.svelte.ts` calls them.
  */
-import type { DataService } from '$lib/services/data-service';
-import { captureKeyFor, intervalKeyFor } from '$lib/stores/capture-draft';
-import { captureDraft } from '$lib/stores/capture-draft.svelte';
-import { formatDurationInput } from '$lib/utils/duration';
+import type { DataService } from '#lib/services/data-service.ts';
+import { captureKeyFor, intervalKeyFor } from '#lib/stores/capture-draft.ts';
+import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
+import { formatDurationInput } from '#lib/utils/duration.ts';
 import { cascadeIdForSave } from './ontology-cascade';
 import { clearPendingTimer, writePendingTimer } from './pending-timer';
 import { localDateOf, localTimeOf, momentFromLocal, partMinutes, type SplitContent } from './split-times';

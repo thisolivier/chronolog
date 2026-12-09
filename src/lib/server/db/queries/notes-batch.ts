@@ -11,11 +11,11 @@
  */
 
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { clients, contracts, notes } from '$lib/server/db';
-import { decryptNullable, encryptNullable } from '$lib/server/crypto/server-cipher';
+import { clients, contracts, notes } from '#lib/server/db/index.ts';
+import { decryptNullable, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
 import { getNextNoteId, noteIdDate, NoteConflictError, type NoteClock } from './notes';
 import { calculateWordCountFromMarkdown } from './note-word-count';
-import type { BatchTransaction } from '$lib/server/batch/run-batch';
+import type { BatchTransaction } from '#lib/server/batch/run-batch.ts';
 
 type NoteRow = typeof notes.$inferSelect;
 

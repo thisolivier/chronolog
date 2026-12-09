@@ -53,12 +53,12 @@ Times are local wall clock; `expectedStartedAt` and `boundary` are `YYYY-MM-DDTH
   which saved entry a run from the start to now overlaps (zero-length entries ignored).
 - `start-guard.ts` -- applies the rules for a user (reads the entries, builds the 409 message
   naming "Client / Contract HH:MM–HH:MM on date"); `runEnd` checks a stopped timer's start..end.
-  DB access is in `$lib/server/db/queries/timer-start.ts`.
+  DB access is in `#lib/server/db/queries/timer-start.ts`.
 - `timer-moments.ts` -- pure: `YYYY-MM-DDTHH:MM[:SS]` moments, a draft's start and end (end before
   start = next day), where a split boundary may fall, how far a stopped start may move.
 - `split-request.ts` -- pure reading of the split body. `expected-start.ts` -- the optional
   `expectedStartedAt` of save, discard and PATCH.
-- DB: `$lib/server/db/queries/timer-draft.ts` (locked, draft-only save and discard) and
+- DB: `#lib/server/db/queries/timer-draft.ts` (locked, draft-only save and discard) and
   `timer-split.ts` (the split transaction and its replay).
 
 Tests: `timer-start-rules.test.ts`, `timer-moments.test.ts`, `split-request.test.ts` (pure),

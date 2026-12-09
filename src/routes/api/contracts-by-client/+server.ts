@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { listContractsByClientWithNoteCount } from '$lib/server/db/queries/contracts';
+import { listContractsByClientWithNoteCount } from '#lib/server/db/queries/contracts.ts';
 
 /**
  * GET /api/contracts-by-client

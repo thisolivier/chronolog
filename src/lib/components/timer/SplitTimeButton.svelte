@@ -6,8 +6,8 @@
 	Also on a saved entry's row in the time review (`revealOnHover`, like the row's other actions).
 -->
 <script lang="ts">
-	import { connectivity } from '$lib/stores/connectivity.svelte';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
+	import { connectivity } from '#lib/stores/connectivity.svelte.ts';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
 
 	let {
 		onSplit = undefined,

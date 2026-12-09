@@ -4,8 +4,8 @@
  * encrypted at rest, so the order is worked out in memory and written back as 0..n-1.
  */
 import { and, eq, sql } from 'drizzle-orm';
-import { database, clients } from '$lib/server/db';
-import { decryptText } from '$lib/server/crypto/server-cipher';
+import { database, clients } from '#lib/server/db/index.ts';
+import { decryptText } from '#lib/server/crypto/server-cipher.ts';
 
 type Transaction = Parameters<Parameters<typeof database.transaction>[0]>[0];
 

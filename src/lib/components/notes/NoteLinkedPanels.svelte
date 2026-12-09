@@ -9,7 +9,7 @@
 	import NoteBacklinks from './NoteBacklinks.svelte';
 	import LinkedTimeEntries from './LinkedTimeEntries.svelte';
 	import AttachmentList from './AttachmentList.svelte';
-	import type { Backlink } from '$lib/services/types';
+	import type { Backlink } from '#lib/services/types.ts';
 
 	let {
 		noteId,

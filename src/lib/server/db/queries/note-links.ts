@@ -1,9 +1,9 @@
 import { and, eq, inArray, isNull } from 'drizzle-orm';
-import { database, notes, contracts } from '$lib/server/db';
-import { noteLinks } from '$lib/server/db/schema/note-links';
+import { database, notes, contracts } from '#lib/server/db/index.ts';
+import { noteLinks } from '#lib/server/db/schema/note-links.ts';
 import { parseWikiLinks } from './wiki-link-parser';
-import { decryptNullable } from '$lib/server/crypto/server-cipher';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
+import { decryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
 
 export { parseWikiLinks } from './wiki-link-parser';
 

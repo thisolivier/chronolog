@@ -3,7 +3,7 @@
  * lists the identity fields that held query words the record's own text lacks (`matchedContext`);
  * a hit that matched only there has no highlighted excerpt, so the row names the reason instead.
  */
-import type { ContextField } from '$lib/search/record-matcher';
+import type { ContextField } from '#lib/search/record-matcher.ts';
 
 type ReasonSource = {
 	matchedIn: string;

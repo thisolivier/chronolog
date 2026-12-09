@@ -8,8 +8,8 @@
 -->
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
-	import { getDataService } from '$lib/services/context';
-	import type { ContractOption } from '$lib/services/types';
+	import { getDataService } from '#lib/services/context.ts';
+	import type { ContractOption } from '#lib/services/types.ts';
 
 	interface Props {
 		/** null while the note is an unsaved draft (Move and Export are then unavailable) */

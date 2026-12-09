@@ -3,7 +3,7 @@
  * and iOS (Ctrl elsewhere), and Alt+Left / Alt+Right everywhere. Never while typing: a text
  * field or the note editor keeps those keys (Alt+Left moves by word there).
  */
-import { isApplePlatform } from '$lib/components/find/shortcuts';
+import { isApplePlatform } from '#lib/components/find/shortcuts.ts';
 
 export type HistoryDirection = 'back' | 'forward';
 

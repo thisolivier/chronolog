@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { isOfflineError } from '$lib/offline/replay-transport';
+	import { isOfflineError } from '#lib/offline/replay-transport.ts';
 	import { startChangeResultFromError, type StartChangeResult } from './timer-start-edit';
 	import TimerCompletionForm from './TimerCompletionForm.svelte';
 	import TimerRunningPanel from './TimerRunningPanel.svelte';
 	import AddTimeEntryModal from './AddTimeEntryModal.svelte';
-	import { getDataService } from '$lib/services/context';
-	import { getTimerStateContext } from '$lib/stores/timer-state.svelte';
+	import { getDataService } from '#lib/services/context.ts';
+	import { getTimerStateContext } from '#lib/stores/timer-state.svelte.ts';
 	import {
 		calculateElapsedFromStartTime,
 		secondsBetweenTimes,
 		type TimerSaveData
 	} from './timer-api';
 	import { clearPendingTimer, readPendingTimer, writePendingTimer } from './pending-timer';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
 	import { tick, untrack } from 'svelte';
 	import { formatContractLabel } from './contract-label';
 	import { localDateString, localTimeString } from './local-date';
@@ -28,14 +28,14 @@
 	import { reconcileOnLoad } from './split-reconcile';
 	import SplitTimeOverlay from './SplitTimeOverlay.svelte';
 	import TimerIdentityHeader from './TimerIdentityHeader.svelte';
-	import { captureDraft } from '$lib/stores/capture-draft.svelte';
-	import { captureKeyFor, intervalKeyFor } from '$lib/stores/capture-draft';
-	import { formatDurationInput } from '$lib/utils/duration';
+	import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
+	import { captureKeyFor, intervalKeyFor } from '#lib/stores/capture-draft.ts';
+	import { formatDurationInput } from '#lib/utils/duration.ts';
 	import { readTimerCompact, writeTimerCompact } from './timer-compact-preference';
-	import { dispatchTimeEntrySaved } from '$lib/components/weekly/time-entry-events';
-	import { getWeekDates } from '$lib/utils/iso-week';
-	import type { ContractOption } from '$lib/services/types';
-	import { appendWikiLinkToDescription } from '$lib/components/weekly/attach-note';
+	import { dispatchTimeEntrySaved } from '#lib/components/weekly/time-entry-events.ts';
+	import { getWeekDates } from '#lib/utils/iso-week.ts';
+	import type { ContractOption } from '#lib/services/types.ts';
+	import { appendWikiLinkToDescription } from '#lib/components/weekly/attach-note.ts';
 
 	let {
 		placement = 'sidebar',

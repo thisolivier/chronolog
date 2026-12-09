@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getNoteForUser, restoreNoteForUser } from '$lib/server/db/queries/notes';
-import { apiError } from '$lib/server/api-errors';
+import { getNoteForUser, restoreNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 
 /**
  * POST /api/notes/[noteId]/restore  (sprint 037-CL)

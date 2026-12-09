@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getDataService } from '$lib/services/context';
-	import type { AttachmentSummary } from '$lib/services/types';
+	import { getDataService } from '#lib/services/context.ts';
+	import type { AttachmentSummary } from '#lib/services/types.ts';
 	import { buildChronologUrl } from './extensions/attachment-resolver.js';
 	import { openAttachment } from './extensions/attachment-link.js';
 

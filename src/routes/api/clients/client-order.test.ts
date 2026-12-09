@@ -6,8 +6,8 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { inArray } from 'drizzle-orm';
-import { database, clients, contracts, users } from '$lib/server/db';
-import { createClient, listClientsForUser, setClientArchived } from '$lib/server/db/queries/clients';
+import { database, clients, contracts, users } from '#lib/server/db/index.ts';
+import { createClient, listClientsForUser, setClientArchived } from '#lib/server/db/queries/clients.ts';
 import * as reorderRoute from './reorder/+server';
 import * as clientRoute from './[id]/+server';
 import * as contractsByClientRoute from '../contracts-by-client/+server';

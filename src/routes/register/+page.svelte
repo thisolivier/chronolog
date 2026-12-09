@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { authClient } from '$lib/auth-client';
+	import { authClient } from '#lib/auth-client.ts';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 
@@ -49,9 +49,9 @@
 				return;
 			}
 
-			// Better Auth signs the new user in: /login redirects to the app, and invalidateAll
+			// Better Auth signs the new user in: /login redirects to the app, and refreshAll
 			// re-runs the root layout's load so its data carries the user
-			goto('/login', { invalidateAll: true });
+			goto('/login', { refreshAll: true });
 		} catch (_error) {
 			errorMessage = 'An unexpected error occurred. Please try again.';
 			isLoading = false;

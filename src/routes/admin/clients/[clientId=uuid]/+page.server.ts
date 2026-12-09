@@ -1,14 +1,14 @@
 import { error, fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import { getClientForUser, updateClient } from '$lib/server/db/queries/clients';
+import { getClientForUser, updateClient } from '#lib/server/db/queries/clients.ts';
 import {
 	listContractsForClient,
 	createContract,
 	updateContract,
 	getContractForClient,
 	setContractArchived
-} from '$lib/server/db/queries/contracts';
-import { deleteContractWithReassignment, getContractUsage } from '$lib/server/db/queries/safe-deletion';
+} from '#lib/server/db/queries/contracts.ts';
+import { deleteContractWithReassignment, getContractUsage } from '#lib/server/db/queries/safe-deletion.ts';
 import {
 	archiveMessage,
 	deletionMessage,
@@ -16,7 +16,7 @@ import {
 	isUniqueViolation,
 	readUuidField,
 	requireUser
-} from '$lib/server/admin-actions';
+} from '#lib/server/admin-actions.ts';
 
 const EMPTY_USAGE = { timeEntryCount: 0, totalMinutes: 0, noteCount: 0 };
 const GONE = 'That contract no longer exists. Reload the page.';

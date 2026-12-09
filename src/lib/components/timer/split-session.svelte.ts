@@ -9,10 +9,10 @@
  * part through stop, save, discard or resume (`split-remainder.ts`). Rules: `split-rules.ts`;
  * times: `split-times.ts`.
  */
-import type { DataService } from '$lib/services/data-service';
-import type { SplitPartContent, SplitTimerInput, SplitTimerResult } from '$lib/services/types';
-import { captureDraft } from '$lib/stores/capture-draft.svelte';
-import { dispatchTimeEntrySaved } from '$lib/components/weekly/time-entry-events';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { SplitPartContent, SplitTimerInput, SplitTimerResult } from '#lib/services/types.ts';
+import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
+import { dispatchTimeEntrySaved } from '#lib/components/weekly/time-entry-events.ts';
 import { announceCaptureChange } from './timer-widget-registry.svelte';
 import { cascadeIdForSave } from './ontology-cascade';
 import { writePendingTimer } from './pending-timer';

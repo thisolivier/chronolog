@@ -9,11 +9,11 @@ import {
 	workTypes,
 	notes,
 	timeEntries
-} from '$lib/server/db';
+} from '#lib/server/db/index.ts';
 import { createClient, listClientsForUser } from './clients';
 import { createContract, listContractsWithClientForUser, setContractArchived } from './contracts';
 import { createTimeEntry } from './time-entries';
-import { decryptNullable } from '$lib/server/crypto/server-cipher';
+import { decryptNullable } from '#lib/server/crypto/server-cipher.ts';
 import { createNoteForUser, getNoteForUser } from './notes';
 import {
 	deleteClientWithReassignment,

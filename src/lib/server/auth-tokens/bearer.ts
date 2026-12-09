@@ -8,8 +8,8 @@
  */
 
 import type { RequestEvent } from '@sveltejs/kit';
-import { apiError } from '$lib/server/api-errors';
-import { ensureAppUser } from '$lib/server/db/queries/app-user';
+import { apiError } from '#lib/server/api-errors.ts';
+import { ensureAppUser } from '#lib/server/db/queries/app-user.ts';
 import { createFailureLimiter } from './failure-limiter';
 import { getAuthUserById, resolveApiToken } from './token-store';
 

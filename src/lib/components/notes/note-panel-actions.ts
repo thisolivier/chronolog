@@ -4,7 +4,7 @@
  * the two exports. Each works on the panel's `NotePanelState` and reports problems through
  * `showMessage` (the header's transient message).
  */
-import type { ContractOption } from '$lib/services/types';
+import type { ContractOption } from '#lib/services/types.ts';
 import { buildChronologUrl } from './extensions/attachment-resolver.js';
 import { exportAsMarkdown } from './note-export';
 import { printNote } from './note-print';
@@ -18,7 +18,7 @@ import { showTrashToast } from './note-trash-toast.svelte';
 import { ensureNoteExists } from './note-editor-session';
 import type { NotePanelState } from './note-panel-state.svelte';
 import type { useNoteNavigation } from './note-navigation';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
 
 export type PanelActionContext = {
 	panel: NotePanelState;

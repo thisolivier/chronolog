@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { startTimer, getRunningTimer } from '$lib/server/db/queries/time-entries';
+import { startTimer, getRunningTimer } from '#lib/server/db/queries/time-entries.ts';
 import { readLocalDate, readLocalTime } from '../local-clock';
-import { readJsonObject } from '$lib/server/api-request';
+import { readJsonObject } from '#lib/server/api-request.ts';
 import { entryReferenceProblem } from '../../time-entries/entry-input';
 import { checkTimerStart } from '../start-guard';
 

@@ -1,8 +1,8 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { searchNotesForUser } from '$lib/server/db/queries/notes';
-import { DEFAULT_NOTE_SEARCH_LIMIT } from '$lib/server/db/queries/note-search';
-import { apiError } from '$lib/server/api-errors';
+import { searchNotesForUser } from '#lib/server/db/queries/notes.ts';
+import { DEFAULT_NOTE_SEARCH_LIMIT } from '#lib/server/db/queries/note-search.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 
 const MAX_LIMIT = 50;
 /** Longest query accepted (from `fix/time-entry-search-input-validation`, sprint 029-CL). */

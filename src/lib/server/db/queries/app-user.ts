@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm';
-import { database } from '$lib/server/db';
-import { users } from '$lib/server/db/schema/users';
-import { clients } from '$lib/server/db/schema/clients';
-import { contracts } from '$lib/server/db/schema/contracts';
-import { encryptText } from '$lib/server/crypto/server-cipher';
-import { tileIndexForContract } from '$lib/components/identity/tile-library';
+import { database } from '#lib/server/db/index.ts';
+import { users } from '#lib/server/db/schema/users.ts';
+import { clients } from '#lib/server/db/schema/clients.ts';
+import { contracts } from '#lib/server/db/schema/contracts.ts';
+import { encryptText } from '#lib/server/crypto/server-cipher.ts';
+import { tileIndexForContract } from '#lib/components/identity/tile-library.ts';
 
 /**
  * In-memory cache of user IDs that have been confirmed to exist in the app

@@ -2,8 +2,8 @@
  * Pure helpers for TotalTimeModal (sprint 065-TT, layout r1 in 066-TR): the quick date ranges,
  * which one the current range matches, the contract list order and the result's display state.
  */
-import { getMondayOfWeek, getSundayOfWeek, isoWeekNumber } from '$lib/utils/iso-week';
-import type { ContractsByClientResult, TotalTimeResult } from '$lib/services/types';
+import { getMondayOfWeek, getSundayOfWeek, isoWeekNumber } from '#lib/utils/iso-week.ts';
+import type { ContractsByClientResult, TotalTimeResult } from '#lib/services/types.ts';
 
 /** Inclusive bounds as the date inputs hold them: `''` is open-ended */
 export type DateRange = { from: string; to: string };

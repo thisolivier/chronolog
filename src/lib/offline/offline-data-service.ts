@@ -9,9 +9,9 @@
  * requests are not queued either; timer split and resume (sprint 056-DR) fail offline with a
  * clear "not available offline" error (`online-only.ts`).
  */
-import { FetchDataService } from '$lib/services/fetch-data-service';
-import { cachedReadsStartingWith, peekCachedRead } from '$lib/services/fetch-helpers';
-import { connectivity } from '$lib/stores/connectivity.svelte';
+import { FetchDataService } from '#lib/services/fetch-data-service.ts';
+import { cachedReadsStartingWith, peekCachedRead } from '#lib/services/fetch-helpers.ts';
+import { connectivity } from '#lib/stores/connectivity.svelte.ts';
 import type {
 	CreateNoteInput,
 	CreateTimeEntryInput,
@@ -33,7 +33,7 @@ import type {
 	WeekData,
 	TotalTimeRequest,
 	TotalTimeResult
-} from '$lib/services/types';
+} from '#lib/services/types.ts';
 import { outbox } from './outbox-store.svelte';
 import {
 	newTempId,
@@ -49,7 +49,7 @@ import { isTempId, type NoteCreateItem, type NoteFieldValues } from './outbox-ty
 import { findQueuedNoteCreate, noteDetailFromCreate, previewLines, projectNoteDetail, projectNoteSummaries, projectWeeks } from './outbox-projection';
 import { cachedEntry, entryDisplayNames, knownNotes, searchCachedNotes, titlesFromCache, weeksFromCache, type CachedRead } from './offline-reads';
 import { isOfflineError } from './replay-transport';
-import { compareRanked, matchNote, parseSearchQuery } from '$lib/search/record-matcher';
+import { compareRanked, matchNote, parseSearchQuery } from '#lib/search/record-matcher.ts';
 import { scheduleReplay, substituteExpectedUpdatedAt } from './offline-session.svelte';
 import { QUEUED_ENTRY_SPLIT_MESSAGE, runOnlineOnly } from './online-only';
 

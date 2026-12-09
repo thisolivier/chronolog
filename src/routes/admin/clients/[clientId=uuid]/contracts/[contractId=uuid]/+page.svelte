@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import AdminBreadcrumb from '$lib/components/admin/AdminBreadcrumb.svelte';
-	import DeliverableCard from '$lib/components/admin/DeliverableCard.svelte';
-	import FormFeedback from '$lib/components/admin/FormFeedback.svelte';
-	import { escapeCancels, closeOnSuccess } from '$lib/components/admin/form-enhancers';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import TilePicker from '$lib/components/identity/TilePicker.svelte';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import AdminBreadcrumb from '#lib/components/admin/AdminBreadcrumb.svelte';
+	import DeliverableCard from '#lib/components/admin/DeliverableCard.svelte';
+	import FormFeedback from '#lib/components/admin/FormFeedback.svelte';
+	import { escapeCancels, closeOnSuccess } from '#lib/components/admin/form-enhancers.ts';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import TilePicker from '#lib/components/identity/TilePicker.svelte';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 
 	let { data, form } = $props();
 

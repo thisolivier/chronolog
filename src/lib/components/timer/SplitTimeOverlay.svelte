@@ -10,12 +10,12 @@
 	the tray's Stop is the right card's (freeze the live end). Closed, the overlay is unmounted.
 -->
 <script lang="ts">
-	import WikiLinkRenderer from '$lib/components/weekly/WikiLinkRenderer.svelte';
+	import WikiLinkRenderer from '#lib/components/weekly/WikiLinkRenderer.svelte';
 	import { untrack } from 'svelte';
-	import { getDataService } from '$lib/services/context';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { formatMinutes } from '$lib/utils/duration';
-	import type { ContractOption } from '$lib/services/types';
+	import { getDataService } from '#lib/services/context.ts';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { formatMinutes } from '#lib/utils/duration.ts';
+	import type { ContractOption } from '#lib/services/types.ts';
 	import { formatContractLabel } from './contract-label';
 	import type { OntologyCascade } from './ontology-cascade.svelte';
 	import SplitContentFields from './SplitContentFields.svelte';

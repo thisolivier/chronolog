@@ -7,8 +7,8 @@
 	above the first day; no capture buttons, the header pill and home widget give timer access).
 -->
 <script lang="ts">
-	import { getMondayOfWeek, isoWeekNumber } from '$lib/utils/iso-week';
-	import { formatMinutes, formatMinutesCompact } from '$lib/utils/duration';
+	import { getMondayOfWeek, isoWeekNumber } from '#lib/utils/iso-week.ts';
+	import { formatMinutes, formatMinutesCompact } from '#lib/utils/duration.ts';
 	import WeekStatusMenu from './WeekStatusMenu.svelte';
 	import { computeColorSegments, type WeekStripDayEntry as DayEntry } from './week-strip-segments';
 	import { formatStripDay, formatWeekSpan, neighbourWeekNumbers } from './week-labels';

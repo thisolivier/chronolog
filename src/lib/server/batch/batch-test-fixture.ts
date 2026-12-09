@@ -5,11 +5,11 @@
  * directly against the dev database.
  */
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, notes, timeEntries, users } from '$lib/server/db';
-import { createClient } from '$lib/server/db/queries/clients';
-import { createContract } from '$lib/server/db/queries/contracts';
-import { createDeliverable } from '$lib/server/db/queries/deliverables';
-import { createWorkType } from '$lib/server/db/queries/work-types';
+import { database, clients, contracts, notes, timeEntries, users } from '#lib/server/db/index.ts';
+import { createClient } from '#lib/server/db/queries/clients.ts';
+import { createContract } from '#lib/server/db/queries/contracts.ts';
+import { createDeliverable } from '#lib/server/db/queries/deliverables.ts';
+import { createWorkType } from '#lib/server/db/queries/work-types.ts';
 
 export type BatchFixture = Awaited<ReturnType<typeof seedBatchFixture>>;
 type AnyHandler = (event: never) => Response | Promise<Response>;

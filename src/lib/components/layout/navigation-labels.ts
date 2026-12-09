@@ -2,10 +2,10 @@
  * Human labels for workspace places: the phone's "← Back" names where it goes, and the phone
  * title bar names where you are (sprint 027-CL, journey review rule 4).
  */
-import { parseWorkspacePath, TRASH_PATH, type WorkspaceRoute } from '$lib/stores/navigation-routes';
-import { contractDirectory } from '$lib/stores/contract-directory.svelte';
-import { getCachedNoteTitle } from '$lib/components/notes/note-titles.svelte';
-import { isoWeekNumber } from '$lib/utils/iso-week';
+import { parseWorkspacePath, TRASH_PATH, type WorkspaceRoute } from '#lib/stores/navigation-routes.ts';
+import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
+import { getCachedNoteTitle } from '#lib/components/notes/note-titles.svelte.ts';
+import { isoWeekNumber } from '#lib/utils/iso-week.ts';
 
 const MAX_LABEL_LENGTH = 24;
 

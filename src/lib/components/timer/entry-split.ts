@@ -18,7 +18,7 @@ import {
 	type SplitContent,
 	type SplitTimes
 } from './split-times';
-import type { SplitTimeEntryInput } from '$lib/services/types';
+import type { SplitTimeEntryInput } from '#lib/services/types.ts';
 
 export type SplittableEntry = {
 	id: string;

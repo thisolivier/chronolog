@@ -12,10 +12,10 @@
  */
 
 import { and, eq, inArray, isNull } from 'drizzle-orm';
-import { extractDescriptionLinks, reconcileLinks } from '$lib/utils/reconcile-description-links';
-import { noteTimeEntries, notes, timeEntries } from '$lib/server/db';
-import { decryptNullable, encryptNullable } from '$lib/server/crypto/server-cipher';
-import type { BatchTransaction } from '$lib/server/batch/run-batch';
+import { extractDescriptionLinks, reconcileLinks } from '#lib/utils/reconcile-description-links.ts';
+import { noteTimeEntries, notes, timeEntries } from '#lib/server/db/index.ts';
+import { decryptNullable, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import type { BatchTransaction } from '#lib/server/batch/run-batch.ts';
 
 export type NewTimeEntry = {
 	userId: string;

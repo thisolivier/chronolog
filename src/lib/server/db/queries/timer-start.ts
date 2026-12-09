@@ -4,8 +4,8 @@
  * The rules themselves are in `src/routes/api/timer/timer-start-rules.ts`.
  */
 import { and, between, eq, isNotNull, isNull } from 'drizzle-orm';
-import { database, timeEntries } from '$lib/server/db';
-import { decryptNullable } from '$lib/server/crypto/server-cipher';
+import { database, timeEntries } from '#lib/server/db/index.ts';
+import { decryptNullable } from '#lib/server/crypto/server-cipher.ts';
 
 /** The user's saved (non-draft) entries dated `fromDate`..`toDate`, with their times. */
 export async function listTimedEntriesBetween(userId: string, fromDate: string, toDate: string) {

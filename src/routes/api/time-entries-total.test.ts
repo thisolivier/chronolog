@@ -3,13 +3,13 @@
  * an optional inclusive date range and a contract selection (handler called against the dev database).
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { createTimeEntry } from '$lib/server/db/queries/time-entries';
+import { createTimeEntry } from '#lib/server/db/queries/time-entries.ts';
 import {
 	removeEntryReferenceFixture,
 	seedEntryReferenceFixture,
 	type EntryReferenceFixture
-} from '$lib/server/db/queries/entry-reference-fixture';
-import { database, timeEntries } from '$lib/server/db';
+} from '#lib/server/db/queries/entry-reference-fixture.ts';
+import { database, timeEntries } from '#lib/server/db/index.ts';
 import * as totalRoute from './time-entries/total/+server';
 
 let fixture: EntryReferenceFixture;

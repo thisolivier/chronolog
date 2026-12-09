@@ -12,7 +12,7 @@ import {
 } from './outbox-queue';
 import { emptyOutboxState, isTempId, type NoteUpdateItem } from './outbox-types';
 import { applyOutboxChange, loadOutboxState, MemoryStorage, OutboxFullError } from './outbox-storage';
-import type { TimeEntryDisplay } from '$lib/services/types';
+import type { TimeEntryDisplay } from '#lib/services/types.ts';
 
 const NOW = '2026-11-04T10:00:00.000Z';
 

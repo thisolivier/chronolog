@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { revokeApiToken } from '$lib/server/auth-tokens/token-store';
+import { apiError } from '#lib/server/api-errors.ts';
+import { revokeApiToken } from '#lib/server/auth-tokens/token-store.ts';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
