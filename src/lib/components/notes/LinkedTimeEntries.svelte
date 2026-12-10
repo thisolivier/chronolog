@@ -10,12 +10,12 @@
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { getDataService } from '$lib/services/context';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
+	import { getDataService } from '#lib/services/context.ts';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
 	import { useNoteNavigation } from './note-navigation';
 	import LinkedTimeEntryRow from './LinkedTimeEntryRow.svelte';
-	import type { LinkedTimeEntryDisplay } from '$lib/services/types';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import type { LinkedTimeEntryDisplay } from '#lib/services/types.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 
 	interface Props {
 		noteId: string;

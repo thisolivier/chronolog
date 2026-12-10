@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { readJsonObject, readRequestTimezone } from '$lib/server/api-request';
-import { batchResponse, readBatchBody, runBatch } from '$lib/server/batch/run-batch';
+import { readJsonObject, readRequestTimezone } from '#lib/server/api-request.ts';
+import { batchResponse, readBatchBody, runBatch } from '#lib/server/batch/run-batch.ts';
 import { processNoteItem } from './note-batch-item';
 
 const MAX_NOTE_BATCH_ITEMS = 200;

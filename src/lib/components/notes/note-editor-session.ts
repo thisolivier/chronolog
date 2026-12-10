@@ -6,15 +6,15 @@
  * draft keeps its editor when the note gets created on its first save.
  */
 import type { NoteSaveData } from './NoteEditor.svelte';
-import type { NoteDetail } from '$lib/services/types';
-import type { DataService } from '$lib/services/data-service';
-import type { NavigationContext } from '$lib/stores/navigation.svelte';
+import type { NoteDetail } from '#lib/services/types.ts';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { NavigationContext } from '#lib/stores/navigation.svelte.ts';
 import { trackNoteSave, type SaveStatus, type PersistOptions } from './note-autosave';
 import { endNoteDraft } from './note-draft.svelte';
 import { dispatchNoteEvent } from './note-events';
 import { cachedTitlePreviewOptions, getCachedNoteTitle, rememberNoteTitle } from './note-titles.svelte';
-import { extractPreviewLines } from '$lib/utils/extract-preview-lines';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
+import { extractPreviewLines } from '#lib/utils/extract-preview-lines.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
 
 export type EditorSession = {
 	key: string;

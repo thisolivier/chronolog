@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createClient, listClientsForUser, nextClientColorIndex } from '$lib/server/db/queries/clients';
-import { isUniqueViolation } from '$lib/server/admin-actions';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
-import { CLIENT_COLORS, isValidClientColorIndex } from '$lib/utils/client-colors';
+import { createClient, listClientsForUser, nextClientColorIndex } from '#lib/server/db/queries/clients.ts';
+import { isUniqueViolation } from '#lib/server/admin-actions.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { CLIENT_COLORS, isValidClientColorIndex } from '#lib/utils/client-colors.ts';
 import {
 	clientJson,
 	duplicateShortCode,

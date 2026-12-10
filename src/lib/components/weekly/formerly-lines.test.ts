@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { splitFormerlyLines } from './formerly-lines';
-import { appendFormerlyLine } from '$lib/server/db/queries/formerly-line';
+import { appendFormerlyLine } from '#lib/server/db/queries/formerly-line.ts';
 
 describe('splitFormerlyLines', () => {
 	it('separates the line appendFormerlyLine adds', () => {

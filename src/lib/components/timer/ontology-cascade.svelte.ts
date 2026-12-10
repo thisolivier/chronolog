@@ -31,7 +31,7 @@ import {
 	type CascadeLevelState,
 	type CascadeOption
 } from './ontology-cascade';
-import type { ContractOption, DeliverableOption, WorkTypeOption } from '$lib/services/types';
+import type { ContractOption, DeliverableOption, WorkTypeOption } from '#lib/services/types.ts';
 
 export interface CascadeSelection {
 	contractId: string;

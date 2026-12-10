@@ -4,8 +4,8 @@
  * never counted, as in the weekly view. Used by `GET /api/time-entries/total`.
  */
 import { and, eq, gte, inArray, lte, sql, type SQL } from 'drizzle-orm';
-import { database, timeEntries, contracts, clients } from '$lib/server/db';
-import { decryptText } from '$lib/server/crypto/server-cipher';
+import { database, timeEntries, contracts, clients } from '#lib/server/db/index.ts';
+import { decryptText } from '#lib/server/crypto/server-cipher.ts';
 
 /** `'all'` is every contract the user has; an empty list is no contracts (a zero total). */
 export type TotalTimeContractSelection = 'all' | string[];

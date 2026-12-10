@@ -5,14 +5,14 @@
  * its ID is asked for, so unticking another contract takes off exactly that contract's minutes.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { createTimeEntry } from '$lib/server/db/queries/time-entries';
-import { createContract } from '$lib/server/db/queries/contracts';
-import { deleteContractWithReassignment } from '$lib/server/db/queries/safe-deletion';
+import { createTimeEntry } from '#lib/server/db/queries/time-entries.ts';
+import { createContract } from '#lib/server/db/queries/contracts.ts';
+import { deleteContractWithReassignment } from '#lib/server/db/queries/safe-deletion.ts';
 import {
 	removeEntryReferenceFixture,
 	seedEntryReferenceFixture,
 	type EntryReferenceFixture
-} from '$lib/server/db/queries/entry-reference-fixture';
+} from '#lib/server/db/queries/entry-reference-fixture.ts';
 import * as contractsByClientRoute from './contracts-by-client/+server';
 import * as totalRoute from './time-entries/total/+server';
 

@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { readJsonObject } from '$lib/server/api-request';
-import { getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
-import { splitSavedTimeEntry } from '$lib/server/db/queries/time-entry-split';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
+import { splitSavedTimeEntry } from '#lib/server/db/queries/time-entry-split.ts';
 import { entryReferenceProblem, UUID_PATTERN } from '../../entry-input';
 import { entrySplitIntervalProblem, entrySplitMinutes, readEntrySplitRequest } from '../../entry-split-request';
 import { draftEndMoment, draftStartMoment } from '../../../timer/timer-moments';

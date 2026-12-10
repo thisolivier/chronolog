@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
-import { createTimeEntryOnce, listTimeEntriesInRange } from '$lib/server/db/queries/time-entries';
-import { getNoteForUser, linkTimeEntryToNote } from '$lib/server/db/queries/notes';
-import { extractDescriptionLinks } from '$lib/utils/reconcile-description-links';
-import { apiError } from '$lib/server/api-errors';
-import { readClientRequestId, readJsonObject, requestTimezoneOrServer } from '$lib/server/api-request';
-import { clockTimeIn } from '$lib/utils/entry-order';
+import { createTimeEntryOnce, listTimeEntriesInRange } from '#lib/server/db/queries/time-entries.ts';
+import { getNoteForUser, linkTimeEntryToNote } from '#lib/server/db/queries/notes.ts';
+import { extractDescriptionLinks } from '#lib/utils/reconcile-description-links.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readClientRequestId, readJsonObject, requestTimezoneOrServer } from '#lib/server/api-request.ts';
+import { clockTimeIn } from '#lib/utils/entry-order.ts';
 import { entryReferenceProblem, isValidDate, readDurationFields, UUID_PATTERN } from './entry-input';
 import type { RequestHandler } from './$types';
 
@@ -15,7 +15,7 @@ const MAX_RANGE_DAYS = 366;
  *
  * Non-draft entries in an inclusive date range (at most 366 days), with contract, client,
  * deliverable and work type names. For machine clients; the UI uses the week-shaped endpoints.
- * Each day's entries are in day order (`$lib/utils/entry-order`, caller's `X-Timezone` / `?tz=`).
+ * Each day's entries are in day order (`#lib/utils/entry-order.ts`, caller's `X-Timezone` / `?tz=`).
  */
 export const GET: RequestHandler = async ({ url, request, locals }) => {
 	const currentUser = locals.user;

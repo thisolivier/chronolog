@@ -1,9 +1,9 @@
-/// <reference types="@sveltejs/kit" />
 /// <reference no-default-lib="true"/>
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
 /**
- * The app shell for offline reloads (sprint 045-CL). SvelteKit builds and registers this file.
+ * The app shell for offline reloads (sprint 045-CL). SvelteKit builds this file (a module worker
+ * since SvelteKit 3); the root layout registers it (`$lib/offline/service-worker-updates.ts`).
  *
  * - The built app (JS, CSS) and static files are cached at install, per version.
  * - Pages: network first; a signed-in page that loaded is kept, and offline a reload gets the same
@@ -19,15 +19,22 @@
  *
  * A new version waits until the page's "Update" asks it to take over (`SKIP_WAITING`).
  */
-import { build, files, version } from '$service-worker';
+import { self } from '$app/service-worker';
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
 
-const worker = self as unknown as ServiceWorkerGlobalScope;
+const worker = self;
 
 const SHELL_CACHE = `chronolog-shell-${version}`;
 const PAGE_CACHE = 'chronolog-pages';
 const RUNTIME_CACHE = 'chronolog-runtime';
 const LAST_PAGE_KEY = '/__chronolog-last-page__';
-const PRECACHED = new Set([...build, ...files]);
+/** A `$app/manifest` path is relative to the base path, which is where this worker is served */
+function absolutePathname(relativePath: string): string {
+	return new URL(relativePath, worker.location.href).pathname;
+}
+/** Vite's output and the `static` files */
+const PRECACHED = new Set([...immutable, ...assets].map((file) => absolutePathname(file.path)));
 const NEVER_KEPT_PAGES = ['/login', '/register', '/unlock'];
 /** Caches from the earlier generated (workbox) worker, which never worked with server rendering */
 const LEGACY_CACHE_PREFIXES = ['workbox-precache', 'api-cache', 'static-assets-cache'];

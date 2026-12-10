@@ -5,11 +5,11 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, notes, users } from '$lib/server/db';
-import { createNoteForUser, getNoteForUser } from '$lib/server/db/queries/notes';
+import { database, clients, contracts, notes, users } from '#lib/server/db/index.ts';
+import { createNoteForUser, getNoteForUser } from '#lib/server/db/queries/notes.ts';
 import * as noteRoute from './+server';
 import * as notesRoute from '../+server';
-import { localDateString } from '$lib/utils/local-calendar';
+import { localDateString } from '#lib/utils/local-calendar.ts';
 
 type AnyHandler = (event: never) => Response | Promise<Response>;
 

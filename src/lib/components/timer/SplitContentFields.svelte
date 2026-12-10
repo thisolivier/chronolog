@@ -6,10 +6,10 @@
 -->
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
-	import WikiLinkRenderer from '$lib/components/weekly/WikiLinkRenderer.svelte';
+	import WikiLinkRenderer from '#lib/components/weekly/WikiLinkRenderer.svelte';
 	import CascadeFields from './CascadeFields.svelte';
 	import { OntologyCascade } from './ontology-cascade.svelte';
-	import { getDataService } from '$lib/services/context';
+	import { getDataService } from '#lib/services/context.ts';
 	import type { SplitContent } from './split-times';
 
 	let {

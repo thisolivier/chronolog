@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { getWeeklyStatusForWeekStart, upsertWeeklyStatus } from '$lib/server/db/queries/weekly-statuses';
-import { apiError } from '$lib/server/api-errors';
-import { readJsonObject } from '$lib/server/api-request';
+import { getWeeklyStatusForWeekStart, upsertWeeklyStatus } from '#lib/server/db/queries/weekly-statuses.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
 import { checkWeekKey, checkWeekStart, checkWeekStatus, checkYearAndWeek } from './week-input';
 import type { RequestHandler } from './$types';
 

@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getWorkTypeForUser, updateWorkType } from '$lib/server/db/queries/work-types';
-import { deleteWorkTypeWithNote, getEntryCountsBy } from '$lib/server/db/queries/safe-deletion';
-import { entriesKeptMessage } from '$lib/server/admin-actions';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { getWorkTypeForUser, updateWorkType } from '#lib/server/db/queries/work-types.ts';
+import { deleteWorkTypeWithNote, getEntryCountsBy } from '#lib/server/db/queries/safe-deletion.ts';
+import { entriesKeptMessage } from '#lib/server/admin-actions.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 import {
 	firstProblem,
 	notFound,

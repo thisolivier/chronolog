@@ -13,8 +13,8 @@ import {
 	type MatchRange,
 	type SearchSnippet,
 	type WikiLinkTextResolver
-} from '$lib/utils/search-snippet';
-import { highlightNeedles, type SearchQuery } from '$lib/search/record-matcher';
+} from '#lib/utils/search-snippet.ts';
+import { highlightNeedles, type SearchQuery } from '#lib/search/record-matcher.ts';
 import type { NoteCandidate, TimeEntryCandidate } from './search-candidates';
 
 export type NoteExcerpt = {

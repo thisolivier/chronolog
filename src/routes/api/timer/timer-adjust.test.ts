@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { eq, inArray } from 'drizzle-orm';
-import { database, clients, contracts, users, timeEntries } from '$lib/server/db';
+import { database, clients, contracts, users, timeEntries } from '#lib/server/db/index.ts';
 import * as timerRoute from './+server';
 import * as startRoute from './start/+server';
 import * as stopRoute from './stop/+server';

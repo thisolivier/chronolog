@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { extractPreviewLines } from '$lib/utils/extract-preview-lines';
+import { extractPreviewLines } from '#lib/utils/extract-preview-lines.ts';
 
 describe('extractPreviewLines', () => {
 	it('should return empty strings for null input', () => {

@@ -1,26 +1,26 @@
 import { error, fail } from '@sveltejs/kit';
 import type { PageServerLoad, Actions } from './$types';
-import { getClientForUser } from '$lib/server/db/queries/clients';
-import { getContractForClient, updateContract } from '$lib/server/db/queries/contracts';
+import { getClientForUser } from '#lib/server/db/queries/clients.ts';
+import { getContractForClient, updateContract } from '#lib/server/db/queries/contracts.ts';
 import {
 	listDeliverablesForContract,
 	createDeliverable,
 	updateDeliverable,
 	getDeliverable
-} from '$lib/server/db/queries/deliverables';
+} from '#lib/server/db/queries/deliverables.ts';
 import {
 	listWorkTypesForDeliverable,
 	createWorkType,
 	updateWorkType,
 	reorderWorkTypes
-} from '$lib/server/db/queries/work-types';
+} from '#lib/server/db/queries/work-types.ts';
 import {
 	deleteDeliverableWithNote,
 	deleteWorkTypeWithNote,
 	getEntryCountsBy
-} from '$lib/server/db/queries/safe-deletion';
-import { entriesKeptMessage, readUuidField, requireUser } from '$lib/server/admin-actions';
-import { effectiveTileIndex, parseTileChoice } from '$lib/components/identity/tile-allocation';
+} from '#lib/server/db/queries/safe-deletion.ts';
+import { entriesKeptMessage, readUuidField, requireUser } from '#lib/server/admin-actions.ts';
+import { effectiveTileIndex, parseTileChoice } from '#lib/components/identity/tile-allocation.ts';
 
 const NO_ENTRIES = { timeEntryCount: 0, totalMinutes: 0 };
 

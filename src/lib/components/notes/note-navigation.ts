@@ -1,5 +1,5 @@
-import type { NavigationContext } from '$lib/stores/navigation.svelte';
-import type { Backlink } from '$lib/services/types';
+import type { NavigationContext } from '#lib/stores/navigation.svelte.ts';
+import type { Backlink } from '#lib/services/types.ts';
 import { getCachedNoteTitle, rememberNoteTitle } from './note-titles.svelte';
 
 /**

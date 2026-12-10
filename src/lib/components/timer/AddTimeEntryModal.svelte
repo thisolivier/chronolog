@@ -17,10 +17,10 @@
 	import { describeSaveError } from './save-error';
 	import { localDateString, localTimeString } from './local-date';
 	import { VisualViewportBox, revealFocusedField } from './visual-viewport.svelte';
-	import { lockBodyScroll } from '$lib/utils/scroll-lock';
-	import { parseDuration } from '$lib/utils/duration';
-	import { getDataService } from '$lib/services/context';
-	import type { CreateTimeEntryInput } from '$lib/services/types';
+	import { lockBodyScroll } from '#lib/utils/scroll-lock.ts';
+	import { parseDuration } from '#lib/utils/duration.ts';
+	import { getDataService } from '#lib/services/context.ts';
+	import type { CreateTimeEntryInput } from '#lib/services/types.ts';
 
 	const dataService = getDataService();
 

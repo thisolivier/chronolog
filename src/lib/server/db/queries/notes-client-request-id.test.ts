@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { and, eq } from 'drizzle-orm';
-import { database, clients, contracts, notes, users } from '$lib/server/db';
+import { database, clients, contracts, notes, users } from '#lib/server/db/index.ts';
 import { createNoteOnce } from './notes';
 
 describe('createNoteOnce with a clientRequestId', () => {

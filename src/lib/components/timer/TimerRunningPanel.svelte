@@ -11,7 +11,7 @@
 	import TimerDisplay from './TimerDisplay.svelte';
 	import TimerStartField from './TimerStartField.svelte';
 	import SplitTimeButton from './SplitTimeButton.svelte';
-	import AttachNoteButton from '$lib/components/weekly/AttachNoteButton.svelte';
+	import AttachNoteButton from '#lib/components/weekly/AttachNoteButton.svelte';
 	import { revealFocusedField } from './visual-viewport.svelte';
 	import type { StartChangeResult } from './timer-start-edit';
 

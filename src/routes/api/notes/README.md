@@ -286,7 +286,7 @@ Word count is automatically calculated from the `contentJson` field when a note 
 ### `GET /api/notes/todos[?contractId=X][&all=1]` (sprint 040-CL)
 
 Checkbox task items (`- [ ]` / `- [x]`, any depth) across the user's notes, read from each note's
-decrypted markdown by `extractTaskItems` (`$lib/utils/task-items.ts`). The markdown is always current:
+decrypted markdown by `extractTaskItems` (`#lib/utils/task-items.ts`). The markdown is always current:
 the editor saves it together with the TipTap JSON, and the CLI writes markdown only. Open items only
 unless `all=1`; notes without matching items are left out; fenced code and trashed notes never count.
 `contractId` must be a UUID (400 `invalid_contract`). Order as `GET /api/notes` (pinned, then newest).

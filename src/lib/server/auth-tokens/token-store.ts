@@ -4,9 +4,9 @@
  */
 
 import { and, desc, eq, isNull } from 'drizzle-orm';
-import { database } from '$lib/server/db';
-import { apiTokens } from '$lib/server/db/schema/api-tokens';
-import { user as authUser } from '$lib/server/db/auth-schema';
+import { database } from '#lib/server/db/index.ts';
+import { apiTokens } from '#lib/server/db/schema/api-tokens.ts';
+import { user as authUser } from '#lib/server/db/auth-schema.ts';
 import { generateApiToken } from './token-format';
 import { createTokenResolver, type TokenStorage } from './resolve-token';
 

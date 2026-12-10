@@ -14,15 +14,15 @@
  * NULL, so a blank remainder cannot stay a row; closing this needs a table and a migration).
  */
 import { and, eq } from 'drizzle-orm';
-import { database, timeEntries } from '$lib/server/db';
-import { decryptNullable, encryptNullable } from '$lib/server/crypto/server-cipher';
-import { isUniqueViolation } from '$lib/server/admin-actions';
-import type { BatchTransaction } from '$lib/server/batch/run-batch';
+import { database, timeEntries } from '#lib/server/db/index.ts';
+import { decryptNullable, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import { isUniqueViolation } from '#lib/server/admin-actions.ts';
+import type { BatchTransaction } from '#lib/server/batch/run-batch.ts';
 import { calculateTimerDurationMinutes } from './timer-duration';
 import { linkTimeEntryToNotesInTransaction, reconcileTimeEntryLinksInTransaction } from './time-entries-batch';
 import { draftRefusal, lockUserEntry, type DraftRefusal } from './timer-draft';
 import { REMAINDER_MARK_SUFFIX } from './timer-draft-rules';
-import { extractDescriptionLinks } from '$lib/utils/reconcile-description-links';
+import { extractDescriptionLinks } from '#lib/utils/reconcile-description-links.ts';
 
 type TimeEntryRow = typeof timeEntries.$inferSelect;
 

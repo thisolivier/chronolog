@@ -3,7 +3,7 @@
  * row can decide on its "Add work type" cue without one request per row (the deliverable
  * counterpart lives in timer/deliverable-cache.ts). Entries expire after a minute.
  */
-import type { DataService } from '$lib/services/data-service';
+import type { DataService } from '#lib/services/data-service.ts';
 
 const CACHE_LIFETIME_MILLISECONDS = 60_000;
 

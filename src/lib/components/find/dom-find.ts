@@ -4,7 +4,7 @@
  * touches the DOM (no wrapping `<mark>`s for Svelte to trip over). Where the API is missing the
  * count and next/previous still work: the current match is scrolled into view.
  */
-import { findMatchRanges } from '$lib/utils/search-snippet';
+import { findMatchRanges } from '#lib/utils/search-snippet.ts';
 
 export const MATCH_HIGHLIGHT = 'chronolog-find';
 export const CURRENT_HIGHLIGHT = 'chronolog-find-current';

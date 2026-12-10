@@ -10,11 +10,11 @@
 	capture exists (the existing Start timer / Add entry access, SH-02 matrix last row).
 -->
 <script lang="ts">
-	import { getTimerStateContext } from '$lib/stores/timer-state.svelte';
-	import { calculateElapsedFromStartTime, formatElapsedClock } from '$lib/components/timer/timer-api';
-	import { formatMinutes } from '$lib/utils/duration';
-	import type { HeaderReflection } from '$lib/components/timer/timer-visibility';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
+	import { getTimerStateContext } from '#lib/stores/timer-state.svelte.ts';
+	import { calculateElapsedFromStartTime, formatElapsedClock } from '#lib/components/timer/timer-api.ts';
+	import { formatMinutes } from '#lib/utils/duration.ts';
+	import type { HeaderReflection } from '#lib/components/timer/timer-visibility.ts';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
 
 	interface Props {
 		reflection: HeaderReflection;

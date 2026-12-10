@@ -10,18 +10,18 @@
 	 * available: its page renders inside the shell in place of the list and content panels.
 	 */
 	import { page } from '$app/state';
-	import AppShell from '$lib/components/layout/AppShell.svelte';
-	import ContractsSidebar from '$lib/components/layout/ContractsSidebar.svelte';
-	import TimeEntriesPanel from '$lib/components/layout/TimeEntriesPanel.svelte';
-	import NoteListPanel from '$lib/components/layout/NoteListPanel.svelte';
-	import NoteEditorPanel from '$lib/components/layout/NoteEditorPanel.svelte';
-	import FirstRunNotice from '$lib/components/onboarding/FirstRunNotice.svelte';
-	import NoteTrashToastHost from '$lib/components/notes/NoteTrashToastHost.svelte';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
-	import { isoWeekNumber } from '$lib/utils/iso-week';
-	import { currentMonday } from '$lib/stores/navigation-routes';
-	import { ALL_NOTES_LABEL } from '$lib/components/layout/navigation-labels';
+	import AppShell from '#lib/components/layout/AppShell.svelte';
+	import ContractsSidebar from '#lib/components/layout/ContractsSidebar.svelte';
+	import TimeEntriesPanel from '#lib/components/layout/TimeEntriesPanel.svelte';
+	import NoteListPanel from '#lib/components/layout/NoteListPanel.svelte';
+	import NoteEditorPanel from '#lib/components/layout/NoteEditorPanel.svelte';
+	import FirstRunNotice from '#lib/components/onboarding/FirstRunNotice.svelte';
+	import NoteTrashToastHost from '#lib/components/notes/NoteTrashToastHost.svelte';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
+	import { isoWeekNumber } from '#lib/utils/iso-week.ts';
+	import { currentMonday } from '#lib/stores/navigation-routes.ts';
+	import { ALL_NOTES_LABEL } from '#lib/components/layout/navigation-labels.ts';
 
 	let { children } = $props();
 

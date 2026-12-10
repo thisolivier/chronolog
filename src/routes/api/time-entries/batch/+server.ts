@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { readJsonObject, requestTimezoneOrServer } from '$lib/server/api-request';
-import { batchResponse, readBatchBody, runBatch } from '$lib/server/batch/run-batch';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readJsonObject, requestTimezoneOrServer } from '#lib/server/api-request.ts';
+import { batchResponse, readBatchBody, runBatch } from '#lib/server/batch/run-batch.ts';
 import { processEntryItem } from './entry-batch-item';
 
 const MAX_ENTRY_BATCH_ITEMS = 500;

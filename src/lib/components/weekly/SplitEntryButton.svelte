@@ -6,12 +6,12 @@
 	changes still wait in the offline outbox (entry-split.ts).
 -->
 <script lang="ts">
-	import SplitTimeButton from '$lib/components/timer/SplitTimeButton.svelte';
-	import SplitEntryOverlay from '$lib/components/timer/SplitEntryOverlay.svelte';
-	import { entrySplitBlockedReason, type SplittableEntry } from '$lib/components/timer/entry-split';
-	import { isTempId } from '$lib/offline/outbox-types';
-	import { outbox } from '$lib/offline/outbox-store.svelte';
-	import type { SplitTimeEntryResult } from '$lib/services/types';
+	import SplitTimeButton from '#lib/components/timer/SplitTimeButton.svelte';
+	import SplitEntryOverlay from '#lib/components/timer/SplitEntryOverlay.svelte';
+	import { entrySplitBlockedReason, type SplittableEntry } from '#lib/components/timer/entry-split.ts';
+	import { isTempId } from '#lib/offline/outbox-types.ts';
+	import { outbox } from '#lib/offline/outbox-store.svelte.ts';
+	import type { SplitTimeEntryResult } from '#lib/services/types.ts';
 
 	let {
 		entry,

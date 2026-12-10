@@ -13,8 +13,8 @@
  * first keeps that row and deletes the others for the same Monday.
  */
 import { eq, and, desc, inArray } from 'drizzle-orm';
-import { database, weeklyStatuses } from '$lib/server/db';
-import { isoWeekOf } from '$lib/utils/iso-week';
+import { database, weeklyStatuses } from '#lib/server/db/index.ts';
+import { isoWeekOf } from '#lib/utils/iso-week.ts';
 
 export type WeeklyStatus = typeof weeklyStatuses.$inferSelect;
 

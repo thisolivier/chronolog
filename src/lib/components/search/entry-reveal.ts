@@ -3,7 +3,7 @@
  * card, scroll it to the middle, focus it and outline it briefly. Waits for the card (the week
  * loads after navigating) and gives up quietly after a few seconds.
  */
-import { ENTRY_ID_ATTRIBUTE } from '$lib/components/weekly/entry-focus';
+import { ENTRY_ID_ATTRIBUTE } from '#lib/components/weekly/entry-focus.ts';
 
 const WAIT_LIMIT_MS = 5000;
 const OUTLINE_MS = 2500;

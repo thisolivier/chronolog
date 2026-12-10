@@ -7,7 +7,7 @@
  * and a duration.
  */
 
-import { getClientDotClass } from '$lib/utils/client-colors';
+import { getClientDotClass } from '#lib/utils/client-colors.ts';
 
 export type WeekStripDayEntry = {
 	clientId: string;

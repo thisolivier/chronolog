@@ -4,8 +4,8 @@
 	Re-checks whenever the sidebar reloads its contracts, so it disappears once a client is added.
 -->
 <script lang="ts">
-	import { getDataService } from '$lib/services/context';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { getDataService } from '#lib/services/context.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 	import { CLIENTS_SETTINGS_HREF, hasNoOwnClients } from './first-run';
 
 	let { compact = false }: { compact?: boolean } = $props();

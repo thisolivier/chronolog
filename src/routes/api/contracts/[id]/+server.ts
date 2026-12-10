@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getContractForUser, setContractArchived, updateContract } from '$lib/server/db/queries/contracts';
-import { deleteContractWithReassignment, getContractUsage } from '$lib/server/db/queries/safe-deletion';
-import { archiveMessage, deletionMessage } from '$lib/server/admin-actions';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { getContractForUser, setContractArchived, updateContract } from '#lib/server/db/queries/contracts.ts';
+import { deleteContractWithReassignment, getContractUsage } from '#lib/server/db/queries/safe-deletion.ts';
+import { archiveMessage, deletionMessage } from '#lib/server/admin-actions.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 import {
 	contractJson,
 	firstProblem,

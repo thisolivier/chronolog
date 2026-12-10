@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { parseWikiLinkText } from '$lib/components/notes/extensions/wiki-link';
-    import { isNoteInTrash, wikiLinkDisplayText } from '$lib/components/notes/note-titles.svelte';
-    import { restoreTrashedNote, showRestorePrompt } from '$lib/components/notes/note-trash';
-    import { getDataService } from '$lib/services/context';
+    import { parseWikiLinkText } from '#lib/components/notes/extensions/wiki-link.ts';
+    import { isNoteInTrash, wikiLinkDisplayText } from '#lib/components/notes/note-titles.svelte.ts';
+    import { restoreTrashedNote, showRestorePrompt } from '#lib/components/notes/note-trash.ts';
+    import { getDataService } from '#lib/services/context.ts';
 
     const dataService = getDataService();
 

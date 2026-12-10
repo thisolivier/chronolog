@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getRunningTimer } from '$lib/server/db/queries/time-entries';
+import { getRunningTimer } from '#lib/server/db/queries/time-entries.ts';
 
 export const GET: RequestHandler = async ({ locals }) => {
 	const currentUser = locals.user;

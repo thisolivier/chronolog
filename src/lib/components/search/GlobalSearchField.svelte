@@ -8,7 +8,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { isSearchShortcut, shortcutLabel } from '$lib/components/find/shortcuts';
+	import { isSearchShortcut, shortcutLabel } from '#lib/components/find/shortcuts.ts';
 
 	interface Props {
 		initialQuery?: string;
@@ -41,7 +41,7 @@
 		if (!trimmed) return;
 		// Typing is not a step; submitting is one (050-UI), unless it is the search already shown
 		if (page.url.pathname === '/search' && page.url.searchParams.get('q') === trimmed) return;
-		void goto(`/search?q=${encodeURIComponent(trimmed)}`, { keepFocus: true });
+		void goto(`/search?q=${encodeURIComponent(trimmed)}`, { reset: false });
 	}
 
 	function handleKeydown(event: KeyboardEvent) {

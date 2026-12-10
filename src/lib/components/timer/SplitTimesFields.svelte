@@ -7,9 +7,9 @@
 -->
 <script lang="ts">
 	import { tick, untrack } from 'svelte';
-	import { formatMinutes } from '$lib/utils/duration';
+	import { formatMinutes } from '#lib/utils/duration.ts';
 	import { clockOf } from './split-times';
-	import { isWholeClockText, parseClockText } from '$lib/utils/clock-text';
+	import { isWholeClockText, parseClockText } from '#lib/utils/clock-text.ts';
 
 	let {
 		idPrefix,

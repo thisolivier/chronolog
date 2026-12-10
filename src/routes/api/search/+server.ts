@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { searchEverythingForUser, MINIMUM_QUERY_LENGTH } from '$lib/server/db/queries/global-search';
-import { apiError } from '$lib/server/api-errors';
+import { searchEverythingForUser, MINIMUM_QUERY_LENGTH } from '#lib/server/db/queries/global-search.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 
 const DEFAULT_LIMIT = 20;
 /** Per group, so one response holds at most 200 hits (058-DR; was 50) */
@@ -13,7 +13,7 @@ const MAX_QUERY_LENGTH = 200;
  * GET /api/search?q=&limit=  (sprint 042-CL)
  *
  * Searches the caller's notes (not the trash) and time entries across every client with the shared
- * matcher (sprint 058-DR, `$lib/server/search/`): every word must match the record's own text
+ * matcher (sprint 058-DR, `#lib/server/search/`): every word must match the record's own text
  * (note ID, title, body; entry description) or its identity (client name, short code, contract
  * name; for entries also deliverable and work type). `{ query, notes: { hits, total },
  * timeEntries: { hits, total } }`; each group is in rank order (rank, then newest). Each hit carries

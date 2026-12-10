@@ -1,6 +1,6 @@
 <!-- "Linked from": notes whose content links to this one, shown by title (ID as tooltip) -->
 <script lang="ts">
-	import type { Backlink } from '$lib/services/types';
+	import type { Backlink } from '#lib/services/types.ts';
 
 	interface Props {
 		backlinks: Backlink[];

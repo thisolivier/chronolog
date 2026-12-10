@@ -8,8 +8,8 @@
 	Alt+Right. Targets are 44 px on a phone and on touch screens, 32 px with a mouse.
 -->
 <script lang="ts">
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { requestNoteTitles } from '$lib/components/notes/note-titles.svelte';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { requestNoteTitles } from '#lib/components/notes/note-titles.svelte.ts';
 	import { labelForPath, noteIdOfPath } from './navigation-labels';
 	import { historyShortcutDirection } from './history-shortcuts';
 

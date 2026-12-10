@@ -1,4 +1,4 @@
-import type { MatchRange, SearchSnippet } from '$lib/utils/search-snippet';
+import type { MatchRange, SearchSnippet } from '#lib/utils/search-snippet.ts';
 import {
 	matchNote,
 	matchTimeEntry,
@@ -7,7 +7,7 @@ import {
 	type ContextField,
 	type RecordMatch,
 	type SearchQuery
-} from '$lib/server/search/record-matcher';
+} from '#lib/server/search/record-matcher.ts';
 import {
 	loadNoteCandidates,
 	loadTimeEntryCandidates,
@@ -15,17 +15,17 @@ import {
 	timeEntryRecencyKey,
 	hitContextOf,
 	type HitContext
-} from '$lib/server/search/search-candidates';
-import { noteExcerpt, timeEntryExcerpt } from '$lib/server/search/search-excerpts';
+} from '#lib/server/search/search-candidates.ts';
+import { noteExcerpt, timeEntryExcerpt } from '#lib/server/search/search-excerpts.ts';
 import { loadWikiLinkTargets } from './wiki-link-titles';
-import { markDeletedLinkText, type WikiLinkTextResolver } from '$lib/utils/search-snippet';
-import { collectWikiLinkNoteIds } from '$lib/utils/wiki-link-text';
+import { markDeletedLinkText, type WikiLinkTextResolver } from '#lib/utils/search-snippet.ts';
+import { collectWikiLinkNoteIds } from '#lib/utils/wiki-link-text.ts';
 
 /**
  * Global search (sprint 042-CL; shared matcher since 058-DR): the user's notes and time entries
  * across every client, for `GET /api/search` and `chronolog search`.
  *
- * Matching and ranking live in `$lib/server/search/` and are shared with the `[[` picker
+ * Matching and ranking live in `#lib/server/search/` and are shared with the `[[` picker
  * (`note-search.ts`). Each group comes back in rank order (rank, then newest), and each hit
  * carries its `rank` so a client can merge the two groups on the same scale. Trashed notes are
  * never returned.

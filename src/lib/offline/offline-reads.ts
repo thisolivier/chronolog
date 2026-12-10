@@ -15,9 +15,9 @@ import type {
 	TimeEntryDisplay,
 	TimeEntryFields,
 	WeekData
-} from '$lib/services/types';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { matchNote, parseSearchQuery, rankCandidates, sortByRecency } from '$lib/search/record-matcher';
+} from '#lib/services/types.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { matchNote, parseSearchQuery, rankCandidates, sortByRecency } from '#lib/search/record-matcher.ts';
 
 export type CachedRead = [url: string, body: unknown];
 

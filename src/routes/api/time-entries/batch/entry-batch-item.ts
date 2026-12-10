@@ -7,18 +7,18 @@
  * with the time it was made as its start, on the caller's clock (`context.timeZone`).
  */
 
-import { assertEntryReferences, EntryReferenceError } from '$lib/server/db/queries/entry-references';
-import { createTimeEntry } from '$lib/server/db/queries/time-entries';
-import { getNoteForUser, linkTimeEntryToNote } from '$lib/server/db/queries/notes';
+import { assertEntryReferences, EntryReferenceError } from '#lib/server/db/queries/entry-references.ts';
+import { createTimeEntry } from '#lib/server/db/queries/time-entries.ts';
+import { getNoteForUser, linkTimeEntryToNote } from '#lib/server/db/queries/notes.ts';
 import {
 	createTimeEntryInTransaction,
 	findUserNoteIdInTransaction,
 	linkTimeEntryToNotesInTransaction
-} from '$lib/server/db/queries/time-entries-batch';
-import { extractDescriptionLinks } from '$lib/utils/reconcile-description-links';
-import { BatchItemError, type BatchItemSuccess, type BatchTransaction } from '$lib/server/batch/run-batch';
+} from '#lib/server/db/queries/time-entries-batch.ts';
+import { extractDescriptionLinks } from '#lib/utils/reconcile-description-links.ts';
+import { BatchItemError, type BatchItemSuccess, type BatchTransaction } from '#lib/server/batch/run-batch.ts';
 import { isValidDate, readDurationFields } from '../entry-input';
-import { clockTimeIn } from '$lib/utils/entry-order';
+import { clockTimeIn } from '#lib/utils/entry-order.ts';
 
 const ENTRY_FIELDS = new Set([
 	'contractId',

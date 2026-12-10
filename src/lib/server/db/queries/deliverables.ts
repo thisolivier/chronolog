@@ -1,5 +1,5 @@
 import { eq, and } from 'drizzle-orm';
-import { database, deliverables, contracts, clients } from '$lib/server/db';
+import { database, deliverables, contracts, clients } from '#lib/server/db/index.ts';
 
 /**
  * One of the user's deliverables, found through its contract and client (never the system

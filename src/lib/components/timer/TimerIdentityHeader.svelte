@@ -13,12 +13,12 @@
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import { getClientBgClass } from '$lib/utils/client-colors';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { getClientBgClass } from '#lib/utils/client-colors.ts';
 	import { formatElapsedClock } from './timer-api';
-	import { formatMinutes } from '$lib/utils/duration';
+	import { formatMinutes } from '#lib/utils/duration.ts';
 	import TimerContractMenu from './TimerContractMenu.svelte';
-	import type { ContractOption } from '$lib/services/types';
+	import type { ContractOption } from '#lib/services/types.ts';
 
 	interface Props {
 		status: 'running' | 'stopped';

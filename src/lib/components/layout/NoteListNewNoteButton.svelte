@@ -7,7 +7,7 @@
 	is for. In all notes (051-UI) the menu lists every active contract, each named "Client · Contract" (`withClientNames`).
 -->
 <script lang="ts">
-	import type { ContractsByClientResult } from '$lib/services/types';
+	import type { ContractsByClientResult } from '#lib/services/types.ts';
 
 	let {
 		contractId,

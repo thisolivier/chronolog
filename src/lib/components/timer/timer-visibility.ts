@@ -7,7 +7,7 @@
  * counts as visible. On a phone only one panel exists at a time, so a mounted widget (the home
  * sidebar's or the timesheet footer's) is on screen.
  */
-import type { LayoutMode } from '$lib/stores/navigation.svelte';
+import type { LayoutMode } from '#lib/stores/navigation.svelte.ts';
 
 export type CaptureStatus = 'idle' | 'running' | 'stopped';
 

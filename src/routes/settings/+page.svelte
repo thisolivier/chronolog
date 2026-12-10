@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { clearDesktopTimer } from '$lib/desktop/bridge';
-	import { clearOfflineDataForSignOut } from '$lib/offline/offline-session.svelte';
+	import { clearDesktopTimer } from '#lib/desktop/bridge.ts';
+	import { clearOfflineDataForSignOut } from '#lib/offline/offline-session.svelte.ts';
 
 	let { data } = $props();
 

@@ -6,7 +6,7 @@
  * screen other than home. Stage 3b's notes list header reads it to decide whether the list
  * header repeats the context the sidebar would otherwise show.
  */
-import type { LayoutMode } from '$lib/stores/navigation.svelte';
+import type { LayoutMode } from '#lib/stores/navigation.svelte.ts';
 
 export const shellPresentation = $state<{
 	layoutMode: LayoutMode;

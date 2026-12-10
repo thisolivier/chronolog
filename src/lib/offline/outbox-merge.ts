@@ -8,7 +8,7 @@
  * - the server still has the value the edit was based on: the edit wins;
  * - otherwise the server changed it too: the whole item is held for the user.
  */
-import type { TimeEntryFields } from '$lib/services/types';
+import type { TimeEntryFields } from '#lib/services/types.ts';
 import type { EntryDeleteItem, EntryUpdateItem, NoteFieldValues, NoteUpdateItem } from './outbox-types';
 
 export type ServerNote = { title: string | null; content: string | null; contentJson: string | null; updatedAt: string };

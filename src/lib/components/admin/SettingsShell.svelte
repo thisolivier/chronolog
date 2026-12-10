@@ -1,9 +1,9 @@
 <script lang="ts">
 	/** Page frame for /settings and /admin: one app header, the offline banner, a centred column. */
 	import type { Snippet } from 'svelte';
-	import ConnectionStatus from '$lib/components/layout/ConnectionStatus.svelte';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import AppBarHome from '$lib/components/layout/AppBarHome.svelte';
+	import ConnectionStatus from '#lib/components/layout/ConnectionStatus.svelte';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import AppBarHome from '#lib/components/layout/AppBarHome.svelte';
 
 	let { children }: { children: Snippet } = $props();
 

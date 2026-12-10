@@ -101,7 +101,7 @@ PDF export. `printNote` copies the rendered note into a standalone document with
 
 ### note-print-desktop.ts (export fix, 2026-12)
 
-PDF export in the desktop app, where WKWebView ignores `window.print()`. `printNoteInSystemBrowser` inlines the note's `blob:` images as `data:` URLs (`inlineBlobImages`) and hands the standalone document to the shell (`openPrintPageInSystemBrowser` in `$lib/desktop/bridge`), which writes it to a temporary file and opens it in the default browser, where it prints itself. The browser needs no Chronolog session, since nothing is fetched. It resolves false outside the shell or when an older app build refuses the command, and `note-panel-actions` then prints in the page as before.
+PDF export in the desktop app, where WKWebView ignores `window.print()`. `printNoteInSystemBrowser` inlines the note's `blob:` images as `data:` URLs (`inlineBlobImages`) and hands the standalone document to the shell (`openPrintPageInSystemBrowser` in `#lib/desktop/bridge.ts`), which writes it to a temporary file and opens it in the default browser, where it prints itself. The browser needs no Chronolog session, since nothing is fetched. It resolves false outside the shell or when an older app build refuses the command, and `note-panel-actions` then prints in the page as before.
 
 ### note-export.ts
 
@@ -129,7 +129,7 @@ The "Note actions" menu: Move (switches the menu to "Move note to", a list of th
 
 ### NoteCodeCopyButton.svelte
 
-The note code in the header (sprint 051-UI): a click or tap copies it through `$lib/utils/copy-text.ts` (Clipboard API, then a hidden-textarea `execCommand('copy')` fallback, for Safari/WebKit and the Tauri webview). A "Copied" bubble floats under the code for 1.5 s without moving the header line, and a polite live region announces it; if both ways are refused it says "Couldn't copy" and selects the code. A small copy icon beside the code (054-DR) runs the same copy. `data-testid="note-code-copy"`, `note-code-copy-icon`, `note-code-copied`.
+The note code in the header (sprint 051-UI): a click or tap copies it through `#lib/utils/copy-text.ts` (Clipboard API, then a hidden-textarea `execCommand('copy')` fallback, for Safari/WebKit and the Tauri webview). A "Copied" bubble floats under the code for 1.5 s without moving the header line, and a polite live region announces it; if both ways are refused it says "Couldn't copy" and selects the code. A small copy icon beside the code (054-DR) runs the same copy. `data-testid="note-code-copy"`, `note-code-copy-icon`, `note-code-copied`.
 
 ### SaveStatusIndicator.svelte
 

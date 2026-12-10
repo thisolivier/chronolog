@@ -102,11 +102,11 @@ Tracked via a backlinks index, extracted from `[[wiki-link]]` syntax in markdown
 ## Technology Stack
 
 ### Frontend
-- **SvelteKit** with two build targets:
-  - `@sveltejs/adapter-static` for the Tauri desktop build (static site loaded by the webview)
-  - `@sveltejs/adapter-node` for the server deployment (PWA mobile fallback)
+- **SvelteKit 3** (Vite 8) with `@sveltejs/adapter-node` for the server deployment; the Tauri
+  desktop and iOS shells load the deployed site, so there is no static build
 - **Svelte 5** runes for state management
-- **@vite-pwa/sveltekit** (v1.1+) for PWA / service worker (mobile only)
+- **PWA**: a static web app manifest (`static/manifest.webmanifest`) and SvelteKit's own service
+  worker (`src/service-worker/index.ts`), registered outside the Tauri shells
 - **TipTap** (v3.x) for WYSIWYG markdown editing
   - `@tiptap/extension-markdown` for markdown serialisation
   - Custom WikiLink node using Suggestion utility for `[[note-links]]`
@@ -140,7 +140,7 @@ Tracked via a backlinks index, extracted from `[[wiki-link]]` syntax in markdown
 The app is **online-first with an offline outbox** (sprint 045-CL). The server (SvelteKit API routes over PostgreSQL) is the source of truth; while it is unreachable the app keeps showing what it last loaded and keeps note and time entry changes on the device until it can send them. Module details: `src/lib/offline/readme.md`.
 
 - **Read cache**: the client keeps the last successful GET response per URL (`src/lib/services/fetch-helpers.ts`), persisted per user in IndexedDB, so a reload while offline still shows the notes, lists, sidebar and weeks already visited. A failed read (no answer, or Cloudflare's 502/503/504/52x) returns the cached copy. A successful write updates or evicts the cached reads of the resource it changed.
-- **App shell**: a SvelteKit service worker (`src/service-worker.ts`) precaches the built app and keeps the last copy of each signed-in page, so an offline reload loads. It never touches `/api/*`.
+- **App shell**: a SvelteKit service worker (`src/service-worker/index.ts`) precaches the built app and keeps the last copy of each signed-in page, so an offline reload loads. It never touches `/api/*`.
 - **Outbox**: note create and edit and time entry create, edit and delete made while the server is unreachable are queued per user in localStorage (written before the call returns) and replay in order on reconnect. Notes made offline get temp IDs (`offline-…`), created first on replay so their real IDs replace the temp ones everywhere, wiki-links included. Each queued edit carries the server copy it was based on: **last-write-wins per field** when the server did not change that field; when it did, the item is **held** and a prompt shows both versions (keep mine / keep the server's / for notes keep both). A change the server refuses is held with its message. Nothing is dropped without the user choosing it.
 - **Idempotent creates**: `POST /api/notes` and `POST /api/time-entries` take an optional `clientRequestId` (unique per user; not `clientId`, which names a customer); a repeat answers 200 with the first row, and the outbox then sends its current values as an edit of it. The outbox sends its temp ID, so a retry after a lost answer (or Cloudflare 524) never makes a second note or entry. Replay only runs when `GET /api/me` names the queue's own account.
 - **Not queued**: note moves, pins, trash and restore, attachments, timer stop and start adjustments, weekly status. Offline they fail with an error as before. An offline timer start runs as a browser timer; its saved entry is queued.

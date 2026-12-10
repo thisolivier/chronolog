@@ -4,10 +4,10 @@
 
 <script lang="ts">
     import { tick } from 'svelte';
-    import LinkPicker from '$lib/components/search/LinkPicker.svelte';
-    import { createLinkPickerSearch, type LinkPickerSearch } from '$lib/components/search/link-picker-search.svelte';
-    import { placeLinkPicker } from '$lib/components/search/link-picker-placement';
-    import type { LinkPickerItem } from '$lib/components/search/link-targets';
+    import LinkPicker from '#lib/components/search/LinkPicker.svelte';
+    import { createLinkPickerSearch, type LinkPickerSearch } from '#lib/components/search/link-picker-search.svelte.ts';
+    import { placeLinkPicker } from '#lib/components/search/link-picker-placement.ts';
+    import type { LinkPickerItem } from '#lib/components/search/link-targets.ts';
 
     interface Props {
         value: string;

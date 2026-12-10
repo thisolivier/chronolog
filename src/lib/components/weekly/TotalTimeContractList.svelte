@@ -9,9 +9,9 @@
 	collapsed toggle naming the kinds it holds; closing it never unticks what it hides.
 -->
 <script lang="ts">
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import { groupContractsByClient } from '$lib/utils/group-contracts-by-client';
-	import { getClientBgClass, getClientWashTextClass } from '$lib/utils/client-colors';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { groupContractsByClient } from '#lib/utils/group-contracts-by-client.ts';
+	import { getClientBgClass, getClientWashTextClass } from '#lib/utils/client-colors.ts';
 	import { contractStatusLabel, hiddenToggleLabel, orderContractsForPicker, type PickerContract } from './total-time';
 
 	let {

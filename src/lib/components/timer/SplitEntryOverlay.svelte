@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { getDataService } from '$lib/services/context';
+	import { getDataService } from '#lib/services/context.ts';
 	import { describeSaveError } from './save-error';
 	import type { OntologyCascade } from './ontology-cascade.svelte';
 	import SplitContentFields from './SplitContentFields.svelte';
@@ -36,7 +36,7 @@
 		newEntrySplitRequestId,
 		type SplittableEntry
 	} from './entry-split';
-	import type { SplitTimeEntryResult } from '$lib/services/types';
+	import type { SplitTimeEntryResult } from '#lib/services/types.ts';
 
 	let {
 		entry,

@@ -12,9 +12,9 @@
 <script lang="ts">
 	import HighlightedText from './HighlightedText.svelte';
 	import SearchTypeIcon from './SearchTypeIcon.svelte';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import { formatSmartDate } from '$lib/utils/format-date';
-	import { formatMinutes } from '$lib/utils/duration';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { formatSmartDate } from '#lib/utils/format-date.ts';
+	import { formatMinutes } from '#lib/utils/duration.ts';
 	import { formatEntryDateShort, type SearchListItem } from './search-interleave';
 	import { matchReason } from './search-match-reason';
 

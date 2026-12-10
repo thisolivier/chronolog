@@ -14,7 +14,7 @@
  * - Outer start and (stopped) end stay editable.
  * - Zero or negative parts are refused inline (`splitTimesProblems`).
  */
-import { parseDuration, MAX_DURATION_MINUTES } from '$lib/utils/duration';
+import { parseDuration, MAX_DURATION_MINUTES } from '#lib/utils/duration.ts';
 
 export const MINUTE_MS = 60_000;
 

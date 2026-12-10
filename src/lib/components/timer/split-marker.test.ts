@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { reconcileStepFor, resendFailureMeaning, splitMarkerFor } from './split-marker';
-import type { SplitTimerInput, TimerEntry } from '$lib/services/types';
+import type { SplitTimerInput, TimerEntry } from '#lib/services/types.ts';
 
 function request(overrides: Partial<SplitTimerInput> = {}): SplitTimerInput {
 	return {

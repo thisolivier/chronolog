@@ -7,10 +7,10 @@
  * surface whose payload carries only a contract id still draws the tile chosen in Settings.
  *
  * The store decides what is active (sprint 033-CL): `sections` splits the list into the active
- * clients and the Archived section (`$lib/utils/sidebar-sections.ts`).
+ * clients and the Archived section (`#lib/utils/sidebar-sections.ts`).
  */
-import type { ContractsByClientResult } from '$lib/services/types';
-import { buildSidebarSections } from '$lib/utils/sidebar-sections';
+import type { ContractsByClientResult } from '#lib/services/types.ts';
+import { buildSidebarSections } from '#lib/utils/sidebar-sections.ts';
 
 export interface ContractLabel {
 	name: string;

@@ -22,7 +22,7 @@ To log time, write client notes and check a week from a laptop with Claude Code,
 
 ### Prerequisites
 
-- **Node.js** (v20+) and npm
+- **Node.js** 22.17+ (SvelteKit 3; production uses 22.23.5) and npm
 - **Docker** and Docker Compose (for PostgreSQL)
 - **Rust** toolchain (for Tauri desktop builds)
 - **Xcode Command Line Tools** (macOS — `xcode-select --install`)
@@ -119,7 +119,10 @@ npm run dev                     # or: npm run tauri:dev
 chronolog/
 ├── src/                  # SvelteKit application source
 │   ├── routes/           #   Page routes and API endpoints
-│   ├── lib/              #   Shared libraries, components, server code
+│   ├── lib/              #   Shared libraries, components, server code (imported as `#lib/…`)
+│   ├── service-worker/   #   Offline app shell (own tsconfig)
+│   ├── env.ts            #   Declared server environment variables (`$app/env/private`)
+│   ├── params.ts         #   Route param matchers (uuid, week)
 │   └── hooks.server.ts   #   Auth guard and user sync hook
 ├── src-tauri/            # Tauri 2.0 desktop shell (Rust config)
 ├── static/               # Static assets served by SvelteKit
@@ -128,8 +131,7 @@ chronolog/
 ├── docker-compose.yml    # Local dev stack (PostgreSQL + optional containerised app)
 ├── docker-compose.prod.yml # Production stack (app + PostgreSQL)
 ├── drizzle.config.ts     # Drizzle ORM configuration
-├── svelte.config.js      # SvelteKit configuration
-├── vite.config.ts        # Vite build configuration
+├── vite.config.ts        # Vite build and SvelteKit configuration (SvelteKit 3: no svelte.config.js)
 ├── tsconfig.json         # TypeScript configuration
 ├── eslint.config.js      # ESLint configuration
 ├── package.json          # Dependencies and npm scripts

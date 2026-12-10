@@ -17,7 +17,7 @@ import {
 	setNoteTrashed
 } from './note-titles.svelte';
 import { restoreTrashedNote, showRestorePrompt } from './note-trash';
-import type { DataService } from '$lib/services/data-service';
+import type { DataService } from '#lib/services/data-service.ts';
 
 const TRASHED_ID = 'ACME.20261104.001';
 const LIVE_ID = 'ACME.20261104.002';

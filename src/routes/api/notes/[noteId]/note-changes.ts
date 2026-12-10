@@ -4,11 +4,11 @@
  * wiki-link index when the markdown changed.
  */
 import { json, error } from '@sveltejs/kit';
-import { updateNoteForUser, NoteConflictError } from '$lib/server/db/queries/notes';
-import { updateNoteLinks } from '$lib/server/db/queries/note-links';
-import { contractBelongsToUser } from '$lib/server/db/queries/contracts';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { updateNoteForUser, NoteConflictError } from '#lib/server/db/queries/notes.ts';
+import { updateNoteLinks } from '#lib/server/db/queries/note-links.ts';
+import { contractBelongsToUser } from '#lib/server/db/queries/contracts.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

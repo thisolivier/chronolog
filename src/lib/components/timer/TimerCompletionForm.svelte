@@ -6,9 +6,9 @@
 	import { OntologyCascade } from './ontology-cascade.svelte';
 	import { cascadeIdForSave } from './ontology-cascade';
 	import { describeSaveError } from './save-error';
-	import { formatMinutes, formatTimeRange, parseDuration } from '$lib/utils/duration';
-	import { captureDraft } from '$lib/stores/capture-draft.svelte';
-	import { getDataService } from '$lib/services/context';
+	import { formatMinutes, formatTimeRange, parseDuration } from '#lib/utils/duration.ts';
+	import { captureDraft } from '#lib/stores/capture-draft.svelte.ts';
+	import { getDataService } from '#lib/services/context.ts';
 	import { revealFocusedField } from './visual-viewport.svelte';
 	import type { TimerSaveData } from './timer-api';
 

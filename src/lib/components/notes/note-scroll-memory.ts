@@ -11,7 +11,7 @@
  * The pure parts (storage, the history-return rule) are unit tested in note-scroll-memory.test.ts;
  * `attachNoteScrollMemory` wires them to the editor's DOM.
  */
-import { parseWorkspacePath } from '$lib/stores/navigation-routes';
+import { parseWorkspacePath } from '#lib/stores/navigation-routes.ts';
 
 export const NOTE_POSITIONS_KEY = 'chronolog:note-positions';
 /** Notes remembered per tab; the oldest is dropped beyond this */

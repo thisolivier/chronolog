@@ -4,8 +4,8 @@
  * (ISO 8601, iso-week.ts; 52 or 53 weeks), status one of the UI's states.
  * Each check also yields the week's Monday, which is what identifies a stored status.
  */
-import { isoWeekOf, mondayOfIsoWeek, isoWeeksInYear } from '$lib/utils/iso-week';
-import { isCalendarDate } from '$lib/utils/local-calendar';
+import { isoWeekOf, mondayOfIsoWeek, isoWeeksInYear } from '#lib/utils/iso-week.ts';
+import { isCalendarDate } from '#lib/utils/local-calendar.ts';
 
 export const WEEK_STATUSES = ['Unsubmitted', 'Draft ready', 'Submitted'] as const;
 export type WeekStatus = (typeof WEEK_STATUSES)[number];

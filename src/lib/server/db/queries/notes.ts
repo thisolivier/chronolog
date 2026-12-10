@@ -1,9 +1,9 @@
 import { eq, and, desc, gt, inArray, isNull, like, sql } from "drizzle-orm";
-import { localDateString } from '$lib/utils/local-calendar';
-import { database, notes, noteTimeEntries, contracts, clients, timeEntries } from "$lib/server/db";
-import { decryptNullable, decryptText, encryptNullable } from '$lib/server/crypto/server-cipher';
+import { localDateString } from '#lib/utils/local-calendar.ts';
+import { database, notes, noteTimeEntries, contracts, clients, timeEntries } from "#lib/server/db/index.ts";
+import { decryptNullable, decryptText, encryptNullable } from '#lib/server/crypto/server-cipher.ts';
 import { calculateWordCountFromJson, calculateWordCountFromMarkdown } from './note-word-count';
-import { isUniqueViolation } from '$lib/server/admin-actions';
+import { isUniqueViolation } from '#lib/server/admin-actions.ts';
 
 type NoteRow = typeof notes.$inferSelect;
 
@@ -383,4 +383,4 @@ export async function getLinkedTimeEntriesForNote(noteId: string, userId: string
 export { searchNotesForUser, getNoteTitlesForUser } from './note-search';
 
 // Re-export from shared utility so existing server imports keep working
-export { extractPreviewLines } from '$lib/utils/extract-preview-lines';
+export { extractPreviewLines } from '#lib/utils/extract-preview-lines.ts';

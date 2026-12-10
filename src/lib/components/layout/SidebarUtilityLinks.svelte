@@ -4,7 +4,7 @@
 	be a fixed footer above the timer). Same grammar as the Archived row (053-DR: sentence case, icon and label, colour-muted).
 -->
 <script lang="ts">
-	import { TRASH_PATH } from '$lib/stores/navigation-routes';
+	import { TRASH_PATH } from '#lib/stores/navigation-routes.ts';
 
 	/** Draw the divider above them (when there is no Archived item to sit under) */
 	let { withDivider = false }: { withDivider?: boolean } = $props();

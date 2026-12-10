@@ -2,7 +2,7 @@
  * Tests for the connectivity store behind ConnectionStatus (the real module, not a copy).
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { connectivity } from '$lib/stores/connectivity.svelte';
+import { connectivity } from '#lib/stores/connectivity.svelte.ts';
 
 describe('connectivity store', () => {
 	afterEach(() => {

@@ -1,9 +1,9 @@
+import type { SubmitFunction } from '$app/forms';
+
 /**
  * `use:enhance` callbacks shared by the admin forms (sprint 026-CL): add-forms and inline edits
  * close only when the server accepted the change, so a rejected form keeps what was typed.
  */
-import type { SubmitFunction } from '@sveltejs/kit';
-
 export function closeOnSuccess(close: () => void): SubmitFunction {
 	return () =>
 		async ({ result, update }) => {

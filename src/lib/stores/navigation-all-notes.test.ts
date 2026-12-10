@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { setup } from './navigation-test-setup';
 import { contractDirectory } from './contract-directory.svelte';
-import { labelForPath, titleForRoute } from '$lib/components/layout/navigation-labels';
+import { labelForPath, titleForRoute } from '#lib/components/layout/navigation-labels.ts';
 
 const CONTRACT_A = '11111111-1111-4111-8111-111111111111';
 const CONTRACT_B = '22222222-2222-4222-8222-222222222222';

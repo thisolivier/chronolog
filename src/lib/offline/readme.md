@@ -1,7 +1,7 @@
 # Offline module (sprint 045-CL)
 
 Keeps the app usable without the server: a long-lived read cache, a write outbox that replays on
-reconnect, and the service worker (`src/service-worker.ts`) that serves the app shell for an
+reconnect, and the service worker (`src/service-worker/index.ts`) that serves the app shell for an
 offline reload. Nothing a user types offline is dropped or silently overwritten: a change either
 reaches the server, waits in the queue, or is held until the user decides.
 
@@ -67,8 +67,9 @@ reloads in the editor).
 
 ## Service worker
 
-Registered by the root layout, never in the Tauri desktop app (`kit.serviceWorker.register` is
-off). A new version keeps the kept pages and the previous version's files; `__data.json` is never
+Registered by the root layout as a module worker, never in the Tauri desktop app (SvelteKit's own
+`serviceWorker.register` is off in `vite.config.ts`). It reads its version from `$app/env` and its
+precache list from `$app/manifest` (SvelteKit 3), and has its own `tsconfig.json`. A new version keeps the kept pages and the previous version's files; `__data.json` is never
 cached. Signing in as a different account than the browser's last one deletes the kept pages, the
 runtime cache and the other accounts' read caches (their unsent queues stay, unsent).
 

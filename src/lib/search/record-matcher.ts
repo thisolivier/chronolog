@@ -2,7 +2,7 @@
  * The shared search matcher (sprint 058-DR, design r1 SR-03 / O08). One query interpretation,
  * one matching rule and one rank scale for every search surface: `GET /api/search` (notes and
  * time entries), the `[[` wiki-link picker (`GET /api/notes/search`, notes only) and the picker's
- * offline fallback over the read cache (`$lib/offline/offline-reads.ts`).
+ * offline fallback over the read cache (`#lib/offline/offline-reads.ts`).
  *
  * Pure: no database, no decryption, safe in the browser. Server callers decrypt their candidates
  * (the columns are encrypted at rest, so SQL `ILIKE` can never help) and hand plain fields in.

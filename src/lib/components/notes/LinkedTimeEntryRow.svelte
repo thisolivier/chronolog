@@ -7,10 +7,10 @@
 	Escape cancels. The parent owns which row is confirming and where focus goes.
 -->
 <script lang="ts">
-	import { formatDuration } from '$lib/utils/iso-week';
-	import WikiLinkRenderer from '$lib/components/weekly/WikiLinkRenderer.svelte';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import type { LinkedTimeEntryDisplay } from '$lib/services/types';
+	import { formatDuration } from '#lib/utils/iso-week.ts';
+	import WikiLinkRenderer from '#lib/components/weekly/WikiLinkRenderer.svelte';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import type { LinkedTimeEntryDisplay } from '#lib/services/types.ts';
 
 	interface Props {
 		entry: LinkedTimeEntryDisplay;

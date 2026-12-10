@@ -5,9 +5,9 @@
  * (`record-matcher.ts`); never filter them with SQL `ILIKE`.
  */
 import { and, eq, isNull } from 'drizzle-orm';
-import { database, notes, contracts, clients, timeEntries, deliverables, workTypes } from '$lib/server/db';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { decryptNullable, decryptText } from '$lib/server/crypto/server-cipher';
+import { database, notes, contracts, clients, timeEntries, deliverables, workTypes } from '#lib/server/db/index.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { decryptNullable, decryptText } from '#lib/server/crypto/server-cipher.ts';
 
 /** The owning client and contract, returned with every search hit */
 export type HitContext = {

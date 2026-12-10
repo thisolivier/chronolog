@@ -1,11 +1,11 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { listNotesForUser } from '$lib/server/db/queries/notes';
-import { extractTaskItems } from '$lib/utils/task-items';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { extractMarkdownPreviewLines } from '$lib/utils/markdown-preview-lines';
-import { apiError } from '$lib/server/api-errors';
-import { isUuid } from '$lib/utils/uuid';
+import { listNotesForUser } from '#lib/server/db/queries/notes.ts';
+import { extractTaskItems } from '#lib/utils/task-items.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { extractMarkdownPreviewLines } from '#lib/utils/markdown-preview-lines.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { isUuid } from '#lib/utils/uuid.ts';
 
 /**
  * GET /api/notes/todos[?contractId=X][&all=1]   (sprint 040-CL)

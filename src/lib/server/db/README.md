@@ -56,7 +56,7 @@ Deleting a note sets `notes.deleted_at` (partial index `notes_trash_user_id_idx`
 
 `queries/wiki-link-titles.ts` (sprint 043-CL): `wikiLinkPreviewOptions(userId, notes)` loads, in one query, the titles of every note the given notes link to (trashed targets included), so `GET /api/notes`, `getNoteTitlesForUser` and the trash list read wiki-links as their target's title in titles and previews. `getNoteTitlesForUser` also names a note that only has markdown by its first line.
 
-`queries/global-search.ts` (`searchEverythingForUser`) backs `GET /api/search` and `chronolog search`; `queries/note-search.ts` (`searchNotesForUser`) backs the `[[` picker's `GET /api/notes/search`. Since sprint 058-DR both use the shared matcher in `$lib/server/search/` (see its README): every query word must match a record's own text (note ID, title, body; entry description) or its client/contract identity (plus deliverable and work type for entries), ranked on one scale (exact ID, ID prefix, title, ID substring, content plus identity, body, identity only; newest first within a rank). Rows are decrypted and matched in memory (the columns are encrypted, so no SQL `ILIKE`); trashed notes are never returned. Each hit carries client, contract, `clientColorIndex`, `rank`, `matchedIn`, `matchedContext` and a snippet with match offsets (`$lib/utils/search-snippet.ts`); the `/api/search` limit is per group and `total` counts every match.
+`queries/global-search.ts` (`searchEverythingForUser`) backs `GET /api/search` and `chronolog search`; `queries/note-search.ts` (`searchNotesForUser`) backs the `[[` picker's `GET /api/notes/search`. Since sprint 058-DR both use the shared matcher in `#lib/server/search/` (see its README): every query word must match a record's own text (note ID, title, body; entry description) or its client/contract identity (plus deliverable and work type for entries), ranked on one scale (exact ID, ID prefix, title, ID substring, content plus identity, body, identity only; newest first within a rank). Rows are decrypted and matched in memory (the columns are encrypted, so no SQL `ILIKE`); trashed notes are never returned. Each hit carries client, contract, `clientColorIndex`, `rank`, `matchedIn`, `matchedContext` and a snippet with match offsets (`#lib/utils/search-snippet.ts`); the `/api/search` limit is per group and `total` counts every match.
 
 ## Pinned notes and client order (sprint 039-CL)
 
@@ -80,7 +80,7 @@ Client names are encrypted, so the migration cannot number clients by name: ever
 - **Deliverable or work type**: entries keep a `Formerly: ...` line, then their reference is cleared and the row deleted.
 - **Usage counts**: `getContractUsage` and `getEntryCountsBy` feed the confirm dialogs.
 
-Time entry times (2026-12-07): `start_time` is a range's or timer's start, or the time a total-only entry was made; a total typed over a range keeps it and clears `end_time`. `listTimeEntriesForWeek` / `listTimeEntriesInRange` (and so `getWeeklySummary`) return each day in day order (`$lib/utils/entry-order.ts`; legacy rows without a start by their `created_at` clock time in the caller's timezone). A running timer is only ever `is_draft = true` with no `end_time` (`getRunningTimer` reads `is_draft`); a saved total with a start and no end is not one.
+Time entry times (2026-12-07): `start_time` is a range's or timer's start, or the time a total-only entry was made; a total typed over a range keeps it and clears `end_time`. `listTimeEntriesForWeek` / `listTimeEntriesInRange` (and so `getWeeklySummary`) return each day in day order (`#lib/utils/entry-order.ts`; legacy rows without a start by their `created_at` clock time in the caller's timezone). A running timer is only ever `is_draft = true` with no `end_time` (`getRunningTimer` reads `is_draft`); a saved total with a start and no end is not one.
 
 `queries/entry-references.ts` (`assertEntryReferences`) is the one rule for what an entry may point at: the contract is the user's, the deliverable is on that contract, the work type is under that deliverable (so never without one). Every entry write route calls it (through `entryReferenceProblem` in `src/routes/api/time-entries/entry-input.ts`); `scripts/check-entry-references.mjs` reports existing rows that break it.
 
@@ -121,7 +121,7 @@ timer save, both parts of a split, the first part of a saved entry's split); new
 ## Usage
 
 ```typescript
-import { database, users, clients } from '$lib/server/db';
+import { database, users, clients } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
 
 // Simple query

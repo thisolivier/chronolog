@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { connectivity } from '$lib/stores/connectivity.svelte';
-import { HttpError } from '$lib/services/fetch-helpers';
+import { connectivity } from '#lib/stores/connectivity.svelte.ts';
+import { HttpError } from '#lib/services/fetch-helpers.ts';
 import { NotAvailableOfflineError, runOnlineOnly } from './online-only';
 
 describe('runOnlineOnly (timer split and resume are never queued)', () => {

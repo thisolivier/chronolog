@@ -17,11 +17,13 @@ The auth instance exports a `Session` type used for typing `event.locals` across
 
 ### Environment (`env.ts`)
 
-Server-only module that reads `$env/dynamic/private` at runtime (not build time).
+Server-only module that reads `$app/env/private` (variables declared in `src/env.ts`) at runtime (not build time).
 `getServerEnvironment()` parses the variables once and throws a clear Error naming any missing
 required secret; `hooks.server.ts` calls it at module scope so a misconfigured server refuses to boot.
 During `vite build` the secrets are optional (the Docker image is built without a `.env`).
 `parseServerEnvironment()` is the pure, testable core.
+A new variable must be added to `src/env.ts` first: SvelteKit 3 only exposes declared variables
+(`DATABASE_URL` is the exception, read from `process.env` by `db/index.ts` and the scripts).
 
 ### Field encryption (`crypto/`)
 

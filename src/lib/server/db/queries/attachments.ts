@@ -1,11 +1,11 @@
 import { eq } from 'drizzle-orm';
-import { database, attachments } from '$lib/server/db';
+import { database, attachments } from '#lib/server/db/index.ts';
 import {
 	decryptAttachmentBytes,
 	decryptText,
 	encryptAttachmentBytes,
 	encryptText
-} from '$lib/server/crypto/server-cipher';
+} from '#lib/server/crypto/server-cipher.ts';
 
 export type AttachmentMetadata = {
 	id: string;

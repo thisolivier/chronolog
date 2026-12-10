@@ -3,9 +3,9 @@
  * the open editor session, the loaded note, its backlinks, loading and save status. `showUrlSelection`
  * opens whatever the URL selects: an existing note, a draft (`/notes/<contract>/new`) or nothing.
  */
-import type { DataService } from '$lib/services/data-service';
-import type { NavigationContext } from '$lib/stores/navigation.svelte';
-import type { Backlink, NoteDetail } from '$lib/services/types';
+import type { DataService } from '#lib/services/data-service.ts';
+import type { NavigationContext } from '#lib/stores/navigation.svelte.ts';
+import type { Backlink, NoteDetail } from '#lib/services/types.ts';
 import { waitForNoteSaves, type SaveStatus } from './note-autosave';
 import { endNoteDraft, startNoteDraft } from './note-draft.svelte';
 import { getCachedNoteTitle, rememberNoteTitle } from './note-titles.svelte';

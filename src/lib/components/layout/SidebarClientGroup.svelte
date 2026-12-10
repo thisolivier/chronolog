@@ -19,10 +19,10 @@
 	Alt+ArrowUp / Alt+ArrowDown.
 -->
 <script lang="ts">
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import ContractTileRepeat from '$lib/components/identity/ContractTileRepeat.svelte';
-	import type { ClientGroup } from '$lib/utils/group-contracts-by-client';
-	import type { ContractsByClientResult } from '$lib/services/types';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import ContractTileRepeat from '#lib/components/identity/ContractTileRepeat.svelte';
+	import type { ClientGroup } from '#lib/utils/group-contracts-by-client.ts';
+	import type { ContractsByClientResult } from '#lib/services/types.ts';
 	import type { ClientReorderController } from './client-reorder.svelte';
 
 	let {

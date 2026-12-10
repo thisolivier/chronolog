@@ -18,13 +18,13 @@
 -->
 <script lang="ts">
 	import NoteListNewNoteButton from './NoteListNewNoteButton.svelte';
-	import ContractTileRepeat from '$lib/components/identity/ContractTileRepeat.svelte';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
+	import ContractTileRepeat from '#lib/components/identity/ContractTileRepeat.svelte';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
 	import { ALL_NOTES_LABEL } from './navigation-labels';
 	import type { NoteContextOwnership } from './note-context-ownership';
-	import type { NoteSortOrder } from '$lib/components/notes/note-sort';
-	import type { ContractsByClientResult } from '$lib/services/types';
-	import type { ContractLabel } from '$lib/stores/contract-directory.svelte';
+	import type { NoteSortOrder } from '#lib/components/notes/note-sort.ts';
+	import type { ContractsByClientResult } from '#lib/services/types.ts';
+	import type { ContractLabel } from '#lib/stores/contract-directory.svelte.ts';
 
 	interface Props {
 		listHeader: NoteContextOwnership['listHeader'];

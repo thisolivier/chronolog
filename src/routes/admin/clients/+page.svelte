@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import ClientRow from '$lib/components/admin/ClientRow.svelte';
-	import AdminBreadcrumb from '$lib/components/admin/AdminBreadcrumb.svelte';
-	import FormFeedback from '$lib/components/admin/FormFeedback.svelte';
-	import { closeOnSuccess, escapeCancels } from '$lib/components/admin/form-enhancers';
-	import { CLIENT_COLORS, findSharedClientColors, suggestClientColorIndex } from '$lib/utils/client-colors';
+	import ClientRow from '#lib/components/admin/ClientRow.svelte';
+	import AdminBreadcrumb from '#lib/components/admin/AdminBreadcrumb.svelte';
+	import FormFeedback from '#lib/components/admin/FormFeedback.svelte';
+	import { closeOnSuccess, escapeCancels } from '#lib/components/admin/form-enhancers.ts';
+	import { CLIENT_COLORS, findSharedClientColors, suggestClientColorIndex } from '#lib/utils/client-colors.ts';
 
 	let { data, form } = $props();
 

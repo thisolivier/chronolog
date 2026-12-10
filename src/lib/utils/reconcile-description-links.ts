@@ -1,4 +1,4 @@
-import { parseWikiLinkText } from '$lib/components/notes/extensions/wiki-link';
+import { parseWikiLinkText } from '#lib/components/notes/extensions/wiki-link.ts';
 
 /**
  * Parsed link from a description text.

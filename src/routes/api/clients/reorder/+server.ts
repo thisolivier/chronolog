@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { reorderClientsForUser } from '$lib/server/db/queries/client-order';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
-import { isUuid } from '$lib/utils/uuid';
+import { reorderClientsForUser } from '#lib/server/db/queries/client-order.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
+import { isUuid } from '#lib/utils/uuid.ts';
 import { unauthorized } from '../../admin-input';
 
 /**

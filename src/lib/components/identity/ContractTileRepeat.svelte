@@ -10,8 +10,8 @@
 	background clipped to the content), so a repeat squeezed to nothing leaves a single gap behind.
 -->
 <script lang="ts">
-	import { getClientDotClass } from '$lib/utils/client-colors';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { getClientDotClass } from '#lib/utils/client-colors.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 	import { TILE_MOTIFS, tileMaskStyle } from './tile-library';
 	import { effectiveTileIndex } from './tile-allocation';
 

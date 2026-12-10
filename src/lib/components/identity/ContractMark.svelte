@@ -14,9 +14,9 @@
 	name; without one it is decorative (the label text beside it names the contract).
 -->
 <script lang="ts">
-	import { getClientDotClass, getClientMarkTextClass } from '$lib/utils/client-colors';
+	import { getClientDotClass, getClientMarkTextClass } from '#lib/utils/client-colors.ts';
 	import { contractInitials } from './contract-initials';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 	import { TILE_MOTIFS, tileMaskStyle } from './tile-library';
 	import { effectiveTileIndex } from './tile-allocation';
 

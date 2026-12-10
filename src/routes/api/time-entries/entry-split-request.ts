@@ -1,14 +1,14 @@
 /**
  * Splitting a saved entry (`POST /api/time-entries/[id]/split`): reading the body and the pure
  * wall-clock rules, without touching the database. The route checks references and runs the
- * transaction (`$lib/server/db/queries/time-entry-split.ts`).
+ * transaction (`#lib/server/db/queries/time-entry-split.ts`).
  *
  * Moments are the caller's local `YYYY-MM-DDTHH:MM[:SS]`, as in the timer split (sprint 056-DR).
  * The first part is `start..boundary`, the second `boundary..end`; `start` and `end` default to the
  * entry's own (the outer From / To can be moved in the same request).
  */
-import { calculateTimerDurationMinutes } from '$lib/server/db/queries/timer-duration';
-import type { EntrySplitContent, EntrySplitRequest } from '$lib/server/db/queries/time-entry-split';
+import { calculateTimerDurationMinutes } from '#lib/server/db/queries/timer-duration.ts';
+import type { EntrySplitContent, EntrySplitRequest } from '#lib/server/db/queries/time-entry-split.ts';
 import { parseExpectedMoment, parseLocalMoment, sameMoment } from '../timer/timer-moments';
 import { MAXIMUM_TIMER_SECONDS, wallClockSeconds, type LocalMoment } from '../timer/timer-start-rules';
 

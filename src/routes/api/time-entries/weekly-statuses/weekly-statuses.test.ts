@@ -6,8 +6,8 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { database, users, weeklyStatuses } from '$lib/server/db';
-import { normaliseWeeklyStatusRows } from '$lib/server/db/queries/weekly-statuses';
+import { database, users, weeklyStatuses } from '#lib/server/db/index.ts';
+import { normaliseWeeklyStatusRows } from '#lib/server/db/queries/weekly-statuses.ts';
 import * as weeklyStatusesRoute from './+server';
 import * as weeklyRoute from '../weekly/+server';
 

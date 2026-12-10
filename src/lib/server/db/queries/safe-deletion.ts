@@ -17,14 +17,14 @@
  */
 
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import { database } from '$lib/server/db';
-import { clients } from '$lib/server/db/schema/clients';
-import { contracts } from '$lib/server/db/schema/contracts';
-import { deliverables } from '$lib/server/db/schema/deliverables';
-import { workTypes } from '$lib/server/db/schema/work-types';
-import { timeEntries } from '$lib/server/db/schema/time-entries';
-import { notes } from '$lib/server/db/schema/notes';
-import { decryptNullable, decryptText, encryptText } from '$lib/server/crypto/server-cipher';
+import { database } from '#lib/server/db/index.ts';
+import { clients } from '#lib/server/db/schema/clients.ts';
+import { contracts } from '#lib/server/db/schema/contracts.ts';
+import { deliverables } from '#lib/server/db/schema/deliverables.ts';
+import { workTypes } from '#lib/server/db/schema/work-types.ts';
+import { timeEntries } from '#lib/server/db/schema/time-entries.ts';
+import { notes } from '#lib/server/db/schema/notes.ts';
+import { decryptNullable, decryptText, encryptText } from '#lib/server/crypto/server-cipher.ts';
 import { appendFormerlyLine } from './formerly-line';
 import { listContractRefsForUser } from './contracts';
 

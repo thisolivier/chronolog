@@ -1,14 +1,14 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { getServerEnvironment } from '$lib/server/env';
-import { deviceCookieValue } from '$lib/server/device-gate/device-key';
+import { getServerEnvironment } from '#lib/server/env.ts';
+import { deviceCookieValue } from '#lib/server/device-gate/device-key.ts';
 import {
 	attemptDeviceKey,
 	clientIpAddress,
 	DEVICE_COOKIE_MAX_AGE_SECONDS,
 	DEVICE_COOKIE_NAME,
 	hasValidDeviceCookie
-} from '$lib/server/device-gate/gate';
+} from '#lib/server/device-gate/gate.ts';
 
 /** A device that is already unlocked (or a dev server with the gate off) goes straight on. */
 export const load: PageServerLoad = async (event) => {

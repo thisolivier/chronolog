@@ -5,7 +5,7 @@
 	 * default (focused, primary) and deleting is the secondary, explicitly named choice.
 	 */
 	import { enhance } from '$app/forms';
-	import { describeUsage, hasRecordedWork, type UsageSummaryInput } from '$lib/utils/usage-summary';
+	import { describeUsage, hasRecordedWork, type UsageSummaryInput } from '#lib/utils/usage-summary.ts';
 
 	interface Props {
 		title: string;

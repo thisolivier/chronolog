@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { createWorkType, listWorkTypesForDeliverable } from '$lib/server/db/queries/work-types';
-import { getDeliverableForUser } from '$lib/server/db/queries/deliverables';
-import { readJsonObject } from '$lib/server/api-request';
-import { apiError } from '$lib/server/api-errors';
+import { createWorkType, listWorkTypesForDeliverable } from '#lib/server/db/queries/work-types.ts';
+import { getDeliverableForUser } from '#lib/server/db/queries/deliverables.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { apiError } from '#lib/server/api-errors.ts';
 import {
 	firstProblem,
 	notFound,

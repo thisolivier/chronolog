@@ -6,10 +6,10 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq, inArray, sql } from 'drizzle-orm';
-import { database, clients, contracts, notes, users } from '$lib/server/db';
-import { createNoteForUser, getNoteForUser } from '$lib/server/db/queries/notes';
-import { deleteNoteForUser } from '$lib/server/db/queries/note-trash';
-import { createClient } from '$lib/server/db/queries/clients';
+import { database, clients, contracts, notes, users } from '#lib/server/db/index.ts';
+import { createNoteForUser, getNoteForUser } from '#lib/server/db/queries/notes.ts';
+import { deleteNoteForUser } from '#lib/server/db/queries/note-trash.ts';
+import { createClient } from '#lib/server/db/queries/clients.ts';
 import * as pinRoute from './[noteId]/pin/+server';
 import * as notesRoute from './+server';
 

@@ -1,5 +1,5 @@
 /** Client-side shapes of `GET /api/search` (sprint 042-CL); dates arrive as strings. */
-import type { NoteSearchHit, TimeEntrySearchHit } from '$lib/server/db/queries/global-search';
+import type { NoteSearchHit, TimeEntrySearchHit } from '#lib/server/db/queries/global-search.ts';
 
 export type NoteHit = Omit<NoteSearchHit, 'updatedAt'> & { updatedAt: string };
 export type TimeEntryHit = TimeEntrySearchHit;

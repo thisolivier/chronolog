@@ -6,7 +6,7 @@ const getAuthUserById = vi.fn();
 const ensureAppUser = vi.fn();
 
 vi.mock('./token-store', () => ({ resolveApiToken, getAuthUserById }));
-vi.mock('$lib/server/db/queries/app-user', () => ({ ensureAppUser }));
+vi.mock('#lib/server/db/queries/app-user.ts', () => ({ ensureAppUser }));
 
 const { authenticateBearer, authFailureLimiter } = await import('./bearer');
 

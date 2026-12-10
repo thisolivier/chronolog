@@ -4,8 +4,8 @@
 	and offers to open the note in the workspace.
 -->
 <script lang="ts">
-	import { getDataService } from '$lib/services/context';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
+	import { getDataService } from '#lib/services/context.ts';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
 	import { restoreTrashedNote } from './note-trash';
 	import { formatDeletedDate, purgeLabel, type TrashedNote } from './trash-view';
 

@@ -2,16 +2,16 @@
  * Input checks shared by `POST /api/time-entries` and `PUT`/`PATCH /api/time-entries/[id]`
  * (sprint 029-CL): date and UUID formats, the `duration` text the UI's fields accept, and (sprint
  * 032-CL) the one reference rule: contract is the caller's, deliverable on that contract, work type
- * under that deliverable (`$lib/server/db/queries/entry-references.ts`).
+ * under that deliverable (`#lib/server/db/queries/entry-references.ts`).
  */
 
-import { apiError } from '$lib/server/api-errors';
+import { apiError } from '#lib/server/api-errors.ts';
 import {
 	assertEntryReferences,
 	EntryReferenceError,
 	type EntryReferences
-} from '$lib/server/db/queries/entry-references';
-import { parseDuration, validateDurationMinutes } from '$lib/utils/duration';
+} from '#lib/server/db/queries/entry-references.ts';
+import { parseDuration, validateDurationMinutes } from '#lib/utils/duration.ts';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 export const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

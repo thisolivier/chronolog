@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { listTrashedNotesForUser } from '$lib/server/db/queries/notes';
+import { listTrashedNotesForUser } from '#lib/server/db/queries/notes.ts';
 
 /**
  * GET /api/notes/trash  (sprint 037-CL)

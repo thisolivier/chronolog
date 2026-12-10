@@ -1,6 +1,6 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getNoteTitlesForUser } from '$lib/server/db/queries/notes';
+import { getNoteTitlesForUser } from '#lib/server/db/queries/notes.ts';
 
 const MAX_IDS = 100;
 

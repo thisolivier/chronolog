@@ -1,5 +1,5 @@
 <script lang="ts">
-	import FindBar from '$lib/components/find/FindBar.svelte';
+	import FindBar from '#lib/components/find/FindBar.svelte';
 	/**
 	 * The note editor panel: one NoteEditor per editor session, with header, backlinks, linked
 	 * time entries and attachments (`NoteLinkedPanels`, collapsed on a short landscape phone). Split in sprint 043-CL: what it shows lives in `NotePanelState`
@@ -8,19 +8,19 @@
 	 * `NoteTrashToastHost` so it survives this panel unmounting (phone).
 	 */
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { OFFLINE_ID_REMAPPED_EVENT } from '$lib/offline/offline-session.svelte';
-	import { OUTBOX_RESOLVED_EVENT } from '$lib/offline/outbox-resolve';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { getDataService } from '$lib/services/context';
-	import NoteEditor from '$lib/components/notes/NoteEditor.svelte';
-	import NoteEditorHeader from '$lib/components/notes/NoteEditorHeader.svelte';
-	import NoteLinkedPanels from '$lib/components/notes/NoteLinkedPanels.svelte';
-	import { noteDraft } from '$lib/components/notes/note-draft.svelte';
-	import { requestNoteTitles } from '$lib/components/notes/note-titles.svelte';
-	import { useNoteNavigation } from '$lib/components/notes/note-navigation';
-	import { NotePanelState } from '$lib/components/notes/note-panel-state.svelte';
-	import { createNotePanelActions } from '$lib/components/notes/note-panel-actions';
-	import '$lib/components/notes/print-styles.css';
+	import { OFFLINE_ID_REMAPPED_EVENT } from '#lib/offline/offline-session.svelte.ts';
+	import { OUTBOX_RESOLVED_EVENT } from '#lib/offline/outbox-resolve.ts';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { getDataService } from '#lib/services/context.ts';
+	import NoteEditor from '#lib/components/notes/NoteEditor.svelte';
+	import NoteEditorHeader from '#lib/components/notes/NoteEditorHeader.svelte';
+	import NoteLinkedPanels from '#lib/components/notes/NoteLinkedPanels.svelte';
+	import { noteDraft } from '#lib/components/notes/note-draft.svelte.ts';
+	import { requestNoteTitles } from '#lib/components/notes/note-titles.svelte.ts';
+	import { useNoteNavigation } from '#lib/components/notes/note-navigation.ts';
+	import { NotePanelState } from '#lib/components/notes/note-panel-state.svelte.ts';
+	import { createNotePanelActions } from '#lib/components/notes/note-panel-actions.ts';
+	import '#lib/components/notes/print-styles.css';
 	import { noteContextOwnership } from './note-context-ownership';
 	import { shellPresentation } from './shell-presentation.svelte';
 

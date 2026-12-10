@@ -1,9 +1,9 @@
 /**
  * Reads the body of `POST /api/timer/split` (sprint 056-DR) without touching the database. The
  * route then checks references (`entryReferenceProblem`) and runs the transaction
- * (`$lib/server/db/queries/timer-split.ts`).
+ * (`#lib/server/db/queries/timer-split.ts`).
  */
-import type { EntryContent, SplitRequest } from '$lib/server/db/queries/timer-split';
+import type { EntryContent, SplitRequest } from '#lib/server/db/queries/timer-split.ts';
 import { parseExpectedMoment, parseLocalMoment } from './timer-moments';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

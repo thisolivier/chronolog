@@ -1,4 +1,4 @@
-import type { NoteSummary } from '$lib/services/types';
+import type { NoteSummary } from '#lib/services/types.ts';
 
 /**
  * Note list order: pinned notes first, most recently pinned on top (sprint 039-CL), then newest by

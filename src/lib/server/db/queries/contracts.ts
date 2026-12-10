@@ -1,13 +1,13 @@
 import { eq, and, or, inArray, isNull, sql } from 'drizzle-orm';
-import { database, contracts, clients, notes } from '$lib/server/db';
+import { database, contracts, clients, notes } from '#lib/server/db/index.ts';
 import {
 	decryptNullable,
 	decryptText,
 	encryptNullable,
 	encryptText
-} from '$lib/server/crypto/server-cipher';
+} from '#lib/server/crypto/server-cipher.ts';
 import { compareNames } from './clients';
-import { allocateTileIndex, effectiveTileIndex } from '$lib/components/identity/tile-allocation';
+import { allocateTileIndex, effectiveTileIndex } from '#lib/components/identity/tile-allocation.ts';
 
 type ContractRow = typeof contracts.$inferSelect;
 

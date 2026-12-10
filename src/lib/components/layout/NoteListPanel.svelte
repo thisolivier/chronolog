@@ -7,19 +7,19 @@
 -->
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
-	import { getDataService } from '$lib/services/context';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
+	import { getDataService } from '#lib/services/context.ts';
 	import NoteListRow from './NoteListRow.svelte';
 	import NoteListHeader from './NoteListHeader.svelte';
-	import { startNoteDraft, endNoteDraft } from '$lib/components/notes/note-draft.svelte';
-	import { onNoteEvent } from '$lib/components/notes/note-events';
-	import { sortNotes, loadSortPreference, saveSortPreference, type NoteSortOrder } from '$lib/components/notes/note-sort';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { startNoteDraft, endNoteDraft } from '#lib/components/notes/note-draft.svelte.ts';
+	import { onNoteEvent } from '#lib/components/notes/note-events.ts';
+	import { sortNotes, loadSortPreference, saveSortPreference, type NoteSortOrder } from '#lib/components/notes/note-sort.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 	import { noteContextOwnership } from './note-context-ownership';
 	import { shellPresentation } from './shell-presentation.svelte';
-	import type { NoteSummary } from '$lib/services/types';
-	import { OUTBOX_REPLAYED_EVENT } from '$lib/offline/offline-session.svelte';
-	import { OUTBOX_RESOLVED_EVENT } from '$lib/offline/outbox-resolve';
+	import type { NoteSummary } from '#lib/services/types.ts';
+	import { OUTBOX_REPLAYED_EVENT } from '#lib/offline/offline-session.svelte.ts';
+	import { OUTBOX_RESOLVED_EVENT } from '#lib/offline/outbox-resolve.ts';
 
 	const navigationContext = getNavigationContext();
 	const dataService = getDataService();

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { database, users, clients, contracts, notes, timeEntries, attachments } from '$lib/server/db';
+import { database, users, clients, contracts, notes, timeEntries, attachments } from '#lib/server/db/index.ts';
 import { createClient, getClientForUser, listClientsForUser } from './clients';
 import { createContract, listContractsWithClientForUser } from './contracts';
 import { createTimeEntry, listTimeEntriesForWeek } from './time-entries';

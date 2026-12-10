@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { getTotalTime, type TotalTimeContractSelection } from '$lib/server/db/queries/time-entries-total';
-import { isCalendarDate } from '$lib/utils/local-calendar';
-import { isUuid } from '$lib/utils/uuid';
+import { getTotalTime, type TotalTimeContractSelection } from '#lib/server/db/queries/time-entries-total.ts';
+import { isCalendarDate } from '#lib/utils/local-calendar.ts';
+import { isUuid } from '#lib/utils/uuid.ts';
 import type { RequestHandler } from './$types';
 
 /** `contracts=all` is every contract; an empty or missing value is none (a zero total). */

@@ -3,9 +3,9 @@
  * cached) with the queued items laid over it. Reads always go through this, online too, so a
  * held or not-yet-replayed change never seems to vanish when a fresh server copy arrives.
  */
-import type { NoteDetail, NoteSummary, TimeEntryDisplay, WeekData } from '$lib/services/types';
-import { extractPreviewLines } from '$lib/utils/extract-preview-lines';
-import { extractMarkdownPreviewLines } from '$lib/utils/markdown-preview-lines';
+import type { NoteDetail, NoteSummary, TimeEntryDisplay, WeekData } from '#lib/services/types.ts';
+import { extractPreviewLines } from '#lib/utils/extract-preview-lines.ts';
+import { extractMarkdownPreviewLines } from '#lib/utils/markdown-preview-lines.ts';
 import type { NoteCreateItem, NoteFieldValues, OutboxItem } from './outbox-types';
 
 export function previewLines(fields: NoteFieldValues): { firstLine: string; secondLine: string } {

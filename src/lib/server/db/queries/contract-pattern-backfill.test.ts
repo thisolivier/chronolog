@@ -7,9 +7,9 @@
 import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq, inArray, sql } from 'drizzle-orm';
-import { database, clients, contracts, users } from '$lib/server/db';
-import { encryptText } from '$lib/server/crypto/server-cipher';
-import { fnv1a32, LEGACY_TILE_COUNT, TILE_COUNT, tileIndexForContract } from '$lib/components/identity/tile-library';
+import { database, clients, contracts, users } from '#lib/server/db/index.ts';
+import { encryptText } from '#lib/server/crypto/server-cipher.ts';
+import { fnv1a32, LEGACY_TILE_COUNT, TILE_COUNT, tileIndexForContract } from '#lib/components/identity/tile-library.ts';
 import { createContract, updateContract } from './contracts';
 
 const MIGRATION_PATH = new URL('../../../../../drizzle/0012_contract_pattern_index.sql', import.meta.url);

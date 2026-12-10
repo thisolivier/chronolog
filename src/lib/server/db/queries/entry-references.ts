@@ -13,8 +13,8 @@
  */
 
 import { and, eq } from 'drizzle-orm';
-import { database, clients, contracts, deliverables, workTypes } from '$lib/server/db';
-import { decryptText } from '$lib/server/crypto/server-cipher';
+import { database, clients, contracts, deliverables, workTypes } from '#lib/server/db/index.ts';
+import { decryptText } from '#lib/server/crypto/server-cipher.ts';
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

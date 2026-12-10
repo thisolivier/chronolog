@@ -3,7 +3,7 @@
  * the timer change the one live draft in place, so a replay hours later could not be trusted.
  * Offline they fail at once with a clear message instead of a network error.
  */
-import { connectivity } from '$lib/stores/connectivity.svelte';
+import { connectivity } from '#lib/stores/connectivity.svelte.ts';
 import { isOfflineError } from './replay-transport';
 
 /** A saved entry whose changes still wait in the outbox cannot be split until they are sent */

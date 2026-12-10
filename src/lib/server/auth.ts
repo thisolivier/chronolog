@@ -1,9 +1,9 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { twoFactor } from 'better-auth/plugins';
-import { database } from '$lib/server/db';
-import * as authSchema from '$lib/server/db/auth-schema';
-import { getServerEnvironment } from '$lib/server/env';
+import { database } from '#lib/server/db/index.ts';
+import * as authSchema from '#lib/server/db/auth-schema.ts';
+import { getServerEnvironment } from '#lib/server/env.ts';
 
 // Throws at boot when BETTER_AUTH_SECRET / ENCRYPTION_KEY are missing (not during build).
 const serverEnvironment = getServerEnvironment();

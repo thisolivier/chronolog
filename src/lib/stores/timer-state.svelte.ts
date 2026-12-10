@@ -13,7 +13,7 @@ import {
 	createDesktopTimerPusher,
 	isDesktopShell,
 	toDesktopTimerState
-} from '$lib/desktop/bridge';
+} from '#lib/desktop/bridge.ts';
 
 const TIMER_STATE_KEY = Symbol('timer-state');
 

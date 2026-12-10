@@ -1,5 +1,5 @@
 import { listTimeEntriesForWeek, type TimeEntryWithContext } from './time-entries';
-import { getWeekDates } from '$lib/utils/iso-week';
+import { getWeekDates } from '#lib/utils/iso-week.ts';
 
 /** Time entries grouped by day, with daily total. */
 export type DayGroup = {
@@ -18,7 +18,7 @@ export type WeeklySummary = {
 /**
  * Get time entries for a week grouped by day, with totals.
  * Returns all 7 days (Mon-Sun), even if empty; each day's entries in day order
- * (`$lib/utils/entry-order`), legacy entries placed by their creation time in `timeZone`.
+ * (`#lib/utils/entry-order.ts`), legacy entries placed by their creation time in `timeZone`.
  */
 export async function getWeeklySummary(
 	userId: string,

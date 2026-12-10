@@ -15,12 +15,12 @@
 	import SaveStatusIndicator from './SaveStatusIndicator.svelte';
 	import NoteCodeCopyButton from './NoteCodeCopyButton.svelte';
 	import NoteActionsMenu from './NoteActionsMenu.svelte';
-	import OutboxMarker from '$lib/offline/OutboxMarker.svelte';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import ContractTileRepeat from '$lib/components/identity/ContractTileRepeat.svelte';
+	import OutboxMarker from '#lib/offline/OutboxMarker.svelte';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import ContractTileRepeat from '#lib/components/identity/ContractTileRepeat.svelte';
 	import type { SaveStatus } from './note-autosave';
-	import type { ContractOption } from '$lib/services/types';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import type { ContractOption } from '#lib/services/types.ts';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 
 	interface Props {
 		/** null while the note is an unsaved draft */

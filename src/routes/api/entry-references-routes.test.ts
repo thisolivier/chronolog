@@ -4,13 +4,13 @@
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { and, eq } from 'drizzle-orm';
-import { database, timeEntries } from '$lib/server/db';
-import { createTimeEntry, getTimeEntryForUser } from '$lib/server/db/queries/time-entries';
+import { database, timeEntries } from '#lib/server/db/index.ts';
+import { createTimeEntry, getTimeEntryForUser } from '#lib/server/db/queries/time-entries.ts';
 import {
 	removeEntryReferenceFixture,
 	seedEntryReferenceFixture,
 	type EntryReferenceFixture
-} from '$lib/server/db/queries/entry-reference-fixture';
+} from '#lib/server/db/queries/entry-reference-fixture.ts';
 import * as timerStart from './timer/start/+server';
 import * as timerSave from './timer/save/+server';
 import * as timeEntriesRoute from './time-entries/+server';

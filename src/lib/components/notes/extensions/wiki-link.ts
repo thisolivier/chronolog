@@ -31,7 +31,7 @@ export const WikiLinkPluginKey = new PluginKey('wikiLink');
 export const MAX_PICKER_QUERY_LENGTH = 80;
 
 /** Parse the interior text of a `[[...]]` wiki-link (pure; shared with previews and titles). */
-import { parseWikiLinkText } from '$lib/utils/wiki-link-text';
+import { parseWikiLinkText } from '#lib/utils/wiki-link-text.ts';
 export { parseWikiLinkText };
 
 /**

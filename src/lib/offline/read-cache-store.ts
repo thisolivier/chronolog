@@ -5,7 +5,7 @@
  *
  * Plain IndexedDB, no wrapper library: three operations (load all, put, delete) do not need one.
  */
-import type { ReadCachePersistence } from '$lib/services/fetch-helpers';
+import type { ReadCachePersistence } from '#lib/services/fetch-helpers.ts';
 
 const DATABASE_PREFIX = 'chronolog-reads-';
 const STORE_NAME = 'reads';

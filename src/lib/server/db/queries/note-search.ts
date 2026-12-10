@@ -1,10 +1,10 @@
 import { eq, and, inArray, isNull } from 'drizzle-orm';
-import { database, notes, contracts, clients } from '$lib/server/db';
-import { extractPreviewLines } from '$lib/utils/extract-preview-lines';
-import { extractMarkdownPreviewLines } from '$lib/utils/markdown-preview-lines';
-import { noteDisplayTitle } from '$lib/utils/note-display-title';
-import { decryptNullable } from '$lib/server/crypto/server-cipher';
-import type { MatchRange, SearchSnippet } from '$lib/utils/search-snippet';
+import { database, notes, contracts, clients } from '#lib/server/db/index.ts';
+import { extractPreviewLines } from '#lib/utils/extract-preview-lines.ts';
+import { extractMarkdownPreviewLines } from '#lib/utils/markdown-preview-lines.ts';
+import { noteDisplayTitle } from '#lib/utils/note-display-title.ts';
+import { decryptNullable } from '#lib/server/crypto/server-cipher.ts';
+import type { MatchRange, SearchSnippet } from '#lib/utils/search-snippet.ts';
 import {
 	matchNote,
 	parseSearchQuery,
@@ -13,21 +13,21 @@ import {
 	type ContextField,
 	type RecordMatch,
 	type SearchQuery
-} from '$lib/server/search/record-matcher';
+} from '#lib/server/search/record-matcher.ts';
 import {
 	hitContextOf,
 	loadNoteCandidates,
 	noteRecencyKey,
 	type HitContext,
 	type NoteCandidate
-} from '$lib/server/search/search-candidates';
-import { noteExcerpt } from '$lib/server/search/search-excerpts';
+} from '#lib/server/search/search-candidates.ts';
+import { noteExcerpt } from '#lib/server/search/search-excerpts.ts';
 import { wikiLinkPreviewOptions } from './wiki-link-titles';
 
 /**
  * Note search for the `[[` picker (`GET /api/notes/search`) and title lookup.
  *
- * Matching and ranking are the shared matcher in `$lib/server/search/` (sprint 058-DR), the same
+ * Matching and ranking are the shared matcher in `#lib/server/search/` (sprint 058-DR), the same
  * one `GET /api/search` uses, so a query orders notes identically on both surfaces.
  * `notes.title`, `notes.content`, `notes.content_json` and the contract/client names are encrypted
  * at rest, so every match is done in memory after decrypting the user's notes. Never filter these

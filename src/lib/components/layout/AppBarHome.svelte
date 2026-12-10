@@ -5,7 +5,7 @@
 	AppShell (desktop, tablet, phone, /search), SettingsShell and the trash page.
 -->
 <script lang="ts">
-	import { getNavigationContext } from '$lib/stores/navigation.svelte';
+	import { getNavigationContext } from '#lib/stores/navigation.svelte.ts';
 	import HistoryButtons from './HistoryButtons.svelte';
 
 	interface Props {

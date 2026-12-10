@@ -10,8 +10,8 @@
 	and a phone keeps its keyboard; `onChoose` runs on click / tap.
 -->
 <script lang="ts">
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import { formatSmartDate } from '$lib/utils/format-date';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { formatSmartDate } from '#lib/utils/format-date.ts';
 	import type { LinkPickerItem } from './link-targets';
 	import type { LinkPickerStatus } from './link-picker-search.svelte';
 

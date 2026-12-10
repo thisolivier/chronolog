@@ -7,7 +7,7 @@ One query interpretation, one matching rule and one rank scale for every search 
   `chronolog search`.
 - `GET /api/notes/search` (`db/queries/note-search.ts`): the `[[` wiki-link picker in the editor
   and the time entry description's link input. Notes only: notes are the only link target (O09).
-- The picker's offline fallback (`$lib/offline/offline-reads.ts` `searchCachedNotes`, and queued
+- The picker's offline fallback (`#lib/offline/offline-reads.ts` `searchCachedNotes`, and queued
   notes in `offline-data-service.ts`), over the read cache.
 
 Every searched column is encrypted at rest, so candidates are loaded and decrypted once per
@@ -18,7 +18,7 @@ lower-cased once per candidate.
 
 ## Files
 
-- **record-matcher.ts** — re-exports the pure matcher from `$lib/search/record-matcher.ts`
+- **record-matcher.ts** — re-exports the pure matcher from `#lib/search/record-matcher.ts`
   (browser-safe, also used offline): `parseSearchQuery`, `matchNote`, `matchTimeEntry`,
   `rankCandidates`, `sortByRecency`, `compareRanked`, `SEARCH_RANK`, `highlightNeedles`.
 - **search-candidates.ts** — `loadNoteCandidates(userId)` (non-trashed notes, body behind
@@ -26,7 +26,7 @@ lower-cased once per candidate.
   `loadTimeEntryCandidates(userId)` (with deliverable and work type names), decrypted, each with its
   client/contract identity and `clientColorIndex`; recency keys; `hitContextOf`.
 - **search-excerpts.ts** — `noteExcerpt` (title highlights, body snippet) and `timeEntryExcerpt`,
-  built on `$lib/utils/search-snippet.ts`.
+  built on `#lib/utils/search-snippet.ts`.
 
 ## Algorithm
 

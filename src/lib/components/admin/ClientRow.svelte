@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { CLIENT_COLORS, getClientDotClass } from '$lib/utils/client-colors';
-	import type { UsageSummaryInput } from '$lib/utils/usage-summary';
+	import { CLIENT_COLORS, getClientDotClass } from '#lib/utils/client-colors.ts';
+	import type { UsageSummaryInput } from '#lib/utils/usage-summary.ts';
 	import DeleteImpactDialog from './DeleteImpactDialog.svelte';
 	import { escapeCancels, closeOnSuccess } from './form-enhancers';
 

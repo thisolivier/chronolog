@@ -4,11 +4,11 @@ import {
 	createContract,
 	listContractsWithClientForUser,
 	verifyClientOwnership
-} from '$lib/server/db/queries/contracts';
-import { createClient, nextClientColorIndex } from '$lib/server/db/queries/clients';
-import { isUniqueViolation } from '$lib/server/admin-actions';
+} from '#lib/server/db/queries/contracts.ts';
+import { createClient, nextClientColorIndex } from '#lib/server/db/queries/clients.ts';
+import { isUniqueViolation } from '#lib/server/admin-actions.ts';
 import { duplicateShortCode, notFound } from '../admin-input';
-import { isUuid } from '$lib/utils/uuid';
+import { isUuid } from '#lib/utils/uuid.ts';
 
 /** GET /api/contracts — the user's visible contracts (not archived, not system), with client info */
 export const GET: RequestHandler = async ({ locals }) => {

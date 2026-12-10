@@ -3,7 +3,7 @@
 		parseDuration,
 		formatMinutes,
 		DURATION_PLACEHOLDER
-	} from '$lib/utils/duration';
+	} from '#lib/utils/duration.ts';
 
 	/**
 	 * Text input for a duration or time range, shared by every entry form. Shows what the

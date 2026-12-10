@@ -4,7 +4,7 @@
  * so an open editor's next autosave is not refused as a conflict.
  */
 import { and, eq } from 'drizzle-orm';
-import { database, notes } from '$lib/server/db';
+import { database, notes } from '#lib/server/db/index.ts';
 import { notInTrash } from './notes';
 
 export interface NotePinState {

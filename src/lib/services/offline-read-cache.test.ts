@@ -11,7 +11,7 @@ import {
 	HttpError,
 	_resetLastLoadedResponses
 } from './fetch-helpers';
-import { connectivity } from '$lib/stores/connectivity.svelte';
+import { connectivity } from '#lib/stores/connectivity.svelte.ts';
 
 describe('offline read cache in fetchJson', () => {
 	afterEach(() => {

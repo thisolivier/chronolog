@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { reorderContractsForUser } from '$lib/server/db/queries/contracts';
-import { isUuid } from '$lib/utils/uuid';
+import { reorderContractsForUser } from '#lib/server/db/queries/contracts.ts';
+import { isUuid } from '#lib/utils/uuid.ts';
 
 /**
  * PATCH /api/contracts/reorder — body `{ orderedIds: string[] }` (BACKLOG Task 13).

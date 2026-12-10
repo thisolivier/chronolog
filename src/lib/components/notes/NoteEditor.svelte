@@ -24,9 +24,9 @@
 	import { ATTACHMENT_LINK_PROTOCOLS, attachmentHrefFromTarget, openAttachment } from './extensions/attachment-link.js';
 	import { AttachmentLinkStatus } from './extensions/attachment-availability.js';
 	import { AutosaveController, type SaveStatus, type PersistOptions } from './note-autosave';
-	import { extractPreviewLines } from '$lib/utils/extract-preview-lines';
+	import { extractPreviewLines } from '#lib/utils/extract-preview-lines.ts';
 	import { cachedTitlePreviewOptions } from './note-titles.svelte';
-	import { truncateNoteTitle } from '$lib/utils/note-display-title';
+	import { truncateNoteTitle } from '#lib/utils/note-display-title.ts';
 
 	/** MIME types accepted for file drop/paste */
 	const ALLOWED_IMAGE_MIME_TYPES = [

@@ -8,11 +8,11 @@
 	Selected: a quiet sage fill with a narrow pine left edge (NT-02).
 -->
 <script lang="ts">
-	import { formatSmartDate } from '$lib/utils/format-date';
-	import type { NoteSummary } from '$lib/services/types';
-	import OutboxMarker from '$lib/offline/OutboxMarker.svelte';
-	import ContractMark from '$lib/components/identity/ContractMark.svelte';
-	import { contractDirectory } from '$lib/stores/contract-directory.svelte';
+	import { formatSmartDate } from '#lib/utils/format-date.ts';
+	import type { NoteSummary } from '#lib/services/types.ts';
+	import OutboxMarker from '#lib/offline/OutboxMarker.svelte';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { contractDirectory } from '#lib/stores/contract-directory.svelte.ts';
 
 	let {
 		note,

@@ -1,16 +1,16 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { apiError } from '$lib/server/api-errors';
-import { readJsonObject } from '$lib/server/api-request';
-import { getRunningTimer } from '$lib/server/db/queries/time-entries';
-import { moveRunningTimerStart, moveStoppedTimerStart, resumeStoppedTimer } from '$lib/server/db/queries/timer-start';
-import { calculateTimerDurationMinutes } from '$lib/server/db/queries/timer-duration';
-import { isCalendarDate } from '$lib/utils/local-calendar';
+import { apiError } from '#lib/server/api-errors.ts';
+import { readJsonObject } from '#lib/server/api-request.ts';
+import { getRunningTimer } from '#lib/server/db/queries/time-entries.ts';
+import { moveRunningTimerStart, moveStoppedTimerStart, resumeStoppedTimer } from '#lib/server/db/queries/timer-start.ts';
+import { calculateTimerDurationMinutes } from '#lib/server/db/queries/timer-duration.ts';
+import { isCalendarDate } from '#lib/utils/local-calendar.ts';
 import { readLocalTime } from './local-clock';
 import { checkTimerStart } from './start-guard';
 import { readExpectedStart } from './expected-start';
 import { draftEndMoment, fullTime, stoppedStartProblem } from './timer-moments';
-import { momentMatches } from '$lib/server/db/queries/timer-draft-rules';
+import { momentMatches } from '#lib/server/db/queries/timer-draft-rules.ts';
 
 /**
  * PATCH /api/timer — move the draft timer's start (sprint 041-CL), or resume a stopped one

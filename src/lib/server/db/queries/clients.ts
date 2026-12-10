@@ -1,7 +1,7 @@
 import { eq, and, isNull } from 'drizzle-orm';
-import { database, clients } from '$lib/server/db';
-import { decryptText, encryptNullable, encryptText } from '$lib/server/crypto/server-cipher';
-import { suggestClientColorIndex } from '$lib/utils/client-colors';
+import { database, clients } from '#lib/server/db/index.ts';
+import { decryptText, encryptNullable, encryptText } from '#lib/server/crypto/server-cipher.ts';
+import { suggestClientColorIndex } from '#lib/utils/client-colors.ts';
 import { compareClientOrder, nextClientSortOrder } from './client-order';
 
 export type ClientUpdateData = {

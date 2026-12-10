@@ -5,7 +5,7 @@
  * One queued item per resource: later edits of the same note or entry are folded into the item
  * already queued (`outbox-queue.ts`), so the queue stays short and keeps the order of first edit.
  */
-import type { CreateTimeEntryInput, TimeEntryDisplay, TimeEntryFields } from '$lib/services/types';
+import type { CreateTimeEntryInput, TimeEntryDisplay, TimeEntryFields } from '#lib/services/types.ts';
 
 /** Note fields the outbox carries; `content` and `contentJson` always travel together */
 export type NoteFieldValues = {
