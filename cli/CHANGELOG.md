@@ -4,6 +4,10 @@ The CLI ships in the repo and takes its version from the root `package.json` (`c
 `chronolog me` also shows the server's version). A laptop is up to date after `git pull`. Sprints
 030, 033 and 035 changed nothing in the CLI and are not listed.
 
+## 1.9.0 (2026-12-09, sprint 067-SK)
+
+- No CLI changes. Server: SvelteKit 3, Vite 8, TypeScript 6; npm audit clean.
+
 ## 1.8.1 (2026-12-08, security audit)
 
 - No CLI changes. Server: better-auth 1.7 (migration 0013), dependency security updates.
