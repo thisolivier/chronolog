@@ -1,16 +1,19 @@
 <!--
 	TimerContractMenu — the running timer's contract picker in the identity header (sprint 064-DR, T4).
 	The trigger reads "Select" until the capture has a contract and "Change" after; it opens a menu
-	of the user's contracts ("Client / Contract", `formatContractLabel`), the current one checked.
+	of the user's contracts grouped under small, semi-opaque client headers (the sidebar's grouping,
+	more compact), each contract row led by its ContractMark, the current one checked.
 	Choosing calls `onChoose`; an outside click, Escape or Tab closes it with nothing changed.
 	Escape and a choice put focus back on the trigger; an outside click does so only when focus
 	would otherwise be lost. Arrow keys move, Home / End jump, Enter / Space choose (native buttons).
 	The menu is `position: fixed` (placed by `contract-menu.ts`), so neither the sidebar's
-	`overflow: hidden` nor the phone capture screen clips it. Rows are at least 44 px tall.
+	`overflow: hidden` nor the phone capture screen clips it. Rows are compact (32 px) with a
+	mouse and at least 44 px tall on touch.
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { formatContractLabel } from './contract-label';
+	import ContractMark from '#lib/components/identity/ContractMark.svelte';
+	import { groupContractsByClient } from '#lib/utils/group-contracts-by-client.ts';
 	import { nextMenuItemIndex, placeContractMenu, type MenuPlacement } from './contract-menu';
 	import type { ContractOption } from '#lib/services/types.ts';
 
@@ -30,6 +33,7 @@
 
 	const PREFERRED_WIDTH_REM = 16;
 	const ROW_HEIGHT_PIXELS = 44;
+	const HEADER_HEIGHT_PIXELS = 24;
 
 	let isOpen = $state(false);
 	let placement = $state<MenuPlacement | null>(null);
@@ -37,6 +41,11 @@
 	let menuElement = $state<HTMLElement | null>(null);
 
 	const hasContract = $derived(Boolean(selectedContractId));
+	// The sidebar's order: clients by manual position, contracts by manual order (ties keep the
+	// server's name order)
+	const clientGroups = $derived(
+		groupContractsByClient([...contracts].sort((left, right) => (left.sortOrder ?? 0) - (right.sortOrder ?? 0)))
+	);
 
 	function menuItems(): HTMLElement[] {
 		return [...(menuElement?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
@@ -46,7 +55,7 @@
 		if (!triggerButton) return;
 		const box = triggerButton.getBoundingClientRect();
 		const remPixels = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-		const contentHeight = Math.max(1, contracts.length) * ROW_HEIGHT_PIXELS + 8;
+		const contentHeight = Math.max(1, contracts.length) * ROW_HEIGHT_PIXELS + clientGroups.length * HEADER_HEIGHT_PIXELS + 8;
 		placement = placeContractMenu(
 			{ left: box.left, top: box.top, bottom: box.bottom },
 			{ width: window.innerWidth, height: window.innerHeight },
@@ -146,19 +155,41 @@
 		style:bottom={placement.bottom === null ? undefined : `${placement.bottom}px`}
 		data-testid="timer-contract-menu"
 	>
-		{#each contracts as contract (contract.id)}
-			{@const isCurrent = contract.id === selectedContractId}
-			<button
-				type="button"
-				role="menuitemradio"
-				aria-checked={isCurrent}
-				data-contract-id={contract.id}
-				onclick={() => choose(contract.id)}
-				class="flex min-h-11 w-full items-center gap-2 px-3 py-1.5 text-left text-sm menu-item"
-			>
-				<span class="w-3.5 flex-shrink-0 text-pine-700" aria-hidden="true">{isCurrent ? '✓' : ''}</span>
-				<span class="min-w-0 break-words">{formatContractLabel(contract.clientName, contract.name)}</span>
-			</button>
+		{#each clientGroups as group (group.clientId)}
+			<div role="group" aria-label={group.clientName} data-testid="timer-contract-menu-client">
+				<p
+					class="truncate px-3 pt-2 pb-0.5 text-[11px] leading-4 font-medium text-ink opacity-50"
+					aria-hidden="true"
+					data-testid="timer-contract-menu-client-name"
+				>
+					{group.clientName}
+				</p>
+				{#each group.contracts as contract (contract.id)}
+					{@const isCurrent = contract.id === selectedContractId}
+					<button
+						type="button"
+						role="menuitemradio"
+						aria-checked={isCurrent}
+						aria-label="{group.clientName} / {contract.name}"
+						data-contract-id={contract.id}
+						onclick={() => choose(contract.id)}
+						class="flex min-h-8 w-full items-center gap-mark-gap px-3 py-1 text-left text-sm menu-item pointer-coarse:min-h-11 {isCurrent
+							? 'font-medium'
+							: ''}"
+					>
+						<ContractMark
+							contractName={contract.name}
+							contractId={contract.id}
+							patternIndex={contract.patternIndex}
+							colorIndex={group.clientColorIndex}
+							size="sm"
+							muted={!contract.isActive}
+						/>
+						<span class="min-w-0 flex-1 truncate">{contract.name}</span>
+						<span class="w-3.5 flex-shrink-0 text-pine-700" aria-hidden="true">{isCurrent ? '✓' : ''}</span>
+					</button>
+				{/each}
+			</div>
 		{:else}
 			<p class="px-3 py-2 text-sm text-ink-faint">No contracts yet</p>
 		{/each}

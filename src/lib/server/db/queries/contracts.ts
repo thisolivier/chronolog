@@ -241,10 +241,12 @@ export async function listContractsWithClientForUser(userId: string) {
 			name: contracts.name,
 			isActive: contracts.isActive,
 			patternIndex: contracts.patternIndex,
+			sortOrder: contracts.sortOrder,
 			clientId: contracts.clientId,
 			clientName: clients.name,
 			clientShortCode: clients.shortCode,
-			clientColorIndex: clients.colorIndex
+			clientColorIndex: clients.colorIndex,
+			clientSortOrder: clients.sortOrder
 		})
 		.from(contracts)
 		.innerJoin(clients, eq(contracts.clientId, clients.id))

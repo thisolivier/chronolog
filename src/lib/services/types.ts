@@ -38,6 +38,9 @@ export type ContractOption = {
 	clientColorIndex: number;
 	/** The contract's stored pattern tile (contract-icons); null draws the id's hash motif */
 	patternIndex?: number | null;
+	/** Manual sidebar order of the contract within its client, and of the client (039-CL) */
+	sortOrder?: number;
+	clientSortOrder?: number;
 };
 
 export type CreateContractInput = {

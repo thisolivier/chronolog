@@ -41,7 +41,7 @@ async function seed(page: Page, label: string): Promise<Seeded> {
 const serverTimer = (page: Page) =>
 	page.evaluate(async () => (await (await fetch('/api/timer/status')).json()).timer as { id: string; contractId: string } | null);
 
-/** The menu lies inside the viewport and its last item is what is drawn at its centre (not clipped) */
+/** The menu lies inside the viewport, groups contracts under client headers, and its last item is what is drawn at its centre (not clipped) */
 async function expectMenuWhollyOnScreen(page: Page) {
 	const menuBox = (await contractMenu(page).boundingBox())!;
 	const viewport = page.viewportSize()!;
@@ -52,7 +52,11 @@ async function expectMenuWhollyOnScreen(page: Page) {
 	const lastItem = contractMenu(page).getByRole('menuitemradio').last();
 	await lastItem.scrollIntoViewIfNeeded();
 	const itemBox = (await lastItem.boundingBox())!;
-	expect(itemBox.height).toBeGreaterThanOrEqual(44);
+	// Compact rows (32 px) with a mouse; at least 44 px on touch
+	const isCoarsePointer = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+	expect(itemBox.height).toBeGreaterThanOrEqual(isCoarsePointer ? 44 : 32);
+	// Contracts sit under their client's header
+	await expect(contractMenu(page).getByTestId('timer-contract-menu-client-name').first()).toBeVisible();
 	const drawnOnTop = await page.evaluate(
 		({ x, y }) => Boolean(document.elementFromPoint(x, y)?.closest('[data-testid="timer-contract-menu"]')),
 		{ x: itemBox.x + itemBox.width / 2, y: itemBox.y + itemBox.height / 2 }
